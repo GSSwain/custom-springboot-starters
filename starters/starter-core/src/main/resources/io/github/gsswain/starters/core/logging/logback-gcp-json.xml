@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <configuration>
-    <springProperty scope="context" name="gcpProjectId" source="gsswain.core.logging.gcp-project-id" defaultValue=""/>
+    <springProperty scope="context" name="gcpProjectId" source="custom.core.logging.gcp-project-id" defaultValue=""/>
 
     <appender name="GCP_JSON_CONSOLE" class="ch.qos.logback.core.ConsoleAppender">
         <encoder class="net.logstash.logback.encoder.LoggingEventCompositeJsonEncoder">

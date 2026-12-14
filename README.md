@@ -106,7 +106,7 @@ Example: `4.1.3.8.20261202` (Spring Boot `4.1.3`, build `8`, UTC date `2026-12-0
 ## Documentation
 
 - [Architecture Guide](docs/architecture.md) — Modular Boot 4 design, single-version BOM auto-import, WebMVC vs WebFlux isolation, HTTP/2 & Protobuf, observability.
-- [Consumer Onboarding Guide](docs/consumer-guide.md) — GitHub Packages authentication, starter recipes, `gsswain.*` property reference, upgrading.
+- [Consumer Onboarding Guide](docs/consumer-guide.md) — GitHub Packages authentication, starter recipes, `custom.*` property reference, upgrading.
 - [Testing & Quality Guide](docs/testing-and-quality.md) — Test suites, Testcontainers `2.0.5`, Pact JVM `4.7.7`, ArchUnit `1.5.0`, JaCoCo, PITest, Spotless, Trivy.
 - [Release & Dependabot Guide](docs/release-and-dependabot.md) — CI gates, Dependabot grouping & auto-merge, Boot-aligned automated releases to GitHub Packages.
 

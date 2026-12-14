@@ -20,7 +20,7 @@ import org.springframework.context.annotation.Configuration;
 
 @SpringBootTest(
     classes = SpannerStarterIntegrationTest.TestApp.class,
-    properties = {"gsswain.core.logging.format=CONSOLE"})
+    properties = {"custom.core.logging.format=CONSOLE"})
 @EnableSpannerEmulatorTest
 class SpannerStarterIntegrationTest {
 

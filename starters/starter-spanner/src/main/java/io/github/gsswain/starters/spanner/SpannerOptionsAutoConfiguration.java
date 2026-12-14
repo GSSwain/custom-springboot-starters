@@ -22,7 +22,7 @@ import org.springframework.context.annotation.Bean;
 @AutoConfiguration(before = GcpSpannerAutoConfiguration.class)
 @ConditionalOnClass(SpannerTemplate.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.spanner",
+    prefix = "custom.spanner",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)

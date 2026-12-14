@@ -15,17 +15,17 @@ Consumers apply `io.github.gsswain.starters.spring-boot-app` (single version) an
 
 ### Configuration Properties & Public API Contract
 
-- **Property prefix:** `gsswain.webflux.*` (`io.github.gsswain.starters.webflux.WebFluxStarterProperties`)
-  - `gsswain.webflux.http2.enabled` (`boolean`, default `true`) — sets `server.http2.enabled=true` as a low-precedence default and configures Netty HTTP/2 settings.
-  - `gsswain.webflux.http2.max-concurrent-streams` (`long`, default `256`) — caps per-connection HTTP/2 streams on Reactor Netty to prevent stream-flood DoS.
-  - `gsswain.webflux.protobuf.enabled` (`boolean`, default `true`) — registers reactive Protobuf encoder/decoder via `CodecCustomizer`.
-  - `gsswain.webflux.protobuf.max-in-memory-size` (`DataSize`, default `2MB`) — hard cap for `ProtobufDecoder` buffering to protect Netty off-heap memory.
-  - `gsswain.webflux.protobuf.offload-threshold` (`DataSize`, default `64KB`) — payloads exceeding this threshold are decoded/encoded on `Schedulers.boundedElastic()` rather than Netty event-loop threads.
-  - `gsswain.webflux.context-propagation.enabled` (`boolean`, default `true`) — sets `spring.reactor.context-propagation=auto` default and activates Reactor automatic context propagation.
-  - `gsswain.webflux.problem-details.enabled` (`boolean`, default `true`) — enables `spring.webflux.problemdetails.enabled=true` and reactive RFC 7807 handlers.
-  - `gsswain.webflux.problem-details.include-trace-id` (`boolean`, default `true`) — includes Micrometer/OTel `traceId` in `ProblemDetail`.
-  - `gsswain.webflux.problem-details.include-stacktrace` (`boolean`, default `false`).
-  - `gsswain.webflux.logging.skip-binary-payloads` (`boolean`, default `true`) — skips body buffering/logging for `application/x-protobuf`, `application/protobuf`, and `application/octet-stream` streams.
+- **Property prefix:** `custom.webflux.*` (`io.github.gsswain.starters.webflux.WebFluxStarterProperties`)
+  - `custom.webflux.http2.enabled` (`boolean`, default `true`) — sets `server.http2.enabled=true` as a low-precedence default and configures Netty HTTP/2 settings.
+  - `custom.webflux.http2.max-concurrent-streams` (`long`, default `256`) — caps per-connection HTTP/2 streams on Reactor Netty to prevent stream-flood DoS.
+  - `custom.webflux.protobuf.enabled` (`boolean`, default `true`) — registers reactive Protobuf encoder/decoder via `CodecCustomizer`.
+  - `custom.webflux.protobuf.max-in-memory-size` (`DataSize`, default `2MB`) — hard cap for `ProtobufDecoder` buffering to protect Netty off-heap memory.
+  - `custom.webflux.protobuf.offload-threshold` (`DataSize`, default `64KB`) — payloads exceeding this threshold are decoded/encoded on `Schedulers.boundedElastic()` rather than Netty event-loop threads.
+  - `custom.webflux.context-propagation.enabled` (`boolean`, default `true`) — sets `spring.reactor.context-propagation=auto` default and activates Reactor automatic context propagation.
+  - `custom.webflux.problem-details.enabled` (`boolean`, default `true`) — enables `spring.webflux.problemdetails.enabled=true` and reactive RFC 7807 handlers.
+  - `custom.webflux.problem-details.include-trace-id` (`boolean`, default `true`) — includes Micrometer/OTel `traceId` in `ProblemDetail`.
+  - `custom.webflux.problem-details.include-stacktrace` (`boolean`, default `false`).
+  - `custom.webflux.logging.skip-binary-payloads` (`boolean`, default `true`) — skips body buffering/logging for `application/x-protobuf`, `application/protobuf`, and `application/octet-stream` streams.
 - **Auto-configuration classes** (`META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`):
   - `io.github.gsswain.starters.webflux.WebFluxNettyHttp2AutoConfiguration`
   - `io.github.gsswain.starters.webflux.WebFluxProtobufAutoConfiguration`
@@ -54,7 +54,7 @@ Consumers apply `io.github.gsswain.starters.spring-boot-app` (single version) an
 | JSON Serialization | Jackson 3 (`tools.jackson.*`, managed by Boot 4 BOM) | Default JSON & `application/problem+json` codecs |
 | Protobuf | `com.google.protobuf:protobuf-java:4.36.2` | Reactive `ProtobufEncoder` / `ProtobufDecoder` |
 | Protobuf Build Plugin (tests) | `com.google.protobuf` Gradle plugin `0.10.1` | Compiles test-only `.proto` fixtures |
-| Metadata Processor | `org.springframework.boot:spring-boot-configuration-processor` | Generates `spring-configuration-metadata.json` for `gsswain.webflux.*` |
+| Metadata Processor | `org.springframework.boot:spring-boot-configuration-processor` | Generates `spring-configuration-metadata.json` for `custom.webflux.*` |
 | Test Starter Base | `io.github.gsswain.starters:springboot-starter-core-test`, `spring-boot-starter-webflux-test`, `io.projectreactor:reactor-test` | JUnit 6, `@WebFluxTest` (`org.springframework.boot.webflux.test.autoconfigure`), `WebTestClient`, `StepVerifier`, `@MockitoBean` |
 | Integration & Containers | Testcontainers `2.0.5` (`testcontainers-junit-jupiter`) | Base Testcontainers lifecycle support |
 | Contract Testing | Pact JVM `4.7.7` (`au.com.dius.pact.provider:spring7`) | Boot 4 / Spring 7 provider verification |
@@ -186,15 +186,15 @@ import org.springframework.http.codec.protobuf.ProtobufEncoder;
 @ConditionalOnClass({Message.class, ProtobufEncoder.class, ProtobufDecoder.class})
 @EnableConfigurationProperties(WebFluxStarterProperties.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.webflux.protobuf",
+    prefix = "custom.webflux.protobuf",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)
 public class WebFluxProtobufAutoConfiguration {
 
   @Bean
-  @ConditionalOnMissingBean(name = "gsswainProtobufCodecCustomizer")
-  CodecCustomizer gsswainProtobufCodecCustomizer(WebFluxStarterProperties properties) {
+  @ConditionalOnMissingBean(name = "customProtobufCodecCustomizer")
+  CodecCustomizer customProtobufCodecCustomizer(WebFluxStarterProperties properties) {
     int maxBytes = Math.toIntExact(properties.protobuf().maxInMemorySize().toBytes());
     int offloadBytes = Math.toIntExact(properties.protobuf().offloadThreshold().toBytes());
 
@@ -212,7 +212,7 @@ public class WebFluxProtobufAutoConfiguration {
 ## Testing Strategy
 
 - **Unit tests (`src/test`, JUnit 6 + `StepVerifier`):**
-  - Use `ReactiveWebApplicationContextRunner` to verify default activation, property toggles (`gsswain.webflux.protobuf.enabled=false`, `gsswain.webflux.context-propagation.enabled=false`), consumer `@Bean` overrides, and non-activation in a `WebApplicationContextRunner` (Servlet).
+  - Use `ReactiveWebApplicationContextRunner` to verify default activation, property toggles (`custom.webflux.protobuf.enabled=false`, `custom.webflux.context-propagation.enabled=false`), consumer `@Bean` overrides, and non-activation in a `WebApplicationContextRunner` (Servlet).
   - Test `OffloadingProtobufDecoder` and `OffloadingProtobufEncoder` with `StepVerifier`:
     - Small payloads (< `64KB`) stay fast without unnecessary thread switches.
     - Large payloads (> `64KB`) execute protobuf parsing/serialization on a `boundedElastic-*` thread (asserted via thread name), not on the caller/event-loop thread.

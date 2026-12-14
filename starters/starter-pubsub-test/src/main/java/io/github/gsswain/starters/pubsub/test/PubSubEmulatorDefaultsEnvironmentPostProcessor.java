@@ -17,13 +17,13 @@ import org.springframework.core.env.MapPropertySource;
 public class PubSubEmulatorDefaultsEnvironmentPostProcessor
     implements EnvironmentPostProcessor, Ordered {
 
-  public static final String PROPERTY_SOURCE_NAME = "gsswain-pubsub-test-emulator-defaults";
+  public static final String PROPERTY_SOURCE_NAME = "custom-pubsub-test-emulator-defaults";
   static final String PLACEHOLDER_HOST = "localhost:8085";
 
   @Override
   public void postProcessEnvironment(
       ConfigurableEnvironment environment, SpringApplication application) {
-    boolean enabled = environment.getProperty("gsswain.pubsub.test.enabled", Boolean.class, true);
+    boolean enabled = environment.getProperty("custom.pubsub.test.enabled", Boolean.class, true);
     if (!enabled) {
       return;
     }

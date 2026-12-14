@@ -7,7 +7,7 @@ app:
     topic: ledger-events
     subscription: ledger-events-sub
 
-gsswain:
+custom:
   webclient:
     clients:
       enrichment:

@@ -15,7 +15,7 @@ import org.testcontainers.gcloud.SpannerEmulatorContainer;
 
 @SpringBootTest(
     classes = SpannerEmulatorAutoConfigurationIntegrationTest.TestApp.class,
-    properties = {"gsswain.core.logging.format=CONSOLE"})
+    properties = {"custom.core.logging.format=CONSOLE"})
 @EnableSpannerEmulatorTest
 class SpannerEmulatorAutoConfigurationIntegrationTest {
 

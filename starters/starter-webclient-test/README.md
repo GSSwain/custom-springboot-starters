@@ -19,7 +19,7 @@ dependencies {
 | Helper / Annotation | Purpose |
 |---|---|
 | `WireMockTestContainer` | Testcontainers 2.x `GenericContainer` running `wiremock/wiremock:3.13.2` with HTTP (`8080`) & HTTPS/HTTP2 (`8443`) ports, `TestcontainersDefaults` timeouts/reuse, `baseUrl()`, `httpsBaseUrl()`, and `createWireMockClient()`. |
-| `@EnableWireMockContainer` | JUnit 6 annotation (`clientNames`, `reuse`, `image`) backed by `WireMockContainerExtension`: starts/reuses the container, resets stubs & requests before each test, binds `gsswain.webclient.clients.<name>.base-url` system properties, and injects `WireMock` / `WireMockTestContainer` parameters. |
+| `@EnableWireMockContainer` | JUnit 6 annotation (`clientNames`, `reuse`, `image`) backed by `WireMockContainerExtension`: starts/reuses the container, resets stubs & requests before each test, binds `custom.webclient.clients.<name>.base-url` system properties, and injects `WireMock` / `WireMockTestContainer` parameters. |
 | `ProtobufWireMockSupport` | `protobufResponse(Message)`, `protobufResponse(int, Message)`, `matchingProtobufBody(Message)`, and `verifyW3cTraceparentHeader(WireMock, String)` (validates W3C Trace Context via `TracingTestSupport`). |
 
 ### Example
@@ -35,7 +35,7 @@ class InventoryClientIntegrationTest {
             .withRequestBody(ProtobufWireMockSupport.matchingProtobufBody(request))
             .willReturn(ProtobufWireMockSupport.protobufResponse(response)));
 
-    // Execute WebClient or RestClient call against GsswainHttpClientFactory...
+    // Execute WebClient or RestClient call against HttpClientFactory...
     ProtobufWireMockSupport.verifyW3cTraceparentHeader(wireMock, "/inventory/check");
   }
 }

@@ -51,7 +51,7 @@ class PubSubTestStarterUnitTest {
 
     var disabledEnv =
         new org.springframework.mock.env.MockEnvironment()
-            .withProperty("gsswain.pubsub.test.enabled", "false");
+            .withProperty("custom.pubsub.test.enabled", "false");
     postProcessor.postProcessEnvironment(
         disabledEnv, new org.springframework.boot.SpringApplication());
     assertThat(
@@ -160,7 +160,7 @@ class PubSubTestStarterUnitTest {
             .withBean(PubSubAdmin.class, () -> mock(PubSubAdmin.class));
 
     runner
-        .withPropertyValues("gsswain.pubsub.test.project-id=demo-proj")
+        .withPropertyValues("custom.pubsub.test.project-id=demo-proj")
         .run(context -> {
           assertThat(context).hasSingleBean(DynamicPropertyRegistrar.class);
           assertThat(context).hasSingleBean(PubSubEmulatorBootstrapper.class);
@@ -179,7 +179,7 @@ class PubSubTestStarterUnitTest {
 
     new ApplicationContextRunner()
         .withConfiguration(AutoConfigurations.of(PubSubTestcontainersAutoConfiguration.class))
-        .withPropertyValues("gsswain.pubsub.test.enabled=false")
+        .withPropertyValues("custom.pubsub.test.enabled=false")
         .run(context ->
             assertThat(context).doesNotHaveBean(PubSubTestcontainersAutoConfiguration.class));
   }

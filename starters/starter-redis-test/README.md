@@ -13,17 +13,17 @@ dependencies {
 ## 2. Auto-Configured Test Behavior
 
 - **Testcontainers Redis Container:** `RedisTestcontainersAutoConfiguration` boots `GenericContainer("redis:7-alpine")` exposed on port `6379` and binds it via Spring Boot `@ServiceConnection(name = "redis")`.
-- **Memorystore Security Auto-Disabled:** `@EnableRedisTest` automatically disables Memorystore TLS and IAM authentication (`gsswain.redis.tls.enabled=false`, `gsswain.redis.auth.mode=NONE`) during tests.
+- **Memorystore Security Auto-Disabled:** `@EnableRedisTest` automatically disables Memorystore TLS and IAM authentication (`custom.redis.tls.enabled=false`, `custom.redis.auth.mode=NONE`) during tests.
 - **Test Isolation:** Set `@EnableRedisTest(flushBeforeEach = true)` to invoke `RedisFlushBeforeEachExtension` before every test method, or inject `RedisTestHelper` (`flushAll()`) manually.
 
-## 3. Configuration Properties (`gsswain.redis.test.*`)
+## 3. Configuration Properties (`custom.redis.test.*`)
 
 | Property | Default | Description |
 |---|---|---|
-| `gsswain.redis.test.enabled` | `true` | Enables or disables Testcontainers Redis auto-configuration. |
-| `gsswain.redis.test.image` | `redis:7-alpine` | Docker image for the Redis container. |
-| `gsswain.redis.test.reuse` | `false` | Enables Testcontainers container reuse across local runs. |
-| `gsswain.redis.test.disable-memorystore-security` | `true` | Disables Memorystore TLS/IAM auth in tests. |
+| `custom.redis.test.enabled` | `true` | Enables or disables Testcontainers Redis auto-configuration. |
+| `custom.redis.test.image` | `redis:7-alpine` | Docker image for the Redis container. |
+| `custom.redis.test.reuse` | `false` | Enables Testcontainers container reuse across local runs. |
+| `custom.redis.test.disable-memorystore-security` | `true` | Disables Memorystore TLS/IAM auth in tests. |
 
 ## 4. Usage Example
 

@@ -14,15 +14,15 @@ import org.springframework.core.env.MapPropertySource;
  */
 public class DisableCloudSqlEnvironmentPostProcessor implements EnvironmentPostProcessor, Ordered {
 
-  public static final String PROPERTY_SOURCE_NAME = "gsswain-postgres-test-disable-cloud-sql";
+  public static final String PROPERTY_SOURCE_NAME = "custom-postgres-test-disable-cloud-sql";
 
   @Override
   public void postProcessEnvironment(
       ConfigurableEnvironment environment, SpringApplication application) {
     boolean testEnabled =
-        environment.getProperty("gsswain.postgres.test.enabled", Boolean.class, true);
+        environment.getProperty("custom.postgres.test.enabled", Boolean.class, true);
     boolean disableCloudSql =
-        environment.getProperty("gsswain.postgres.test.disable-cloud-sql", Boolean.class, true);
+        environment.getProperty("custom.postgres.test.disable-cloud-sql", Boolean.class, true);
     if (!testEnabled || !disableCloudSql) {
       return;
     }

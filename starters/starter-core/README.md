@@ -14,22 +14,22 @@ dependencies {
 
 ## 2. Auto-Configured Defaults
 
-- **Java 25 Virtual Threads:** `GsswainCoreEnvironmentPostProcessor` sets low-precedence `spring.threads.virtual.enabled=true` (always overridable in `application.yml`).
+- **Java 25 Virtual Threads:** `CoreDefaultsEnvironmentPostProcessor` sets low-precedence `spring.threads.virtual.enabled=true` (always overridable in `application.yml`).
 - **GCP Cloud Logging Structured JSON:** Uses `logstash-logback-encoder:9.0` on Jackson 3 (`tools.jackson.core.JsonGenerator`) with `GcpCloudLoggingJsonProvider` and `GcpSeverityMapper` emitting `severity`, `logging.googleapis.com/trace`, `logging.googleapis.com/spanId`, and `logging.googleapis.com/trace_sampled` (`logback-gcp-json.xml`, or `logback-console.xml` for local development).
 - **OpenTelemetry & Micrometer Tracing:** Bundles `spring-boot-starter-opentelemetry`, `micrometer-tracing-bridge-otel`, and `opentelemetry-exporter-otlp` with W3C `traceparent`/`tracestate` propagation and automatic MDC correlation.
 - **Actuator & Prometheus:** Bundles `spring-boot-starter-actuator` and `micrometer-registry-prometheus`, exposing `health` (with Kubernetes liveness/readiness probes), `info`, and `prometheus`, plus `CommonMetricsTagsCustomizer` adding `application` and `environment` tags.
 - **Stack-Agnostic:** Contains zero WebMVC, WebFlux, Servlet, or GCP client SDK dependencies.
 
-## 3. Configuration Properties (`gsswain.core.*`)
+## 3. Configuration Properties (`custom.core.*`)
 
 | Property | Default | Description |
 |---|---|---|
-| `gsswain.core.enabled` | `true` | Enables or disables `GsswainCoreAutoConfiguration`. |
-| `gsswain.core.environment` | `local` | Environment tag attached to Micrometer metrics via `CommonMetricsTagsCustomizer`. |
-| `gsswain.core.logging.format` | `JSON` | Output format (`JSON` for GCP Cloud Logging JSON, `CONSOLE` for local dev). |
-| `gsswain.core.logging.gcp-project-id` | *(none)* | When set, formats `logging.googleapis.com/trace` as `projects/<projectId>/traces/<traceId>`. |
-| `gsswain.core.tracing.enabled` | `true` | Enables OpenTelemetry / Micrometer tracing defaults. |
-| `gsswain.core.tracing.sampling-probability` | `1.0` | Trace sampling probability (`0.0` to `1.0`). |
+| `custom.core.enabled` | `true` | Enables or disables `CoreStarterAutoConfiguration`. |
+| `custom.core.environment` | `local` | Environment tag attached to Micrometer metrics via `CommonMetricsTagsCustomizer`. |
+| `custom.core.logging.format` | `JSON` | Output format (`JSON` for GCP Cloud Logging JSON, `CONSOLE` for local dev). |
+| `custom.core.logging.gcp-project-id` | *(none)* | When set, formats `logging.googleapis.com/trace` as `projects/<projectId>/traces/<traceId>`. |
+| `custom.core.tracing.enabled` | `true` | Enables OpenTelemetry / Micrometer tracing defaults. |
+| `custom.core.tracing.sampling-probability` | `1.0` | Trace sampling probability (`0.0` to `1.0`). |
 
 ## 4. Usage Example
 
@@ -39,7 +39,7 @@ spring:
   application:
     name: order-service
 
-gsswain:
+custom:
   core:
     environment: prod
     logging:

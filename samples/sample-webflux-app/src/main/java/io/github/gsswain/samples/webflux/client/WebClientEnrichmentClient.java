@@ -1,6 +1,6 @@
 package io.github.gsswain.samples.webflux.client;
 
-import io.github.gsswain.starters.webclient.GsswainHttpClientFactory;
+import io.github.gsswain.starters.webclient.HttpClientFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 import org.springframework.web.reactive.function.client.WebClient;
@@ -13,7 +13,7 @@ public class WebClientEnrichmentClient implements EnrichmentClient {
   private final WebClient webClient;
 
   @Autowired
-  public WebClientEnrichmentClient(GsswainHttpClientFactory clientFactory) {
+  public WebClientEnrichmentClient(HttpClientFactory clientFactory) {
     this(clientFactory.webClient("enrichment"));
   }
 

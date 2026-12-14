@@ -27,7 +27,7 @@ import org.springframework.context.annotation.Bean;
 @AutoConfiguration(after = GcpSpannerAutoConfiguration.class)
 @ConditionalOnClass(SpannerTemplate.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.spanner",
+    prefix = "custom.spanner",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)
@@ -62,12 +62,12 @@ public class SpannerStarterAutoConfiguration {
   @ConditionalOnClass(HealthIndicator.class)
   @ConditionalOnBean(DatabaseClient.class)
   @ConditionalOnProperty(
-      prefix = "gsswain.spanner.health",
+      prefix = "custom.spanner.health",
       name = "enabled",
       havingValue = "true",
       matchIfMissing = true)
-  @ConditionalOnMissingBean(name = "gsswainSpannerHealthIndicator")
-  public SpannerHealthIndicator gsswainSpannerHealthIndicator(
+  @ConditionalOnMissingBean(name = "customSpannerHealthIndicator")
+  public SpannerHealthIndicator customSpannerHealthIndicator(
       DatabaseClient databaseClient, SpannerStarterProperties properties) {
     var health = properties.health();
     return new SpannerHealthIndicator(databaseClient, health.query(), health.timeout());

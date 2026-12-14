@@ -14,7 +14,7 @@ import org.springframework.jdbc.core.simple.JdbcClient;
     classes = PostgresStarterIntegrationTest.TestApp.class,
     properties = {
       "spring.cloud.gcp.sql.instance-connection-name=demo-proj:us-central1:demo-inst",
-      "gsswain.core.logging.format=CONSOLE"
+      "custom.core.logging.format=CONSOLE"
     })
 class PostgresStarterIntegrationTest {
 

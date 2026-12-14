@@ -43,7 +43,7 @@ class WebClientAndRestClientAutoConfigurationTest {
                   RestClientAutoConfiguration.class,
                   ReactiveWebClientAutoConfiguration.class,
                   BlockingRestClientAutoConfiguration.class,
-                  GsswainClientFactoryAutoConfiguration.class))
+                  HttpClientFactoryAutoConfiguration.class))
           .withBean(ObservationRegistry.class, ObservationRegistry::create);
 
   @Test
@@ -51,11 +51,11 @@ class WebClientAndRestClientAutoConfigurationTest {
     runner.run(context -> {
       assertThat(context).hasSingleBean(ReactorClientHttpConnector.class);
       assertThat(context).hasSingleBean(JdkClientHttpRequestFactory.class);
-      assertThat(context).hasBean("gsswainWebClientCustomizer");
-      assertThat(context).hasBean("gsswainRestClientCustomizer");
-      assertThat(context).hasSingleBean(GsswainHttpClientFactory.class);
+      assertThat(context).hasBean("customWebClientCustomizer");
+      assertThat(context).hasBean("customRestClientCustomizer");
+      assertThat(context).hasSingleBean(HttpClientFactory.class);
 
-      GsswainHttpClientFactory factory = context.getBean(GsswainHttpClientFactory.class);
+      HttpClientFactory factory = context.getBean(HttpClientFactory.class);
       assertThat(factory.webClient("default")).isNotNull();
       assertThat(factory.restClient("default")).isNotNull();
     });
@@ -73,9 +73,9 @@ class WebClientAndRestClientAutoConfigurationTest {
 
     // Reactive WebClient customizer enabled
     var reactiveConfig = new ReactiveWebClientAutoConfiguration();
-    var connector = reactiveConfig.gsswainReactorClientHttpConnector(enabledProps);
+    var connector = reactiveConfig.customReactorClientHttpConnector(enabledProps);
     WebClientCustomizer webCustomizer =
-        reactiveConfig.gsswainWebClientCustomizer(enabledProps, connector, regProvider);
+        reactiveConfig.customWebClientCustomizer(enabledProps, connector, regProvider);
     WebClient.Builder webBuilder = mock(WebClient.Builder.class);
     webCustomizer.customize(webBuilder);
     verify(webBuilder).clientConnector(connector);
@@ -95,9 +95,9 @@ class WebClientAndRestClientAutoConfigurationTest {
 
     // Blocking RestClient customizer enabled
     var blockingConfig = new BlockingRestClientAutoConfiguration();
-    var reqFactory = blockingConfig.gsswainJdkClientHttpRequestFactory(enabledProps);
+    var reqFactory = blockingConfig.customJdkClientHttpRequestFactory(enabledProps);
     RestClientCustomizer restCustomizer =
-        blockingConfig.gsswainRestClientCustomizer(enabledProps, reqFactory, regProvider);
+        blockingConfig.customRestClientCustomizer(enabledProps, reqFactory, regProvider);
     RestClient.Builder restBuilder = mock(RestClient.Builder.class);
     restCustomizer.customize(restBuilder);
     verify(restBuilder).requestFactory(reqFactory);
@@ -151,7 +151,7 @@ class WebClientAndRestClientAutoConfigurationTest {
 
     WebClient.Builder disabledWebBuilder = mock(WebClient.Builder.class);
     reactiveConfig
-        .gsswainWebClientCustomizer(disabledProps, connector, regProvider)
+        .customWebClientCustomizer(disabledProps, connector, regProvider)
         .customize(disabledWebBuilder);
     verify(disabledWebBuilder, never()).observationRegistry(any());
     ArgumentCaptor<Consumer<ClientCodecConfigurer>> disabledCodecCaptor =
@@ -163,7 +163,7 @@ class WebClientAndRestClientAutoConfigurationTest {
 
     RestClient.Builder disabledRestBuilder = mock(RestClient.Builder.class);
     blockingConfig
-        .gsswainRestClientCustomizer(disabledProps, reqFactory, regProvider)
+        .customRestClientCustomizer(disabledProps, reqFactory, regProvider)
         .customize(disabledRestBuilder);
     verify(disabledRestBuilder, never()).configureMessageConverters(any());
     verify(disabledRestBuilder, never()).observationRegistry(any());
@@ -213,7 +213,7 @@ class WebClientAndRestClientAutoConfigurationTest {
     bf.addBean("wb", baseWeb);
     bf.addBean("rb", baseRest);
     var factory =
-        new DefaultGsswainHttpClientFactory(
+        new DefaultHttpClientFactory(
             props,
             bf.getBeanProvider(WebClient.Builder.class),
             bf.getBeanProvider(RestClient.Builder.class));

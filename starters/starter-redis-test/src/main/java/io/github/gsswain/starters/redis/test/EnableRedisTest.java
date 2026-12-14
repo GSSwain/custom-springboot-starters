@@ -22,9 +22,9 @@ import org.springframework.test.context.TestPropertySource;
 @ExtendWith(RedisFlushBeforeEachExtension.class)
 @TestPropertySource(
     properties = {
-      "gsswain.redis.test.enabled=true",
-      "gsswain.redis.tls.enabled=false",
-      "gsswain.redis.auth.mode=NONE"
+      "custom.redis.test.enabled=true",
+      "custom.redis.tls.enabled=false",
+      "custom.redis.auth.mode=NONE"
     })
 public @interface EnableRedisTest {
 

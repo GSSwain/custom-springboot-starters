@@ -17,7 +17,7 @@ import org.springframework.context.annotation.Bean;
 @ConditionalOnClass(NettyReactiveWebServerFactory.class)
 @EnableConfigurationProperties(WebFluxStarterProperties.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.webflux.http2",
+    prefix = "custom.webflux.http2",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)
@@ -30,9 +30,9 @@ public class WebFluxNettyHttp2AutoConfiguration {
    * @return Netty web server factory customizer
    */
   @Bean
-  @ConditionalOnMissingBean(name = "gsswainNettyHttp2WebServerFactoryCustomizer")
+  @ConditionalOnMissingBean(name = "customNettyHttp2WebServerFactoryCustomizer")
   public WebServerFactoryCustomizer<NettyReactiveWebServerFactory>
-      gsswainNettyHttp2WebServerFactoryCustomizer(WebFluxStarterProperties properties) {
+      customNettyHttp2WebServerFactoryCustomizer(WebFluxStarterProperties properties) {
     long maxStreams = properties.http2().maxConcurrentStreams();
     return factory ->
         factory.addServerCustomizers(

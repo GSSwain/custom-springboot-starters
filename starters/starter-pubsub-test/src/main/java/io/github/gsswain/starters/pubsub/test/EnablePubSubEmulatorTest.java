@@ -22,12 +22,12 @@ import org.springframework.test.context.TestPropertySource;
   PubSubTestcontainersAutoConfiguration.class,
   PubSubEmulatorBootstrapperAutoConfiguration.class
 })
-@TestPropertySource(properties = "gsswain.pubsub.test.enabled=true")
+@TestPropertySource(properties = "custom.pubsub.test.enabled=true")
 @ExtendWith(PubSubEmulatorTestExtension.class)
 public @interface EnablePubSubEmulatorTest {
 
   /**
-   * Optional inline topic names merged with {@code gsswain.pubsub.test.topics} and created
+   * Optional inline topic names merged with {@code custom.pubsub.test.topics} and created
    * idempotently.
    *
    * @return topic names
@@ -36,7 +36,7 @@ public @interface EnablePubSubEmulatorTest {
 
   /**
    * Optional inline {@code "subscriptionName:topicName"} bindings merged with {@code
-   * gsswain.pubsub.test.subscriptions} and created idempotently.
+   * custom.pubsub.test.subscriptions} and created idempotently.
    *
    * @return subscription bindings
    */

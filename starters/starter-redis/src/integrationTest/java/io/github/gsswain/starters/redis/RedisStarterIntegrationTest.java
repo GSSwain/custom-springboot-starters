@@ -20,9 +20,9 @@ import tools.jackson.databind.json.JsonMapper;
 @SpringBootTest(
     classes = RedisStarterIntegrationTest.TestApp.class,
     properties = {
-      "gsswain.redis.tls.enabled=true",
-      "gsswain.redis.auth.mode=GCP_IAM",
-      "gsswain.core.logging.format=CONSOLE"
+      "custom.redis.tls.enabled=true",
+      "custom.redis.auth.mode=GCP_IAM",
+      "custom.core.logging.format=CONSOLE"
     })
 @EnableRedisTest(flushBeforeEach = true)
 class RedisStarterIntegrationTest {

@@ -16,35 +16,35 @@ import org.springframework.core.env.MapPropertySource;
  */
 public class PubSubDefaultsEnvironmentPostProcessor implements EnvironmentPostProcessor, Ordered {
 
-  public static final String PROPERTY_SOURCE_NAME = "gsswain-pubsub-defaults";
+  public static final String PROPERTY_SOURCE_NAME = "custom-pubsub-defaults";
 
   @Override
   public void postProcessEnvironment(
       ConfigurableEnvironment environment, SpringApplication application) {
-    boolean enabled = environment.getProperty("gsswain.pubsub.enabled", Boolean.class, true);
+    boolean enabled = environment.getProperty("custom.pubsub.enabled", Boolean.class, true);
     if (!enabled) {
       return;
     }
 
     long batchCount =
-        environment.getProperty("gsswain.pubsub.publisher.batch-element-count", Long.class, 100L);
+        environment.getProperty("custom.pubsub.publisher.batch-element-count", Long.class, 100L);
     Duration batchDelay =
         getDurationProperty(
-            environment, "gsswain.pubsub.publisher.batch-delay-threshold", Duration.ofMillis(10));
+            environment, "custom.pubsub.publisher.batch-delay-threshold", Duration.ofMillis(10));
     Duration totalTimeout =
         getDurationProperty(
-            environment, "gsswain.pubsub.publisher.total-timeout", Duration.ofSeconds(30));
+            environment, "custom.pubsub.publisher.total-timeout", Duration.ofSeconds(30));
 
     int parallelPullCount =
-        environment.getProperty("gsswain.pubsub.subscriber.parallel-pull-count", Integer.class, 2);
+        environment.getProperty("custom.pubsub.subscriber.parallel-pull-count", Integer.class, 2);
     Duration maxAckExt =
         getDurationProperty(
             environment,
-            "gsswain.pubsub.subscriber.max-ack-extension-period",
+            "custom.pubsub.subscriber.max-ack-extension-period",
             Duration.ofMinutes(5));
     long maxOutstanding =
         environment.getProperty(
-            "gsswain.pubsub.subscriber.max-outstanding-element-count", Long.class, 1000L);
+            "custom.pubsub.subscriber.max-outstanding-element-count", Long.class, 1000L);
 
     long totalTimeoutSeconds = Math.max(1L, totalTimeout.toSeconds());
     Map<String, Object> defaults = new LinkedHashMap<>();

@@ -7,16 +7,16 @@ import org.springframework.web.client.RestClient;
 import org.springframework.web.reactive.function.client.WebClient;
 
 /**
- * Default {@link GsswainHttpClientFactory} that clones prototype {@link WebClient.Builder} / {@link
+ * Default {@link HttpClientFactory} that clones prototype {@link WebClient.Builder} / {@link
  * RestClient.Builder} beans and applies per-client base URL, timeout, and HTTP/2 overrides cleanly.
  */
-public class DefaultGsswainHttpClientFactory implements GsswainHttpClientFactory {
+public class DefaultHttpClientFactory implements HttpClientFactory {
 
   private final WebClientStarterProperties properties;
   private final ObjectProvider<WebClient.Builder> webClientBuilderProvider;
   private final ObjectProvider<RestClient.Builder> restClientBuilderProvider;
 
-  public DefaultGsswainHttpClientFactory(
+  public DefaultHttpClientFactory(
       WebClientStarterProperties properties,
       ObjectProvider<WebClient.Builder> webClientBuilderProvider,
       ObjectProvider<RestClient.Builder> restClientBuilderProvider) {
@@ -40,7 +40,7 @@ public class DefaultGsswainHttpClientFactory implements GsswainHttpClientFactory
         builder.clientConnector(
             new ReactorClientHttpConnector(
                 ReactiveWebClientAutoConfiguration.buildReactorHttpClient(
-                    http2, timeouts, properties.pool(), "gsswain-webclient-" + clientName)));
+                    http2, timeouts, properties.pool(), "custom-webclient-" + clientName)));
       }
     }
     return builder.build();

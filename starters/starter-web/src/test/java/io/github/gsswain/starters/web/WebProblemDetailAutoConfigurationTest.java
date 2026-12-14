@@ -45,7 +45,7 @@ class WebProblemDetailAutoConfigurationTest {
   @Test
   void backsOffWhenDisabledOrNonServletContext() {
     webRunner
-        .withPropertyValues("gsswain.web.problem-details.enabled=false")
+        .withPropertyValues("custom.web.problem-details.enabled=false")
         .run(context -> assertThat(context).doesNotHaveBean(GlobalWebExceptionHandler.class));
 
     new ApplicationContextRunner()

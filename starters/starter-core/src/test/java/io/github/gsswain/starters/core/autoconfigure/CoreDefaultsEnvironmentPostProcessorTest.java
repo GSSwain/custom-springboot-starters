@@ -9,10 +9,10 @@ import org.springframework.core.Ordered;
 import org.springframework.core.env.MapPropertySource;
 import org.springframework.core.env.StandardEnvironment;
 
-class GsswainCoreEnvironmentPostProcessorTest {
+class CoreDefaultsEnvironmentPostProcessorTest {
 
-  private final GsswainCoreEnvironmentPostProcessor processor =
-      new GsswainCoreEnvironmentPostProcessor();
+  private final CoreDefaultsEnvironmentPostProcessor processor =
+      new CoreDefaultsEnvironmentPostProcessor();
 
   @Test
   void injectsLowestPrecedenceDefaults() {
@@ -29,7 +29,7 @@ class GsswainCoreEnvironmentPostProcessorTest {
     assertThat(env.getProperty("management.tracing.propagation.type")).isEqualTo("w3c");
     assertThat(env.getProperty("management.tracing.sampling.probability")).isEqualTo("1.0");
     assertThat(env.getProperty("logging.config"))
-        .isEqualTo(GsswainCoreEnvironmentPostProcessor.GCP_JSON_LOGBACK_CONFIG);
+        .isEqualTo(CoreDefaultsEnvironmentPostProcessor.GCP_JSON_LOGBACK_CONFIG);
   }
 
   @Test
@@ -40,15 +40,15 @@ class GsswainCoreEnvironmentPostProcessorTest {
             new MapPropertySource(
                 "user",
                 Map.of(
-                    "gsswain.core.logging.format",
+                    "custom.core.logging.format",
                     "CONSOLE",
-                    "gsswain.core.tracing.sampling-probability",
+                    "custom.core.tracing.sampling-probability",
                     "0.25")));
 
     processor.postProcessEnvironment(env, new SpringApplication());
 
     assertThat(env.getProperty("logging.config"))
-        .isEqualTo(GsswainCoreEnvironmentPostProcessor.CONSOLE_LOGBACK_CONFIG);
+        .isEqualTo(CoreDefaultsEnvironmentPostProcessor.CONSOLE_LOGBACK_CONFIG);
     assertThat(env.getProperty("management.tracing.sampling.probability")).isEqualTo("0.25");
   }
 
@@ -75,13 +75,13 @@ class GsswainCoreEnvironmentPostProcessorTest {
   void skipsWhenCoreDisabled() {
     StandardEnvironment env = new StandardEnvironment();
     env.getPropertySources()
-        .addFirst(new MapPropertySource("user", Map.of("gsswain.core.enabled", "false")));
+        .addFirst(new MapPropertySource("user", Map.of("custom.core.enabled", "false")));
 
     processor.postProcessEnvironment(env, new SpringApplication());
 
     assertThat(
             env.getPropertySources()
-                .contains(GsswainCoreEnvironmentPostProcessor.PROPERTY_SOURCE_NAME))
+                .contains(CoreDefaultsEnvironmentPostProcessor.PROPERTY_SOURCE_NAME))
         .isFalse();
     assertThat(env.getProperty("spring.threads.virtual.enabled")).isNull();
   }

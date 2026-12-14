@@ -112,34 +112,34 @@ starters/
 
 ### Configuration Properties Contract
 
-#### Runtime (`gsswain.postgres.*`)
-- `gsswain.postgres.enabled` (boolean, default `true`): Master toggle for starter auto-configuration.
-- `gsswain.postgres.pool.maximum-pool-size` (int, default `10`): Conservative Cloud SQL per-instance pool size.
-- `gsswain.postgres.pool.minimum-idle` (int, default `2`): Minimum warm connections.
-- `gsswain.postgres.pool.connection-timeout` (Duration, default `5s`): Fail fast when pool is exhausted.
-- `gsswain.postgres.pool.idle-timeout` (Duration, default `10m`): Reclaim idle connections cleanly.
-- `gsswain.postgres.pool.max-lifetime` (Duration, default `25m`): Below typical 30m NAT/proxy/Cloud SQL idle cutoffs.
-- `gsswain.postgres.pool.keepalive-time` (Duration, default `2m`): Prevents silent TCP half-open drops.
-- `gsswain.postgres.pool.leak-detection-threshold` (Duration, default `30s`): Logs stack traces for unclosed connections.
-- `gsswain.postgres.timeouts.statement-timeout` (Duration, default `15s`): PostgreSQL server-side `statement_timeout`.
-- `gsswain.postgres.timeouts.lock-timeout` (Duration, default `5s`): PostgreSQL server-side `lock_timeout`.
-- `gsswain.postgres.flyway.enabled` (boolean, default `true`), `validate-on-migrate` (boolean, default `true`), `baseline-on-migrate` (boolean, default `false`).
-- `gsswain.postgres.observability.metrics-enabled` (boolean, default `true`), `tracing-enabled` (boolean, default `true`), `include-parameter-values` (boolean, default `false` — protects PII).
+#### Runtime (`custom.postgres.*`)
+- `custom.postgres.enabled` (boolean, default `true`): Master toggle for starter auto-configuration.
+- `custom.postgres.pool.maximum-pool-size` (int, default `10`): Conservative Cloud SQL per-instance pool size.
+- `custom.postgres.pool.minimum-idle` (int, default `2`): Minimum warm connections.
+- `custom.postgres.pool.connection-timeout` (Duration, default `5s`): Fail fast when pool is exhausted.
+- `custom.postgres.pool.idle-timeout` (Duration, default `10m`): Reclaim idle connections cleanly.
+- `custom.postgres.pool.max-lifetime` (Duration, default `25m`): Below typical 30m NAT/proxy/Cloud SQL idle cutoffs.
+- `custom.postgres.pool.keepalive-time` (Duration, default `2m`): Prevents silent TCP half-open drops.
+- `custom.postgres.pool.leak-detection-threshold` (Duration, default `30s`): Logs stack traces for unclosed connections.
+- `custom.postgres.timeouts.statement-timeout` (Duration, default `15s`): PostgreSQL server-side `statement_timeout`.
+- `custom.postgres.timeouts.lock-timeout` (Duration, default `5s`): PostgreSQL server-side `lock_timeout`.
+- `custom.postgres.flyway.enabled` (boolean, default `true`), `validate-on-migrate` (boolean, default `true`), `baseline-on-migrate` (boolean, default `false`).
+- `custom.postgres.observability.metrics-enabled` (boolean, default `true`), `tracing-enabled` (boolean, default `true`), `include-parameter-values` (boolean, default `false` — protects PII).
 
-#### Test (`gsswain.postgres.test.*`)
-- `gsswain.postgres.test.enabled` (boolean, default `true`): Master toggle for Testcontainers Postgres auto-wiring.
-- `gsswain.postgres.test.image` (String, default `postgres:17-alpine`): Container image.
-- `gsswain.postgres.test.database-name` (String, default `testdb`): Database name created in container.
-- `gsswain.postgres.test.reuse` (boolean, default `false`): Enables reusable container lifecycle.
-- `gsswain.postgres.test.disable-cloud-sql` (boolean, default `true`): Automatically sets `spring.cloud.gcp.sql.enabled=false` during tests.
+#### Test (`custom.postgres.test.*`)
+- `custom.postgres.test.enabled` (boolean, default `true`): Master toggle for Testcontainers Postgres auto-wiring.
+- `custom.postgres.test.image` (String, default `postgres:17-alpine`): Container image.
+- `custom.postgres.test.database-name` (String, default `testdb`): Database name created in container.
+- `custom.postgres.test.reuse` (boolean, default `false`): Enables reusable container lifecycle.
+- `custom.postgres.test.disable-cloud-sql` (boolean, default `true`): Automatically sets `spring.cloud.gcp.sql.enabled=false` during tests.
 
 ### Test Annotation Contract (`@EnablePostgresTest`)
 
 - **Package**: `io.github.gsswain.starters.postgres.test.EnablePostgresTest`
 - **Target / Retention**: `@Target(ElementType.TYPE)`, `@Retention(RetentionPolicy.RUNTIME)`, `@Documented`, `@Inherited`
-- **Meta-annotations**: `@ImportAutoConfiguration(PostgresTestcontainersAutoConfiguration.class)` + `@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)` + `@TestPropertySource(properties = {"gsswain.postgres.test.enabled=true", "spring.cloud.gcp.sql.enabled=false"})`
+- **Meta-annotations**: `@ImportAutoConfiguration(PostgresTestcontainersAutoConfiguration.class)` + `@AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)` + `@TestPropertySource(properties = {"custom.postgres.test.enabled=true", "spring.cloud.gcp.sql.enabled=false"})`
 - **Attributes**:
-  - `String databaseName() default ""` — optional database name override (defaults to `gsswain.postgres.test.database-name`).
+  - `String databaseName() default ""` — optional database name override (defaults to `custom.postgres.test.database-name`).
 - **Behavior**: Ensures sliced persistence tests (e.g., `@JdbcTest` / `@DataJpaTest`) as well as full `@SpringBootTest` suites bind to the Testcontainers `PostgreSQLContainer` via `@ServiceConnection` instead of Spring's embedded H2 replacement, while guaranteeing Cloud SQL Socket Factory stays disabled.
 
 ---
@@ -202,7 +202,7 @@ import org.testcontainers.utility.DockerImageName;
 @AutoConfiguration
 @ConditionalOnClass(PostgreSQLContainer.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.postgres.test",
+    prefix = "custom.postgres.test",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)
@@ -220,7 +220,7 @@ public class PostgresTestcontainersAutoConfiguration {
 
   @Bean
   @ConditionalOnProperty(
-      prefix = "gsswain.postgres.test",
+      prefix = "custom.postgres.test",
       name = "disable-cloud-sql",
       havingValue = "true",
       matchIfMissing = true)
@@ -238,13 +238,13 @@ public class PostgresTestcontainersAutoConfiguration {
    - `ApplicationContextRunner` tests verifying:
      - `PostgresDefaultsEnvironmentPostProcessor` populates HikariCP & Flyway defaults at lowest property precedence so explicit `spring.datasource.hikari.*` or `spring.flyway.*` properties always win.
      - `HikariDefaultsBeanPostProcessor` attaches `statement_timeout`, `lock_timeout`, and `reWriteBatchedInserts=true` to `HikariDataSource`.
-     - `gsswain.postgres.enabled=false` cleanly backs off starter auto-configurations.
+     - `custom.postgres.enabled=false` cleanly backs off starter auto-configurations.
      - `DisableCloudSqlEnvironmentPostProcessor` sets `spring.cloud.gcp.sql.enabled=false` whenever `starter-postgres-test` is active (even if `application.yml` defines a Cloud SQL `instance-connection-name`).
      - Validation fails fast on invalid pool bounds (`minimum-idle > maximum-pool-size` or `max-lifetime <= idle-timeout`).
 2. **Integration Tests (`integrationTest` source set, Testcontainers 2.0):**
    - Boot a Spring Boot 4 test context with `springboot-starter-postgres` + `springboot-starter-postgres-test` and a simulated Cloud SQL config (`spring.cloud.gcp.sql.instance-connection-name=proj:region:inst`) to prove Cloud SQL Socket Factory is automatically disabled and `@ServiceConnection` binds Testcontainers `PostgreSQLContainer`.
    - Verify Flyway executes `db/migration/V1__init_test_table.sql` automatically.
-   - Verify `SHOW statement_timeout` and `SHOW lock_timeout` on an acquired JDBC connection match `gsswain.postgres.timeouts.*`.
+   - Verify `SHOW statement_timeout` and `SHOW lock_timeout` on an acquired JDBC connection match `custom.postgres.timeouts.*`.
    - Execute `JdbcClient` queries, verify `hikaricp.connections.*` metrics appear in `MeterRegistry`, verify Micrometer/OTel JDBC span is recorded without bound parameter values, and verify `/actuator/health` reports `db: UP`.
 3. **Architecture & Mutation Tests (`archTest`, `pitest`):**
    - ArchUnit (`archunit-junit6`) verifies zero R2DBC dependencies (`io.r2dbc.*`), zero Jackson 2 imports, and zero JUnit 4 imports.
@@ -281,7 +281,7 @@ public class PostgresTestcontainersAutoConfiguration {
 2. Adding `springboot-starter-postgres-test` automatically starts Testcontainers `PostgreSQLContainer` via `@ServiceConnection` and disables Cloud SQL Socket Factory even when `spring.cloud.gcp.sql.instance-connection-name` is configured in `application.yml`.
 3. Integration tests verify Flyway migrations run automatically, `SHOW statement_timeout` matches configured defaults, `hikaricp.connections.active` metric is registered, OTel JDBC spans emit, and `/actuator/health` reports `db: UP`.
 4. Explicit consumer `spring.datasource.hikari.*` properties override starter defaults without conflict.
-5. `gsswain.postgres.enabled=false` and `gsswain.postgres.test.enabled=false` cleanly disable respective auto-configurations.
+5. `custom.postgres.enabled=false` and `custom.postgres.test.enabled=false` cleanly disable respective auto-configurations.
 6. `./gradlew :starters:starter-postgres:qualityCheck :starters:starter-postgres-test:qualityCheck` passes Spotless, unit tests, integration tests, ArchUnit, JaCoCo (>= 80% line / 70% branch), PITest (>= 60% mutation score), CycloneDX SBOM, and Trivy scan (and `:check` passes the fast local gate cleanly without Docker).
 
 ---

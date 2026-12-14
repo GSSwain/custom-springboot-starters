@@ -14,7 +14,7 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
  * @param subscriber default subscriber pull and flow-control settings
  * @param health Actuator health indicator settings
  */
-@ConfigurationProperties(prefix = "gsswain.pubsub")
+@ConfigurationProperties(prefix = "custom.pubsub")
 public record PubSubStarterProperties(
     @DefaultValue("true") boolean enabled,
     @DefaultValue("JSON") SerializerType serializer,
@@ -57,17 +57,17 @@ public record PubSubStarterProperties(
     public Publisher {
       if (batchElementCount <= 0) {
         throw new IllegalArgumentException(
-            "gsswain.pubsub.publisher.batch-element-count must be positive");
+            "custom.pubsub.publisher.batch-element-count must be positive");
       }
       if (batchDelayThreshold == null
           || batchDelayThreshold.isZero()
           || batchDelayThreshold.isNegative()) {
         throw new IllegalArgumentException(
-            "gsswain.pubsub.publisher.batch-delay-threshold must be positive");
+            "custom.pubsub.publisher.batch-delay-threshold must be positive");
       }
       if (totalTimeout == null || totalTimeout.isZero() || totalTimeout.isNegative()) {
         throw new IllegalArgumentException(
-            "gsswain.pubsub.publisher.total-timeout must be positive");
+            "custom.pubsub.publisher.total-timeout must be positive");
       }
     }
   }
@@ -80,17 +80,17 @@ public record PubSubStarterProperties(
     public Subscriber {
       if (parallelPullCount <= 0) {
         throw new IllegalArgumentException(
-            "gsswain.pubsub.subscriber.parallel-pull-count must be positive");
+            "custom.pubsub.subscriber.parallel-pull-count must be positive");
       }
       if (maxAckExtensionPeriod == null
           || maxAckExtensionPeriod.isZero()
           || maxAckExtensionPeriod.isNegative()) {
         throw new IllegalArgumentException(
-            "gsswain.pubsub.subscriber.max-ack-extension-period must be positive");
+            "custom.pubsub.subscriber.max-ack-extension-period must be positive");
       }
       if (maxOutstandingElementCount <= 0) {
         throw new IllegalArgumentException(
-            "gsswain.pubsub.subscriber.max-outstanding-element-count must be positive");
+            "custom.pubsub.subscriber.max-outstanding-element-count must be positive");
       }
     }
   }
@@ -102,7 +102,7 @@ public record PubSubStarterProperties(
 
     public Health {
       if (timeout == null || timeout.isZero() || timeout.isNegative()) {
-        throw new IllegalArgumentException("gsswain.pubsub.health.timeout must be positive");
+        throw new IllegalArgumentException("custom.pubsub.health.timeout must be positive");
       }
       if (probeTopic == null) {
         probeTopic = "";

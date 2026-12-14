@@ -16,16 +16,16 @@ dependencies {
 - **Idempotent Topic & Subscription Bootstrapping:** `PubSubEmulatorBootstrapperAutoConfiguration` registers `PubSubEmulatorBootstrapper` to idempotently create configured topics and `subscription -> topic` bindings via `PubSubAdmin`.
 - **Inline Annotation Bootstrapping:** `@EnablePubSubEmulatorTest` meta-annotates `@ImportAutoConfiguration` and `@ExtendWith(PubSubEmulatorTestExtension.class)`, allowing tests to declare inline `topics` and `"subscription:topic"` entries directly on the test class.
 
-## 3. Configuration Properties (`gsswain.pubsub.test.*`)
+## 3. Configuration Properties (`custom.pubsub.test.*`)
 
 | Property | Default | Description |
 |---|---|---|
-| `gsswain.pubsub.test.enabled` | `true` | Enables or disables Pub/Sub emulator Testcontainers auto-wiring. |
-| `gsswain.pubsub.test.image` | `gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators` | Docker image for `PubSubEmulatorContainer`. |
-| `gsswain.pubsub.test.project-id` | `test-project` | Synthetic GCP project ID used against the emulator. |
-| `gsswain.pubsub.test.reuse` | `false` | Enables Testcontainers container reuse across local runs. |
-| `gsswain.pubsub.test.topics` | `[]` | List of topic names to bootstrap idempotently on startup. |
-| `gsswain.pubsub.test.subscriptions` | `{}` | Map of `subscriptionName -> topicName` bindings to bootstrap on startup. |
+| `custom.pubsub.test.enabled` | `true` | Enables or disables Pub/Sub emulator Testcontainers auto-wiring. |
+| `custom.pubsub.test.image` | `gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators` | Docker image for `PubSubEmulatorContainer`. |
+| `custom.pubsub.test.project-id` | `test-project` | Synthetic GCP project ID used against the emulator. |
+| `custom.pubsub.test.reuse` | `false` | Enables Testcontainers container reuse across local runs. |
+| `custom.pubsub.test.topics` | `[]` | List of topic names to bootstrap idempotently on startup. |
+| `custom.pubsub.test.subscriptions` | `{}` | Map of `subscriptionName -> topicName` bindings to bootstrap on startup. |
 
 ## 4. Usage Example
 

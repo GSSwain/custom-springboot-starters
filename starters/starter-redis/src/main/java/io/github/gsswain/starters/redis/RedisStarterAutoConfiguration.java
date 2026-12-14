@@ -31,7 +31,7 @@ import tools.jackson.databind.json.JsonMapper;
 @ConditionalOnClass(RedisTemplate.class)
 @EnableConfigurationProperties(RedisStarterProperties.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.redis",
+    prefix = "custom.redis",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)
@@ -57,8 +57,8 @@ public class RedisStarterAutoConfiguration {
    * @return Lettuce builder customizer
    */
   @Bean
-  @ConditionalOnMissingBean(name = "gsswainLettuceDefaultsCustomizer")
-  public LettuceClientConfigurationBuilderCustomizer gsswainLettuceDefaultsCustomizer(
+  @ConditionalOnMissingBean(name = "customLettuceDefaultsCustomizer")
+  public LettuceClientConfigurationBuilderCustomizer customLettuceDefaultsCustomizer(
       RedisStarterProperties properties, MemorystoreSslOptionsFactory sslOptionsFactory) {
     return new LettuceDefaultsCustomizer(properties, sslOptionsFactory);
   }
@@ -73,7 +73,7 @@ public class RedisStarterAutoConfiguration {
    */
   @Bean(name = "redisTemplate")
   @ConditionalOnMissingBean(name = "redisTemplate")
-  public RedisTemplate<String, Object> gsswainRedisTemplate(
+  public RedisTemplate<String, Object> customRedisTemplate(
       RedisConnectionFactory connectionFactory,
       RedisStarterProperties properties,
       ObjectProvider<ObjectMapper> objectMapperProvider) {
@@ -102,7 +102,7 @@ public class RedisStarterAutoConfiguration {
   @Bean
   @ConditionalOnClass(RedisCacheConfiguration.class)
   @ConditionalOnMissingBean
-  public RedisCacheConfiguration gsswainRedisCacheConfiguration(
+  public RedisCacheConfiguration customRedisCacheConfiguration(
       RedisStarterProperties properties,
       Environment environment,
       ObjectProvider<ObjectMapper> objectMapperProvider) {

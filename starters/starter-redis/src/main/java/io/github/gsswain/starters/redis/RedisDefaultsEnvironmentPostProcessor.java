@@ -14,12 +14,12 @@ import org.springframework.core.env.MapPropertySource;
  */
 public class RedisDefaultsEnvironmentPostProcessor implements EnvironmentPostProcessor, Ordered {
 
-  public static final String PROPERTY_SOURCE_NAME = "gsswain-redis-defaults";
+  public static final String PROPERTY_SOURCE_NAME = "custom-redis-defaults";
 
   @Override
   public void postProcessEnvironment(
       ConfigurableEnvironment environment, SpringApplication application) {
-    boolean enabled = environment.getProperty("gsswain.redis.enabled", Boolean.class, true);
+    boolean enabled = environment.getProperty("custom.redis.enabled", Boolean.class, true);
     if (!enabled) {
       return;
     }
@@ -27,13 +27,13 @@ public class RedisDefaultsEnvironmentPostProcessor implements EnvironmentPostPro
     Map<String, Object> defaults = new LinkedHashMap<>();
     defaults.put(
         "spring.data.redis.timeout",
-        environment.getProperty("gsswain.redis.timeouts.command", "2s"));
+        environment.getProperty("custom.redis.timeouts.command", "2s"));
     defaults.put(
         "spring.data.redis.connect-timeout",
-        environment.getProperty("gsswain.redis.timeouts.connect", "2s"));
+        environment.getProperty("custom.redis.timeouts.connect", "2s"));
     defaults.put(
         "spring.data.redis.lettuce.shutdown-timeout",
-        environment.getProperty("gsswain.redis.timeouts.shutdown", "100ms"));
+        environment.getProperty("custom.redis.timeouts.shutdown", "100ms"));
 
     environment.getPropertySources().addLast(new MapPropertySource(PROPERTY_SOURCE_NAME, defaults));
   }

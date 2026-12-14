@@ -27,20 +27,20 @@ dependencies {
 - **RFC 7807 error handling:** `GlobalReactiveExceptionHandler` (for `@RestController`s) and `FunctionalErrorWebExceptionHandler` (`@Order(-2)` for `RouterFunction`/filter errors) produce Jackson 3 `application/problem+json` payloads with `timestamp` and `traceId`.
 - **Strict WebMVC isolation:** Verified by ArchUnit (`WebFluxStarterArchitectureTest`) — zero Servlet, WebMVC, Tomcat, or blocking `.block*()` calls.
 
-## Configuration Properties (`gsswain.webflux.*`)
+## Configuration Properties (`custom.webflux.*`)
 
 | Property | Default | Description |
 |---|---|---|
-| `gsswain.webflux.http2.enabled` | `true` | Applies default `server.http2.enabled=true` and Reactor Netty HTTP/2 settings. |
-| `gsswain.webflux.http2.max-concurrent-streams` | `256` | Maximum concurrent HTTP/2 streams per Netty connection. |
-| `gsswain.webflux.protobuf.enabled` | `true` | Registers `OffloadingProtobufDecoder` and `OffloadingProtobufEncoder`. |
-| `gsswain.webflux.protobuf.max-in-memory-size` | `2MB` | Hard cap on buffered Protobuf message bytes. |
-| `gsswain.webflux.protobuf.offload-threshold` | `64KB` | Payload size threshold above which Protobuf serde offloads to `Schedulers.boundedElastic()`. |
-| `gsswain.webflux.context-propagation.enabled` | `true` | Sets `spring.reactor.context-propagation=auto` and calls `Hooks.enableAutomaticContextPropagation()`. |
-| `gsswain.webflux.problem-details.enabled` | `true` | Enables reactive RFC 7807 error handlers. |
-| `gsswain.webflux.problem-details.include-trace-id` | `true` | Attaches active Micrometer `traceId` to `ProblemDetail` payloads. |
-| `gsswain.webflux.problem-details.include-stacktrace` | `false` | Attaches exception class name on 500 errors when explicitly enabled. |
-| `gsswain.webflux.logging.skip-binary-payloads` | `true` | Instructs `BinarySafeMediaTypes.shouldSkipBodyLogging` to skip binary payloads. |
+| `custom.webflux.http2.enabled` | `true` | Applies default `server.http2.enabled=true` and Reactor Netty HTTP/2 settings. |
+| `custom.webflux.http2.max-concurrent-streams` | `256` | Maximum concurrent HTTP/2 streams per Netty connection. |
+| `custom.webflux.protobuf.enabled` | `true` | Registers `OffloadingProtobufDecoder` and `OffloadingProtobufEncoder`. |
+| `custom.webflux.protobuf.max-in-memory-size` | `2MB` | Hard cap on buffered Protobuf message bytes. |
+| `custom.webflux.protobuf.offload-threshold` | `64KB` | Payload size threshold above which Protobuf serde offloads to `Schedulers.boundedElastic()`. |
+| `custom.webflux.context-propagation.enabled` | `true` | Sets `spring.reactor.context-propagation=auto` and calls `Hooks.enableAutomaticContextPropagation()`. |
+| `custom.webflux.problem-details.enabled` | `true` | Enables reactive RFC 7807 error handlers. |
+| `custom.webflux.problem-details.include-trace-id` | `true` | Attaches active Micrometer `traceId` to `ProblemDetail` payloads. |
+| `custom.webflux.problem-details.include-stacktrace` | `false` | Attaches exception class name on 500 errors when explicitly enabled. |
+| `custom.webflux.logging.skip-binary-payloads` | `true` | Instructs `BinarySafeMediaTypes.shouldSkipBodyLogging` to skip binary payloads. |
 
 ## Auto-Configured Beans & Override Hooks
 
@@ -48,9 +48,9 @@ All beans are guarded with `@ConditionalOnWebApplication(type = Type.REACTIVE)` 
 
 | Auto-Configuration | Bean | Class |
 |---|---|---|
-| `WebFluxNettyHttp2AutoConfiguration` | `gsswainNettyHttp2WebServerFactoryCustomizer` | `WebServerFactoryCustomizer<NettyReactiveWebServerFactory>` |
-| `WebFluxProtobufAutoConfiguration` | `gsswainProtobufCodecCustomizer` | `org.springframework.boot.http.codec.CodecCustomizer` |
-| `WebFluxContextPropagationAutoConfiguration` | `gsswainReactorContextPropagationInitializer` | `org.springframework.beans.factory.InitializingBean` |
+| `WebFluxNettyHttp2AutoConfiguration` | `customNettyHttp2WebServerFactoryCustomizer` | `WebServerFactoryCustomizer<NettyReactiveWebServerFactory>` |
+| `WebFluxProtobufAutoConfiguration` | `customProtobufCodecCustomizer` | `org.springframework.boot.http.codec.CodecCustomizer` |
+| `WebFluxContextPropagationAutoConfiguration` | `customReactorContextPropagationInitializer` | `org.springframework.beans.factory.InitializingBean` |
 | `WebFluxProblemDetailAutoConfiguration` | `globalReactiveExceptionHandler` | `io.github.gsswain.starters.webflux.GlobalReactiveExceptionHandler` |
 | `WebFluxProblemDetailAutoConfiguration` | `functionalErrorWebExceptionHandler` | `io.github.gsswain.starters.webflux.FunctionalErrorWebExceptionHandler` |
 

@@ -10,7 +10,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 /**
  * Enables a Testcontainers-managed {@link WireMockTestContainer} for a JUnit 6 test class,
  * automatically injecting {@code WireMock} / {@code WireMockTestContainer} parameters and binding
- * {@code gsswain.webclient.clients.<name>.base-url} properties for every listed client name.
+ * {@code custom.webclient.clients.<name>.base-url} properties for every listed client name.
  */
 @Target(ElementType.TYPE)
 @Retention(RetentionPolicy.RUNTIME)
@@ -19,7 +19,7 @@ import org.junit.jupiter.api.extension.ExtendWith;
 public @interface EnableWireMockContainer {
 
   /**
-   * Named clients under {@code gsswain.webclient.clients.<name>.base-url} to point at this WireMock
+   * Named clients under {@code custom.webclient.clients.<name>.base-url} to point at this WireMock
    * container.
    *
    * @return client names

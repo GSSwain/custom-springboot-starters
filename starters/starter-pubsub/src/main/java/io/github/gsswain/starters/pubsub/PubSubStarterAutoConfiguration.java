@@ -42,7 +42,7 @@ import tools.jackson.databind.json.JsonMapper;
     })
 @ConditionalOnClass(PubSubTemplate.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.pubsub",
+    prefix = "custom.pubsub",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)
@@ -81,7 +81,7 @@ public class PubSubStarterAutoConfiguration {
   @Bean
   @ConditionalOnBean({Tracer.class, Propagator.class})
   @ConditionalOnProperty(
-      prefix = "gsswain.pubsub.tracing",
+      prefix = "custom.pubsub.tracing",
       name = "enabled",
       havingValue = "true",
       matchIfMissing = true)
@@ -121,12 +121,12 @@ public class PubSubStarterAutoConfiguration {
   @ConditionalOnClass(HealthIndicator.class)
   @ConditionalOnBean(PubSubAdmin.class)
   @ConditionalOnProperty(
-      prefix = "gsswain.pubsub.health",
+      prefix = "custom.pubsub.health",
       name = "enabled",
       havingValue = "true",
       matchIfMissing = true)
-  @ConditionalOnMissingBean(name = "gsswainPubSubHealthIndicator")
-  public PubSubHealthIndicator gsswainPubSubHealthIndicator(
+  @ConditionalOnMissingBean(name = "customPubSubHealthIndicator")
+  public PubSubHealthIndicator customPubSubHealthIndicator(
       PubSubAdmin pubSubAdmin, PubSubStarterProperties properties) {
     var health = properties.health();
     return new PubSubHealthIndicator(pubSubAdmin, health.timeout(), health.probeTopic());

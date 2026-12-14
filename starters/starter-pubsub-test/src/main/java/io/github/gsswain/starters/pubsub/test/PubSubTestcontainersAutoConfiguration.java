@@ -21,7 +21,7 @@ import org.testcontainers.gcloud.PubSubEmulatorContainer;
 @AutoConfiguration(before = {GcpContextAutoConfiguration.class, GcpPubSubAutoConfiguration.class})
 @ConditionalOnClass(PubSubEmulatorContainer.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.pubsub.test",
+    prefix = "custom.pubsub.test",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)

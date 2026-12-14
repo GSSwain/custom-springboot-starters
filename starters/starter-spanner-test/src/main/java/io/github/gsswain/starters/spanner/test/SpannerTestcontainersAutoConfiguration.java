@@ -25,7 +25,7 @@ import org.testcontainers.utility.DockerImageName;
 @AutoConfiguration(before = {GcpContextAutoConfiguration.class, GcpSpannerAutoConfiguration.class})
 @ConditionalOnClass(SpannerEmulatorContainer.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.spanner.test",
+    prefix = "custom.spanner.test",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)

@@ -24,7 +24,7 @@ import org.testcontainers.utility.DockerImageName;
     })
 @ConditionalOnClass(PostgreSQLContainer.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.postgres.test",
+    prefix = "custom.postgres.test",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)
@@ -93,7 +93,7 @@ public class PostgresTestcontainersAutoConfiguration {
    */
   @Bean
   @ConditionalOnProperty(
-      prefix = "gsswain.postgres.test",
+      prefix = "custom.postgres.test",
       name = "disable-cloud-sql",
       havingValue = "true",
       matchIfMissing = true)

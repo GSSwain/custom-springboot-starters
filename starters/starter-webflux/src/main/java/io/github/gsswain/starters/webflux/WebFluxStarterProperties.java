@@ -4,7 +4,7 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.util.unit.DataSize;
 
 /**
- * Configuration properties for {@code springboot-starter-webflux} under the {@code gsswain.webflux}
+ * Configuration properties for {@code springboot-starter-webflux} under the {@code custom.webflux}
  * prefix.
  *
  * @param http2 Reactor Netty HTTP/2 defaults
@@ -13,7 +13,7 @@ import org.springframework.util.unit.DataSize;
  * @param problemDetails RFC 7807 / RFC 9457 reactive error handling settings
  * @param logging binary payload logging guard settings
  */
-@ConfigurationProperties(prefix = "gsswain.webflux")
+@ConfigurationProperties(prefix = "custom.webflux")
 public record WebFluxStarterProperties(
     Http2 http2,
     Protobuf protobuf,

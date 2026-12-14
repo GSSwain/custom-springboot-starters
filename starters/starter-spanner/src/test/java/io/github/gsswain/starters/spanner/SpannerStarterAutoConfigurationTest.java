@@ -74,7 +74,7 @@ class SpannerStarterAutoConfigurationTest {
   @Test
   void backsOffWhenDisabled() {
     contextRunner
-        .withPropertyValues("gsswain.spanner.enabled=false")
+        .withPropertyValues("custom.spanner.enabled=false")
         .run(context -> {
           assertThat(context).doesNotHaveBean(SessionPoolOptions.class);
           assertThat(context).doesNotHaveBean(SpannerObservationHelper.class);
@@ -86,8 +86,8 @@ class SpannerStarterAutoConfigurationTest {
   void disablesHealthIndicatorWhenPropertyFalse() {
     contextRunner
         .withPropertyValues(
-            "gsswain.spanner.health.enabled=false",
-            "gsswain.spanner.observability.record-statement=true")
+            "custom.spanner.health.enabled=false",
+            "custom.spanner.observability.record-statement=true")
         .run(context -> {
           assertThat(context).doesNotHaveBean(SpannerHealthIndicator.class);
           assertThat(context.getBean(SpannerObservationHelper.class).isRecordStatement()).isTrue();

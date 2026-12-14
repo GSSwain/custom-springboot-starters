@@ -3,15 +3,15 @@ package io.github.gsswain.starters.core.properties;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
-/** Configuration properties for {@code springboot-starter-core} under {@code gsswain.core.*}. */
-@ConfigurationProperties(prefix = "gsswain.core")
-public record GsswainCoreProperties(
+/** Configuration properties for {@code springboot-starter-core} under {@code custom.core.*}. */
+@ConfigurationProperties(prefix = "custom.core")
+public record CoreStarterProperties(
     @DefaultValue("true") boolean enabled,
     @DefaultValue("local") String environment,
     @DefaultValue Logging logging,
     @DefaultValue Tracing tracing) {
 
-  public GsswainCoreProperties {
+  public CoreStarterProperties {
     if (environment == null || environment.isBlank()) {
       environment = "local";
     }
@@ -44,7 +44,7 @@ public record GsswainCoreProperties(
     public Tracing {
       if (samplingProbability < 0.0 || samplingProbability > 1.0) {
         throw new IllegalArgumentException(
-            "gsswain.core.tracing.sampling-probability must be between 0.0 and 1.0");
+            "custom.core.tracing.sampling-probability must be between 0.0 and 1.0");
       }
     }
   }

@@ -8,19 +8,19 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.web.client.RestClient;
 import org.springframework.web.reactive.function.client.WebClient;
 
-/** Auto-configures {@link GsswainHttpClientFactory} for building named HTTP clients. */
+/** Auto-configures {@link HttpClientFactory} for building named HTTP clients. */
 @AutoConfiguration(
     after = {ReactiveWebClientAutoConfiguration.class, BlockingRestClientAutoConfiguration.class})
 @EnableConfigurationProperties(WebClientStarterProperties.class)
-public class GsswainClientFactoryAutoConfiguration {
+public class HttpClientFactoryAutoConfiguration {
 
   @Bean
   @ConditionalOnMissingBean
-  public GsswainHttpClientFactory gsswainHttpClientFactory(
+  public HttpClientFactory customHttpClientFactory(
       WebClientStarterProperties properties,
       ObjectProvider<WebClient.Builder> webClientBuilderProvider,
       ObjectProvider<RestClient.Builder> restClientBuilderProvider) {
-    return new DefaultGsswainHttpClientFactory(
+    return new DefaultHttpClientFactory(
         properties, webClientBuilderProvider, restClientBuilderProvider);
   }
 }

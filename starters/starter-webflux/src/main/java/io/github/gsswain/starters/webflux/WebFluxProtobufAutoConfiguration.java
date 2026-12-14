@@ -20,7 +20,7 @@ import org.springframework.http.codec.protobuf.ProtobufEncoder;
 @ConditionalOnClass({Message.class, ProtobufEncoder.class, ProtobufDecoder.class})
 @EnableConfigurationProperties(WebFluxStarterProperties.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.webflux.protobuf",
+    prefix = "custom.webflux.protobuf",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)
@@ -34,8 +34,8 @@ public class WebFluxProtobufAutoConfiguration {
    * @return reactive codec customizer
    */
   @Bean
-  @ConditionalOnMissingBean(name = "gsswainProtobufCodecCustomizer")
-  public CodecCustomizer gsswainProtobufCodecCustomizer(WebFluxStarterProperties properties) {
+  @ConditionalOnMissingBean(name = "customProtobufCodecCustomizer")
+  public CodecCustomizer customProtobufCodecCustomizer(WebFluxStarterProperties properties) {
     int maxBytes = Math.toIntExact(properties.protobuf().maxInMemorySize().toBytes());
     int offloadBytes = Math.toIntExact(properties.protobuf().offloadThreshold().toBytes());
 

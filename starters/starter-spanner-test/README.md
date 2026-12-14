@@ -17,17 +17,17 @@ dependencies {
 - **`SpannerDdlScriptParser`:** Deterministically loads and parses DDL files from `classpath*:db/spanner/*.sql` (stripping `--` and `/* ... */` comments while preserving quoted literals).
 - **`SpannerEmulatorBootstrapper.truncateAllTables(DatabaseClient)`:** Utility to wipe all user tables between integration tests cleanly.
 
-## Configuration Properties (`gsswain.spanner.test.*`)
+## Configuration Properties (`custom.spanner.test.*`)
 
 | Property | Default | Description |
 |---|---|---|
-| `gsswain.spanner.test.enabled` | `true` | Enables Testcontainers Spanner emulator auto-wiring. |
-| `gsswain.spanner.test.image` | `gcr.io/cloud-spanner-emulator/emulator:1.5.29` | Docker image for the Cloud Spanner emulator. |
-| `gsswain.spanner.test.project-id` | `test-project` | Synthetic GCP project ID in the emulator. |
-| `gsswain.spanner.test.instance-id` | `test-instance` | Emulator instance ID created on bootstrap. |
-| `gsswain.spanner.test.database` | `test-db` | Emulator database ID created on bootstrap. |
-| `gsswain.spanner.test.ddl-locations` | `classpath*:db/spanner/*.sql` | Spring resource patterns for DDL scripts applied on startup. |
-| `gsswain.spanner.test.reuse` | `false` | Enables Testcontainers reusable container lifecycle. |
+| `custom.spanner.test.enabled` | `true` | Enables Testcontainers Spanner emulator auto-wiring. |
+| `custom.spanner.test.image` | `gcr.io/cloud-spanner-emulator/emulator:1.5.29` | Docker image for the Cloud Spanner emulator. |
+| `custom.spanner.test.project-id` | `test-project` | Synthetic GCP project ID in the emulator. |
+| `custom.spanner.test.instance-id` | `test-instance` | Emulator instance ID created on bootstrap. |
+| `custom.spanner.test.database` | `test-db` | Emulator database ID created on bootstrap. |
+| `custom.spanner.test.ddl-locations` | `classpath*:db/spanner/*.sql` | Spring resource patterns for DDL scripts applied on startup. |
+| `custom.spanner.test.reuse` | `false` | Enables Testcontainers reusable container lifecycle. |
 
 ## Test Annotation (`@EnableSpannerEmulatorTest`)
 

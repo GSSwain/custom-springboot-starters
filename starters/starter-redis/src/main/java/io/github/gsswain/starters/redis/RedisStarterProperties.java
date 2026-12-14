@@ -4,8 +4,8 @@ import java.time.Duration;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
-/** Configuration properties for {@code springboot-starter-redis} under {@code gsswain.redis.*}. */
-@ConfigurationProperties(prefix = "gsswain.redis")
+/** Configuration properties for {@code springboot-starter-redis} under {@code custom.redis.*}. */
+@ConfigurationProperties(prefix = "custom.redis")
 public record RedisStarterProperties(
     @DefaultValue("true") boolean enabled,
     @DefaultValue Timeouts timeouts,

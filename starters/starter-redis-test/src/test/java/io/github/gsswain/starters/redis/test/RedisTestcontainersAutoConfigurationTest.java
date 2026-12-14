@@ -49,8 +49,8 @@ class RedisTestcontainersAutoConfigurationTest {
     assertThat(registered)
         .containsEntry("spring.data.redis.host", "localhost")
         .containsEntry("spring.data.redis.port", 16379)
-        .containsEntry("gsswain.redis.tls.enabled", "false")
-        .containsEntry("gsswain.redis.auth.mode", "NONE");
+        .containsEntry("custom.redis.tls.enabled", "false")
+        .containsEntry("custom.redis.auth.mode", "NONE");
 
     GenericContainer<?> stoppedRedis = mock(GenericContainer.class);
     when(stoppedRedis.isRunning()).thenReturn(false);
@@ -62,7 +62,7 @@ class RedisTestcontainersAutoConfigurationTest {
         .redisContainerProperties(stoppedRedis, keepSec)
         .accept((name, supplier) -> regKeep.put(name, supplier.get()));
     verify(stoppedRedis).start();
-    assertThat(regKeep).doesNotContainKey("gsswain.redis.tls.enabled");
+    assertThat(regKeep).doesNotContainKey("custom.redis.tls.enabled");
 
     RedisConnectionFactory factory = mock(RedisConnectionFactory.class);
     RedisConnection conn = mock(RedisConnection.class);
@@ -83,7 +83,7 @@ class RedisTestcontainersAutoConfigurationTest {
   void backsOffWhenDisabled() {
     new ApplicationContextRunner()
         .withConfiguration(AutoConfigurations.of(RedisTestcontainersAutoConfiguration.class))
-        .withPropertyValues("gsswain.redis.test.enabled=false")
+        .withPropertyValues("custom.redis.test.enabled=false")
         .run(context -> {
           assertThat(context).doesNotHaveBean("redisContainer");
           assertThat(context).doesNotHaveBean(DynamicPropertyRegistrar.class);

@@ -20,7 +20,7 @@ import tools.jackson.databind.json.JsonMapper;
 @ConditionalOnWebApplication(type = Type.REACTIVE)
 @EnableConfigurationProperties(WebFluxStarterProperties.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.webflux.problem-details",
+    prefix = "custom.webflux.problem-details",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)

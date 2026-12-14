@@ -24,15 +24,15 @@ import org.springframework.web.client.RestClient;
 public class BlockingRestClientAutoConfiguration {
 
   @Bean
-  @ConditionalOnMissingBean(name = "gsswainJdkClientHttpRequestFactory")
-  public JdkClientHttpRequestFactory gsswainJdkClientHttpRequestFactory(
+  @ConditionalOnMissingBean(name = "customJdkClientHttpRequestFactory")
+  public JdkClientHttpRequestFactory customJdkClientHttpRequestFactory(
       WebClientStarterProperties properties) {
     return buildJdkRequestFactory(properties.http2(), properties.timeouts());
   }
 
   @Bean
-  @ConditionalOnMissingBean(name = "gsswainRestClientCustomizer")
-  public RestClientCustomizer gsswainRestClientCustomizer(
+  @ConditionalOnMissingBean(name = "customRestClientCustomizer")
+  public RestClientCustomizer customRestClientCustomizer(
       WebClientStarterProperties properties,
       JdkClientHttpRequestFactory requestFactory,
       ObjectProvider<ObservationRegistry> observationRegistryProvider) {

@@ -50,18 +50,18 @@ class WebClientWireMockIntegrationTest {
 
   private static WireMock wireMock;
 
-  @Autowired GsswainHttpClientFactory clientFactory;
+  @Autowired HttpClientFactory clientFactory;
   @Autowired Tracer tracer;
 
   @DynamicPropertySource
   static void registerProperties(DynamicPropertyRegistry registry) {
     String baseUrl = "http://" + WIREMOCK.getHost() + ":" + WIREMOCK.getMappedPort(8080);
-    registry.add("gsswain.webclient.clients.downstream.base-url", () -> baseUrl);
-    registry.add("gsswain.webclient.clients.fast.base-url", () -> baseUrl);
-    registry.add("gsswain.webclient.clients.fast.timeouts.connect", () -> "1s");
-    registry.add("gsswain.webclient.clients.fast.timeouts.read", () -> "300ms");
-    registry.add("gsswain.webclient.clients.fast.timeouts.write", () -> "300ms");
-    registry.add("gsswain.webclient.clients.fast.timeouts.response", () -> "300ms");
+    registry.add("custom.webclient.clients.downstream.base-url", () -> baseUrl);
+    registry.add("custom.webclient.clients.fast.base-url", () -> baseUrl);
+    registry.add("custom.webclient.clients.fast.timeouts.connect", () -> "1s");
+    registry.add("custom.webclient.clients.fast.timeouts.read", () -> "300ms");
+    registry.add("custom.webclient.clients.fast.timeouts.write", () -> "300ms");
+    registry.add("custom.webclient.clients.fast.timeouts.response", () -> "300ms");
   }
 
   @BeforeAll
