@@ -15,7 +15,7 @@
     - `gradle/libs.versions.toml` pins the full verified Nov 2026 baseline (Boot `4.1.3`, Cloud `2025.1.2`, GCP `8.3.1`, Testcontainers `2.0.5`, `logstash-logback-encoder` `9.0`, `protobuf-java` `4.36.2`, `protobuf` plugin `0.10.1`, Pact `4.7.7`, ArchUnit `1.5.0`, WireMock Jetty 12 `3.13.2`, `datasource-micrometer[:spring-boot]` `2.3.0`, Spotless `8.12.0`, JaCoCo `0.8.16`, PITest `1.19.0` / `1.30.2` / `pitest-junit5-plugin` `1.2.3`, CycloneDX `3.6.1`).
   - **Verify:** `./gradlew --version && ./gradlew projects`
 
-- [x] **T1.2: Implement `platform/bom` (`springboot-starters-bom`) & `platform/catalog` (`gsswain-starters-catalog`) with verification tests**
+- [x] **T1.2: Implement `platform/bom` (`springboot-starters-bom`) & `platform/catalog` (`custom-starters-catalog`) with verification tests**
   - **Owner:** `foundation-platform`
   - **Files:** `platform/bom/build.gradle.kts`, `platform/bom/src/test/kotlin/io/github/gsswain/starters/platform/BomVerificationTest.kt`, `platform/catalog/build.gradle.kts`, `platform/catalog/src/test/kotlin/io/github/gsswain/starters/platform/CatalogVerificationTest.kt`
   - **Acceptance:**
@@ -55,7 +55,7 @@
   - **Owner:** `core-starter`
   - **Files:** `starters/starter-core/**`
   - **Acceptance:**
-    - `GsswainCoreProperties` (`gsswain.core.*`), `GsswainCoreEnvironmentPostProcessor` (`META-INF/spring.factories` setting lowest-precedence Virtual Threads, Actuator `health,info,prometheus` + k8s probes, W3C tracing, GCP JSON logging config), `GsswainCoreAutoConfiguration` (`AutoConfiguration.imports`), `GcpCloudLoggingJsonProvider` + `GcpSeverityMapper` (`logstash-logback-encoder:9.0` + Jackson 3 `tools.jackson.core.JsonGenerator`), `logback-gcp-json.xml`, `logback-console.xml`, `CommonMetricsTagsCustomizer`.
+    - `CoreStarterProperties` (`custom.core.*`), `CoreDefaultsEnvironmentPostProcessor` (`META-INF/spring.factories` setting lowest-precedence Virtual Threads, Actuator `health,info,prometheus` + k8s probes, W3C tracing, GCP JSON logging config), `CoreStarterAutoConfiguration` (`AutoConfiguration.imports`), `GcpCloudLoggingJsonProvider` + `GcpSeverityMapper` (`logstash-logback-encoder:9.0` + Jackson 3 `tools.jackson.core.JsonGenerator`), `logback-gcp-json.xml`, `logback-console.xml`, `CommonMetricsTagsCustomizer`.
     - Unit (`ApplicationContextRunner`), ArchUnit (`archunit-junit6` proving zero WebMVC/WebFlux/Jackson 2/GCP SDK deps), JaCoCo >=80%/70%, PITest >=60%, Spotless all pass.
   - **Verify:** `./gradlew :starters:starter-core:qualityCheck`
 
@@ -75,7 +75,7 @@
   - **Owner:** `web-mvc-worker` (Wave 4A)
   - **Files:** `starters/starter-web/**`, `starters/starter-web-test/**`
   - **Acceptance:**
-    - `WebStarterProperties` (`gsswain.web.*`), `WebDefaultsEnvironmentPostProcessor` (`server.http2.enabled=true`, `spring.mvc.problemdetails.enabled=true`), `WebProtobufAutoConfiguration` (`BinaryProtobufHttpMessageConverter` for `application/x-protobuf` & `application/protobuf` keeping Jackson 3 JSON default), `WebProblemDetailAutoConfiguration` + `GlobalWebExceptionHandler` (RFC 7807 + `traceId`, no stacktraces).
+    - `WebStarterProperties` (`custom.web.*`), `WebDefaultsEnvironmentPostProcessor` (`server.http2.enabled=true`, `spring.mvc.problemdetails.enabled=true`), `WebProtobufAutoConfiguration` (`BinaryProtobufHttpMessageConverter` for `application/x-protobuf` & `application/protobuf` keeping Jackson 3 JSON default), `WebProblemDetailAutoConfiguration` + `GlobalWebExceptionHandler` (RFC 7807 + `traceId`, no stacktraces).
     - `starter-web-test`: `ProtobufMockMvcSupport`, `ProblemDetailResultMatchers`, `@WebIntegrationTest`.
     - Integration test verifies real Tomcat 11 HTTP/2 (`h2c` + TLS ALPN) & Protobuf round-trip; ArchUnit verifies zero WebFlux server deps; JaCoCo >=80%/70%, PITest >=60%.
   - **Verify:** `./gradlew :starters:starter-web:qualityCheck :starters:starter-web-test:qualityCheck`
@@ -84,7 +84,7 @@
   - **Owner:** `web-flux-worker` (Wave 4A)
   - **Files:** `starters/starter-webflux/**`, `starters/starter-webflux-test/**`
   - **Acceptance:**
-    - `WebFluxStarterProperties` (`gsswain.webflux.*`), `WebFluxDefaultsEnvironmentPostProcessor` (`server.http2.enabled=true`, `spring.reactor.context-propagation=auto`, `spring.webflux.problemdetails.enabled=true`), `WebFluxNettyHttp2AutoConfiguration`, `WebFluxProtobufAutoConfiguration` (`OffloadingProtobufDecoder`/`Encoder` offloading >`64KB` to `boundedElastic` with safe `DataBuffer` release), `BinarySafeMediaTypes`, `WebFluxContextPropagationAutoConfiguration`, `WebFluxProblemDetailAutoConfiguration` (`GlobalReactiveExceptionHandler` + `FunctionalErrorWebExceptionHandler`).
+    - `WebFluxStarterProperties` (`custom.webflux.*`), `WebFluxDefaultsEnvironmentPostProcessor` (`server.http2.enabled=true`, `spring.reactor.context-propagation=auto`, `spring.webflux.problemdetails.enabled=true`), `WebFluxNettyHttp2AutoConfiguration`, `WebFluxProtobufAutoConfiguration` (`OffloadingProtobufDecoder`/`Encoder` offloading >`64KB` to `boundedElastic` with safe `DataBuffer` release), `BinarySafeMediaTypes`, `WebFluxContextPropagationAutoConfiguration`, `WebFluxProblemDetailAutoConfiguration` (`GlobalReactiveExceptionHandler` + `FunctionalErrorWebExceptionHandler`).
     - `starter-webflux-test`: `ProtobufWebTestClientSupport`, `ProblemDetailWebTestClientAssertions`, `ReactiveContextPropagationAssertions`, `@WebFluxIntegrationTest`.
     - Integration tests verify Reactor Netty HTTP/2 (`h2c` + ALPN), Protobuf with Netty `PARANOID` leak detection, and OTel/MDC context propagation across `boundedElastic`; ArchUnit verifies zero Servlet/WebMVC/Tomcat deps; JaCoCo >=80%/70%, PITest >=60%.
   - **Verify:** `./gradlew :starters:starter-webflux:qualityCheck :starters:starter-webflux-test:qualityCheck`
@@ -93,7 +93,7 @@
   - **Owner:** `web-client-worker` (Wave 4A)
   - **Files:** `starters/starter-webclient/**`, `starters/starter-webclient-test/**`
   - **Acceptance:**
-    - `WebClientStarterProperties` (`gsswain.webclient.*`), `ReactiveWebClientAutoConfiguration` (`WebClientCustomizer` on Reactor Netty HTTP/2), `BlockingRestClientAutoConfiguration` (`RestClientCustomizer` on JDK 25 `HttpClient` HTTP/2), `GsswainClientFactoryAutoConfiguration` + `GsswainHttpClientFactory`, Protobuf codecs, W3C `traceparent` observation, timeouts/pools.
+    - `WebClientStarterProperties` (`custom.webclient.*`), `ReactiveWebClientAutoConfiguration` (`WebClientCustomizer` on Reactor Netty HTTP/2), `BlockingRestClientAutoConfiguration` (`RestClientCustomizer` on JDK 25 `HttpClient` HTTP/2), `HttpClientFactoryAutoConfiguration` + `HttpClientFactory`, Protobuf codecs, W3C `traceparent` observation, timeouts/pools.
     - `starter-webclient-test`: `WireMockTestContainer` (`wiremock/wiremock:3.13.2` + `wiremock-jetty12:3.13.2`), `@EnableWireMockContainer`, `WireMockContainerExtension`, `ProtobufWireMockSupport`.
     - Integration tests prove HTTP/2, Protobuf, W3C `traceparent`, and timeout enforcement against Testcontainers WireMock; Pact consumer contract test (`junit5`) passes; ArchUnit verifies zero Tomcat/Servlet/WebFlux-server bleed; JaCoCo >=80%/70%, PITest >=60%.
   - **Verify:** `./gradlew :starters:starter-webclient:qualityCheck :starters:starter-webclient-test:qualityCheck`
@@ -102,8 +102,8 @@
   - **Owner:** `gcp-pubsub-worker` (Wave 4B)
   - **Files:** `starters/starter-pubsub/**`, `starters/starter-pubsub-test/**`
   - **Acceptance:**
-    - `PubSubStarterProperties` (`gsswain.pubsub.*`), `PubSubDefaultsEnvironmentPostProcessor`, `PubSubStarterAutoConfiguration`, `PubSubHealthIndicator`, Jackson 3 & Protobuf `PubSubPayloadSerializer`, `PubSubTraceContextPropagator`, `TracedPubSubPublisher`, `TracedPubSubMessageHandler`.
-    - `starter-pubsub-test`: `PubSubTestProperties` (`gsswain.pubsub.test.*`), `PubSubTestcontainersAutoConfiguration` (`org.testcontainers.gcloud.PubSubEmulatorContainer`), `PubSubEmulatorContainerHolder`, `PubSubEmulatorBootstrapper`, `@EnablePubSubEmulatorTest`.
+    - `PubSubStarterProperties` (`custom.pubsub.*`), `PubSubDefaultsEnvironmentPostProcessor`, `PubSubStarterAutoConfiguration`, `PubSubHealthIndicator`, Jackson 3 & Protobuf `PubSubPayloadSerializer`, `PubSubTraceContextPropagator`, `TracedPubSubPublisher`, `TracedPubSubMessageHandler`.
+    - `starter-pubsub-test`: `PubSubTestProperties` (`custom.pubsub.test.*`), `PubSubTestcontainersAutoConfiguration` (`org.testcontainers.gcloud.PubSubEmulatorContainer`), `PubSubEmulatorContainerHolder`, `PubSubEmulatorBootstrapper`, `@EnablePubSubEmulatorTest`.
     - Testcontainers integration test proves publish/subscribe + W3C traceparent attribute round-trip + JSON/Protobuf codecs + health indicator; JaCoCo >=80%/70%, PITest >=60%.
   - **Verify:** `./gradlew :starters:starter-pubsub:qualityCheck :starters:starter-pubsub-test:qualityCheck`
 
@@ -111,8 +111,8 @@
   - **Owner:** `gcp-spanner-worker` (Wave 4B)
   - **Files:** `starters/starter-spanner/**`, `starters/starter-spanner-test/**`
   - **Acceptance:**
-    - `SpannerStarterProperties` (`gsswain.spanner.*`), `SpannerStarterAutoConfiguration`, `SpannerOptionsConfiguration` (session pool & timeouts), `SpannerHealthIndicator` (`SELECT 1`), `SpannerObservationHelper` & `SpannerOpenTelemetryCustomizer` (PII-safe query tracing).
-    - `starter-spanner-test`: `SpannerTestProperties` (`gsswain.spanner.test.*`, default `classpath*:db/spanner/*.sql`), `SpannerTestcontainersAutoConfiguration` (`org.testcontainers.gcloud.SpannerEmulatorContainer`), `SpannerEmulatorBootstrapper`, `SpannerDdlScriptParser`, `@EnableSpannerEmulatorTest`.
+    - `SpannerStarterProperties` (`custom.spanner.*`), `SpannerStarterAutoConfiguration`, `SpannerOptionsConfiguration` (session pool & timeouts), `SpannerHealthIndicator` (`SELECT 1`), `SpannerObservationHelper` & `SpannerOpenTelemetryCustomizer` (PII-safe query tracing).
+    - `starter-spanner-test`: `SpannerTestProperties` (`custom.spanner.test.*`, default `classpath*:db/spanner/*.sql`), `SpannerTestcontainersAutoConfiguration` (`org.testcontainers.gcloud.SpannerEmulatorContainer`), `SpannerEmulatorBootstrapper`, `SpannerDdlScriptParser`, `@EnableSpannerEmulatorTest`.
     - Testcontainers integration test proves emulator bootstrap, DDL execution, CRUD, tracing, and health check; JaCoCo >=80%/70%, PITest >=60%.
   - **Verify:** `./gradlew :starters:starter-spanner:qualityCheck :starters:starter-spanner-test:qualityCheck`
 
@@ -120,8 +120,8 @@
   - **Owner:** `gcp-postgres-worker` (Wave 4C)
   - **Files:** `starters/starter-postgres/**`, `starters/starter-postgres-test/**`
   - **Acceptance:**
-    - `PostgresStarterProperties` (`gsswain.postgres.*`), `PostgresDefaultsEnvironmentPostProcessor`, `PostgresStarterAutoConfiguration`, `HikariDefaultsBeanPostProcessor` (pool + `statement_timeout`/`lock_timeout`), `PostgresObservabilityAutoConfiguration` (`datasource-micrometer-spring-boot:2.3.0` + Hikari metrics), Flyway defaults. Strictly JDBC (no R2DBC).
-    - `starter-postgres-test`: `PostgresTestProperties` (`gsswain.postgres.test.*`), `PostgresTestcontainersAutoConfiguration` (`org.testcontainers.postgresql.PostgreSQLContainer` + `@ServiceConnection`), `DisableCloudSqlEnvironmentPostProcessor` (`spring.cloud.gcp.sql.enabled=false`), `@EnablePostgresTest`.
+    - `PostgresStarterProperties` (`custom.postgres.*`), `PostgresDefaultsEnvironmentPostProcessor`, `PostgresStarterAutoConfiguration`, `HikariDefaultsBeanPostProcessor` (pool + `statement_timeout`/`lock_timeout`), `PostgresObservabilityAutoConfiguration` (`datasource-micrometer-spring-boot:2.3.0` + Hikari metrics), Flyway defaults. Strictly JDBC (no R2DBC).
+    - `starter-postgres-test`: `PostgresTestProperties` (`custom.postgres.test.*`), `PostgresTestcontainersAutoConfiguration` (`org.testcontainers.postgresql.PostgreSQLContainer` + `@ServiceConnection`), `DisableCloudSqlEnvironmentPostProcessor` (`spring.cloud.gcp.sql.enabled=false`), `@EnablePostgresTest`.
     - Testcontainers integration test proves Flyway migration, Hikari pool/timeout defaults, JDBC OTel spans/metrics, and disabled Cloud SQL Socket Factory; JaCoCo >=80%/70%, PITest >=60%.
   - **Verify:** `./gradlew :starters:starter-postgres:qualityCheck :starters:starter-postgres-test:qualityCheck`
 
@@ -129,8 +129,8 @@
   - **Owner:** `gcp-redis-worker` (Wave 4C)
   - **Files:** `starters/starter-redis/**`, `starters/starter-redis-test/**`
   - **Acceptance:**
-    - `RedisStarterProperties` (`gsswain.redis.*`), `RedisDefaultsEnvironmentPostProcessor`, `RedisStarterAutoConfiguration`, `LettuceDefaultsCustomizer`, `MemorystoreSslOptionsFactory` (CA PEM), `GcpIamRedisCredentialsProvider`, `Jackson3RedisSerializer` (`tools.jackson.*`), `ProtobufRedisSerializer`, `LettuceObservabilityAutoConfiguration`.
-    - `starter-redis-test`: `RedisTestProperties` (`gsswain.redis.test.*`), `RedisTestcontainersAutoConfiguration` (`GenericContainer("redis:7-alpine")` + `@ServiceConnection(name = "redis")`, disabling Memorystore TLS/IAM), `RedisTestHelper`, `@EnableRedisTest`.
+    - `RedisStarterProperties` (`custom.redis.*`), `RedisDefaultsEnvironmentPostProcessor`, `RedisStarterAutoConfiguration`, `LettuceDefaultsCustomizer`, `MemorystoreSslOptionsFactory` (CA PEM), `GcpIamRedisCredentialsProvider`, `Jackson3RedisSerializer` (`tools.jackson.*`), `ProtobufRedisSerializer`, `LettuceObservabilityAutoConfiguration`.
+    - `starter-redis-test`: `RedisTestProperties` (`custom.redis.test.*`), `RedisTestcontainersAutoConfiguration` (`GenericContainer("redis:7-alpine")` + `@ServiceConnection(name = "redis")`, disabling Memorystore TLS/IAM), `RedisTestHelper`, `@EnableRedisTest`.
     - Testcontainers integration test proves Jackson 3 & Protobuf round-trip, `CacheManager` key prefix/TTL, and Lettuce metrics/tracing; JaCoCo >=80%/70%, PITest >=60%.
   - **Verify:** `./gradlew :starters:starter-redis:qualityCheck :starters:starter-redis-test:qualityCheck`
 
@@ -178,7 +178,7 @@
   - **Files:** `README.md`, `docs/architecture.md`, `docs/consumer-guide.md`, `docs/testing-and-quality.md`, `docs/release-and-dependabot.md`, `platform/bom/README.md`, `platform/catalog/README.md`, `convention-plugins/README.md`, `starters/*/README.md` (16 starter READMEs)
   - **Acceptance:**
     - Root `README.md` provides copy-pasteable single-version onboarding, compatibility matrix, and full 12-module table.
-    - `docs/*` cover architecture, GitHub Packages auth, `gsswain.*` property reference, test suites/quality gates, and Boot-aligned release / Dependabot automation.
+    - `docs/*` cover architecture, GitHub Packages auth, `custom.*` property reference, test suites/quality gates, and Boot-aligned release / Dependabot automation.
     - Every starter and `*-test` starter has a uniform README documenting coordinates, properties, auto-configured beans, and test annotation usage.
   - **Verify:** Verify all markdown file links & zero stale version numbers (`3.5.x`, `4.0.x`, Jackson 2, JUnit 4, TC 1.x).
 

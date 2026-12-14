@@ -5,7 +5,7 @@
 Provide the monorepo's single authoritative dependency-management foundation via two published Gradle platform artifacts:
 
 1. **`io.github.gsswain.starters:springboot-starters-bom`** (`platform/bom`): A Maven Bill of Materials (`java-platform`) that imports the curated upstream BOMs (Spring Boot, Spring Cloud, Spring Cloud GCP, Testcontainers) and constrains every internal starter (`springboot-starter-*`, `springboot-starter-*-test`) and non-BOM library to verified, compatible versions.
-2. **`io.github.gsswain.starters:gsswain-starters-catalog`** (`platform/catalog`): A published Gradle Version Catalog (`version-catalog`) mirroring `gradle/libs.versions.toml` plus typed aliases for all `springboot-starter-*` modules for consumers who opt into Gradle catalog aliases alongside the `spring-boot-app` convention plugin.
+2. **`io.github.gsswain.starters:custom-starters-catalog`** (`platform/catalog`): A published Gradle Version Catalog (`version-catalog`) mirroring `gradle/libs.versions.toml` plus typed aliases for all `springboot-starter-*` modules for consumers who opt into Gradle catalog aliases alongside the `spring-boot-app` convention plugin.
 
 Together with `convention-plugins`, `springboot-starters-bom` guarantees the **single-version consumer contract**: upgrading one version number in a downstream `build.gradle.kts` atomically upgrades Spring Boot, Spring Cloud GCP, all starters, and all test/quality libraries with zero version conflicts.
 
@@ -67,7 +67,7 @@ platform/
 │               └── io/github/gsswain/starters/platform/
 │                   └── BomVerificationTest.kt   # Verifies POM completeness & zero-conflict resolution
 └── catalog/
-    ├── build.gradle.kts                # version-catalog + maven-publish (gsswain-starters-catalog)
+    ├── build.gradle.kts                # version-catalog + maven-publish (custom-starters-catalog)
     └── src/
         └── test/
             └── kotlin/
@@ -173,7 +173,7 @@ description = "Published Gradle Version Catalog for custom-springboot-starters"
 catalog {
     versionCatalog {
         from(files("../../gradle/libs.versions.toml"))
-        val startersVersion = version("gsswain-starters", project.version.toString())
+        val startersVersion = version("custom-starters", project.version.toString())
 
         listOf(
             "core", "web", "webflux", "webclient",
@@ -190,7 +190,7 @@ catalog {
 publishing {
     publications {
         create<MavenPublication>("maven") {
-            artifactId = "gsswain-starters-catalog"
+            artifactId = "custom-starters-catalog"
             from(components["versionCatalog"])
         }
     }

@@ -40,12 +40,12 @@
 
 | # | Wave | Capability / Module | Directory | Published Artifact(s) | Spec File | Direct Dependencies | Summary |
 |---|---|---|---|---|---|---|---|
-| 1 | Wave 1 | **Platform BOM & Catalog** | `platform/bom`, `platform/catalog` | `springboot-starters-bom`, `gsswain-starters-catalog` | `spec/SPEC-platform-bom.md` | None (root `gradle/libs.versions.toml`) | Single version source of truth importing Boot 4.1.3, Cloud 2025.1.x, GCP 8.3.1, Testcontainers 2.0.5 BOMs + all internal starter constraints |
+| 1 | Wave 1 | **Platform BOM & Catalog** | `platform/bom`, `platform/catalog` | `springboot-starters-bom`, `custom-starters-catalog` | `spec/SPEC-platform-bom.md` | None (root `gradle/libs.versions.toml`) | Single version source of truth importing Boot 4.1.3, Cloud 2025.1.x, GCP 8.3.1, Testcontainers 2.0.5 BOMs + all internal starter constraints |
 | 2 | Wave 2 | **Convention Plugins** | `convention-plugins` | `springboot-starters-convention-plugins` | `spec/SPEC-convention-plugins.md` | `platform-bom` (coordinates/version) | Publishes `java-library`, `spring-boot-app` (single-version BOM auto-import), and `quality` (test suites, Spotless, JaCoCo, PITest, ArchUnit, CycloneDX, Trivy) |
 | 3 | Wave 3 | **Starter Core** | `starters/starter-core`, `starters/starter-core-test` | `springboot-starter-core`, `springboot-starter-core-test` | `spec/SPEC-starter-core.md` | `platform-bom`, `convention-plugins` | GCP Cloud Logging JSON, `spring-boot-starter-opentelemetry` + W3C tracing, Actuator/Prometheus probes, Virtual Threads on by default, base test helpers & ArchUnit rules |
 | 4 | Wave 4 | **Starter Web (MVC)** | `starters/starter-web`, `starters/starter-web-test` | `springboot-starter-web`, `springboot-starter-web-test` | `spec/SPEC-starter-web.md` | `starter-core` | Spring MVC (`spring-boot-starter-webmvc`), HTTP/2 (h2c + ALPN) by default, `ProtobufHttpMessageConverter`, RFC 7807 `ProblemDetail`, MockMvc Protobuf test helpers |
 | 5 | Wave 4 | **Starter WebFlux** | `starters/starter-webflux`, `starters/starter-webflux-test` | `springboot-starter-webflux`, `springboot-starter-webflux-test` | `spec/SPEC-starter-webflux.md` | `starter-core` | Reactive WebFlux on Reactor Netty, HTTP/2 by default, reactive `ProtobufEncoder`/`ProtobufDecoder`, Reactor context propagation, `WebTestClient` Protobuf helpers |
-| 6 | Wave 4 | **Starter WebClient** | `starters/starter-webclient`, `starters/starter-webclient-test` | `springboot-starter-webclient`, `springboot-starter-webclient-test` | `spec/SPEC-starter-webclient.md` | `starter-core` | Reactive `WebClient` & blocking `RestClient` with HTTP/2, Protobuf codecs, W3C trace propagation, timeouts (`gsswain.webclient.*`), WireMock Testcontainers helper |
+| 6 | Wave 4 | **Starter WebClient** | `starters/starter-webclient`, `starters/starter-webclient-test` | `springboot-starter-webclient`, `springboot-starter-webclient-test` | `spec/SPEC-starter-webclient.md` | `starter-core` | Reactive `WebClient` & blocking `RestClient` with HTTP/2, Protobuf codecs, W3C trace propagation, timeouts (`custom.webclient.*`), WireMock Testcontainers helper |
 | 7 | Wave 4 | **Starter Pub/Sub** | `starters/starter-pubsub`, `starters/starter-pubsub-test` | `springboot-starter-pubsub`, `springboot-starter-pubsub-test` | `spec/SPEC-starter-pubsub.md` | `starter-core` | Spring Cloud GCP Pub/Sub defaults, W3C trace attributes, Protobuf/JSON payload helpers, Actuator health, `PubSubEmulatorContainer` test auto-wiring |
 | 8 | Wave 4 | **Starter Spanner** | `starters/starter-spanner`, `starters/starter-spanner-test` | `springboot-starter-spanner`, `springboot-starter-spanner-test` | `spec/SPEC-starter-spanner.md` | `starter-core` | Spring Cloud GCP Spanner defaults, session pool & timeouts, OTel query tracing, Actuator health, `SpannerEmulatorContainer` + DDL bootstrapper |
 | 9 | Wave 4 | **Starter Postgres (Cloud SQL)** | `starters/starter-postgres`, `starters/starter-postgres-test` | `springboot-starter-postgres`, `springboot-starter-postgres-test` | `spec/SPEC-starter-postgres.md` | `starter-core` | Cloud SQL Postgres Socket Factory + HikariCP defaults + Flyway + Micrometer JDBC/Hikari metrics, Testcontainers `PostgreSQLContainer` `@ServiceConnection` auto-wiring |
@@ -101,17 +101,17 @@ flowchart TD
 
 1. **Artifact & Package Naming**
    - Group ID: `io.github.gsswain.starters`
-   - Artifact IDs: `springboot-starters-bom`, `gsswain-starters-catalog`, `springboot-starters-convention-plugins`, `springboot-starter-<name>`, `springboot-starter-<name>-test`.
+   - Artifact IDs: `springboot-starters-bom`, `custom-starters-catalog`, `springboot-starters-convention-plugins`, `springboot-starter-<name>`, `springboot-starter-<name>-test`.
    - Java base package per starter: `io.github.gsswain.starters.<name>` (with optional subpackages such as `.autoconfigure`, `.properties`, `.health`, `.serialization`, `.tracing`; test helpers under `io.github.gsswain.starters.<name>.test`).
 2. **Configuration Property Prefix Registry**
-   - `gsswain.core.*` — Logging format/GCP project ID, tracing defaults, virtual threads toggle (`starter-core`)
-   - `gsswain.web.*` — MVC HTTP/2, Protobuf, RFC 7807 `ProblemDetail` (`starter-web`)
-   - `gsswain.webflux.*` — WebFlux HTTP/2, Protobuf codec offloading, reactive error handling (`starter-webflux`)
-   - `gsswain.webclient.*` — `WebClient`/`RestClient` timeouts, HTTP/2 mode, Protobuf (`starter-webclient`)
-   - `gsswain.pubsub.*` — Pub/Sub tracing, serialization, emulator (`starter-pubsub`)
-   - `gsswain.spanner.*` — Spanner session pools, timeouts, tracing (`starter-spanner`)
-   - `gsswain.postgres.*` — Cloud SQL Postgres, HikariCP, Flyway (`starter-postgres`)
-   - `gsswain.redis.*` — Memorystore Redis, Lettuce timeouts/TLS/IAM, serializers (`starter-redis`)
+   - `custom.core.*` — Logging format/GCP project ID, tracing defaults, virtual threads toggle (`starter-core`)
+   - `custom.web.*` — MVC HTTP/2, Protobuf, RFC 7807 `ProblemDetail` (`starter-web`)
+   - `custom.webflux.*` — WebFlux HTTP/2, Protobuf codec offloading, reactive error handling (`starter-webflux`)
+   - `custom.webclient.*` — `WebClient`/`RestClient` timeouts, HTTP/2 mode, Protobuf (`starter-webclient`)
+   - `custom.pubsub.*` — Pub/Sub tracing, serialization, emulator (`starter-pubsub`)
+   - `custom.spanner.*` — Spanner session pools, timeouts, tracing (`starter-spanner`)
+   - `custom.postgres.*` — Cloud SQL Postgres, HikariCP, Flyway (`starter-postgres`)
+   - `custom.redis.*` — Memorystore Redis, Lettuce timeouts/TLS/IAM, serializers (`starter-redis`)
 3. **Spring Boot 4 Starter Registration**
    - Auto-configurations MUST use `@AutoConfiguration` registered in `src/main/resources/META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`.
    - Early-lifecycle `EnvironmentPostProcessor` implementations (when needed for low-precedence defaults) MUST be registered in `src/main/resources/META-INF/spring.factories` and use `addLast(...)` so consumer `application.yml` always overrides starter defaults.

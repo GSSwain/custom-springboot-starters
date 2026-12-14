@@ -107,36 +107,36 @@ starters/
 
 ### Configuration Properties Contract
 
-#### Runtime (`gsswain.spanner.*`)
-- `gsswain.spanner.enabled` (boolean, default `true`): Master toggle for starter auto-configuration.
-- `gsswain.spanner.session-pool.min-sessions` (int, default `10`): Warm minimum sessions.
-- `gsswain.spanner.session-pool.max-sessions` (int, default `100`): Upper bound on concurrent sessions.
-- `gsswain.spanner.session-pool.max-idle-sessions` (int, default `10`): Idle sessions retained for bursts.
-- `gsswain.spanner.session-pool.keep-alive-interval` (Duration, default `30m`): Idle session keep-alive ping interval.
-- `gsswain.spanner.session-pool.acquire-session-timeout` (Duration, default `10s`): Max wait to acquire a session before failing fast.
-- `gsswain.spanner.session-pool.fail-if-pool-exhausted` (boolean, default `false`): Whether to fail immediately or block up to `acquire-session-timeout`.
-- `gsswain.spanner.timeouts.execute-sql-timeout` (Duration, default `10s`), `commit-timeout` (Duration, default `15s`), `read-timeout` (Duration, default `10s`).
-- `gsswain.spanner.observability.tracing-enabled` (boolean, default `true`), `metrics-enabled` (boolean, default `true`), `record-statement` (boolean, default `false` — protects PII).
-- `gsswain.spanner.health.enabled` (boolean, default `true`), `timeout` (Duration, default `3s`), `query` (String, default `SELECT 1`).
+#### Runtime (`custom.spanner.*`)
+- `custom.spanner.enabled` (boolean, default `true`): Master toggle for starter auto-configuration.
+- `custom.spanner.session-pool.min-sessions` (int, default `10`): Warm minimum sessions.
+- `custom.spanner.session-pool.max-sessions` (int, default `100`): Upper bound on concurrent sessions.
+- `custom.spanner.session-pool.max-idle-sessions` (int, default `10`): Idle sessions retained for bursts.
+- `custom.spanner.session-pool.keep-alive-interval` (Duration, default `30m`): Idle session keep-alive ping interval.
+- `custom.spanner.session-pool.acquire-session-timeout` (Duration, default `10s`): Max wait to acquire a session before failing fast.
+- `custom.spanner.session-pool.fail-if-pool-exhausted` (boolean, default `false`): Whether to fail immediately or block up to `acquire-session-timeout`.
+- `custom.spanner.timeouts.execute-sql-timeout` (Duration, default `10s`), `commit-timeout` (Duration, default `15s`), `read-timeout` (Duration, default `10s`).
+- `custom.spanner.observability.tracing-enabled` (boolean, default `true`), `metrics-enabled` (boolean, default `true`), `record-statement` (boolean, default `false` — protects PII).
+- `custom.spanner.health.enabled` (boolean, default `true`), `timeout` (Duration, default `3s`), `query` (String, default `SELECT 1`).
 
-#### Test (`gsswain.spanner.test.*`)
-- `gsswain.spanner.test.enabled` (boolean, default `true`): Master toggle for Testcontainers emulator auto-wiring.
-- `gsswain.spanner.test.image` (String, default `gcr.io/cloud-spanner-emulator/emulator:1.5.29`): Pinned emulator image (configurable).
-- `gsswain.spanner.test.project-id` (String, default `test-project`).
-- `gsswain.spanner.test.instance-id` (String, default `test-instance`).
-- `gsswain.spanner.test.database` (String, default `test-db`).
-- `gsswain.spanner.test.ddl-locations` (`List<String>`, default `["classpath*:db/spanner/*.sql"]`): Resource patterns for DDL statements applied on bootstrap.
-- `gsswain.spanner.test.reuse` (boolean, default `false`): Enables reusable container lifecycle.
+#### Test (`custom.spanner.test.*`)
+- `custom.spanner.test.enabled` (boolean, default `true`): Master toggle for Testcontainers emulator auto-wiring.
+- `custom.spanner.test.image` (String, default `gcr.io/cloud-spanner-emulator/emulator:1.5.29`): Pinned emulator image (configurable).
+- `custom.spanner.test.project-id` (String, default `test-project`).
+- `custom.spanner.test.instance-id` (String, default `test-instance`).
+- `custom.spanner.test.database` (String, default `test-db`).
+- `custom.spanner.test.ddl-locations` (`List<String>`, default `["classpath*:db/spanner/*.sql"]`): Resource patterns for DDL statements applied on bootstrap.
+- `custom.spanner.test.reuse` (boolean, default `false`): Enables reusable container lifecycle.
 
 ### Test Annotation Contract (`@EnableSpannerEmulatorTest`)
 
 - **Package**: `io.github.gsswain.starters.spanner.test.EnableSpannerEmulatorTest`
 - **Target / Retention**: `@Target(ElementType.TYPE)`, `@Retention(RetentionPolicy.RUNTIME)`, `@Documented`, `@Inherited`
-- **Meta-annotations**: `@ImportAutoConfiguration(SpannerTestcontainersAutoConfiguration.class)` + `@TestPropertySource(properties = "gsswain.spanner.test.enabled=true")`
+- **Meta-annotations**: `@ImportAutoConfiguration(SpannerTestcontainersAutoConfiguration.class)` + `@TestPropertySource(properties = "custom.spanner.test.enabled=true")`
 - **Attributes**:
-  - `String[] ddlLocations() default {}` — optional classpath/resource patterns overriding `gsswain.spanner.test.ddl-locations` for a specific test class.
-  - `String database() default ""` — optional database ID override (defaults to `gsswain.spanner.test.database`).
-- **Behavior**: While `SpannerTestcontainersAutoConfiguration` auto-wires in full `@SpringBootTest` contexts by default (opt-out via `gsswain.spanner.test.enabled=false`), `@EnableSpannerEmulatorTest` enables explicit opt-in for sliced tests, re-enables the emulator when globally disabled, and lets individual tests pin custom DDL scripts or isolated database names.
+  - `String[] ddlLocations() default {}` — optional classpath/resource patterns overriding `custom.spanner.test.ddl-locations` for a specific test class.
+  - `String database() default ""` — optional database ID override (defaults to `custom.spanner.test.database`).
+- **Behavior**: While `SpannerTestcontainersAutoConfiguration` auto-wires in full `@SpringBootTest` contexts by default (opt-out via `custom.spanner.test.enabled=false`), `@EnableSpannerEmulatorTest` enables explicit opt-in for sliced tests, re-enables the emulator when globally disabled, and lets individual tests pin custom DDL scripts or isolated database names.
 
 ---
 
@@ -213,7 +213,7 @@ import org.testcontainers.utility.DockerImageName;
 @AutoConfiguration
 @ConditionalOnClass(SpannerEmulatorContainer.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.spanner.test",
+    prefix = "custom.spanner.test",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)
@@ -253,7 +253,7 @@ public class SpannerTestcontainersAutoConfiguration {
    - `ApplicationContextRunner` tests verifying:
      - `SpannerStarterProperties` binding and validation (`minSessions <= maxSessions`, positive timeouts).
      - `SpannerOptions` customization applies session pool bounds, timeouts, and OpenTelemetry hook when `OpenTelemetry` bean is present.
-     - `gsswain.spanner.enabled=false` cleanly disables all starter beans.
+     - `custom.spanner.enabled=false` cleanly disables all starter beans.
      - Consumer-defined `HealthIndicator` or customizer overrides starter defaults.
    - Unit tests for `SpannerDdlScriptParser`: handles multi-line `CREATE TABLE`, `CREATE INDEX`, `--` and `/* */` comments, blank statements, and deterministic resource sorting.
    - Unit tests for `SpannerHealthIndicator`: `UP` on `SELECT 1`, `DOWN` on query error or timeout expiration.
@@ -297,7 +297,7 @@ public class SpannerTestcontainersAutoConfiguration {
 2. Adding `springboot-starter-spanner-test` starts `SpannerEmulatorContainer`, wires emulator properties, creates the configured instance and database, and applies `classpath*:db/spanner/*.sql` DDL automatically before tests run.
 3. Spring Data `SpannerRepository` and `SpannerTemplate` operations succeed in `integrationTest` against the bootstrapped emulator, emit Micrometer/OTel spans, and `/actuator/health` reports `spanner` as `UP`.
 4. `SpannerOptions` validation fails fast at startup with a clear message if `min-sessions > max-sessions` or timeouts are non-positive.
-5. `gsswain.spanner.enabled=false` and `gsswain.spanner.test.enabled=false` cleanly back off all beans.
+5. `custom.spanner.enabled=false` and `custom.spanner.test.enabled=false` cleanly back off all beans.
 6. `./gradlew :starters:starter-spanner:qualityCheck :starters:starter-spanner-test:qualityCheck` passes Spotless, unit tests, integration tests, ArchUnit, JaCoCo (>= 80% line / 70% branch), PITest (>= 60% mutation score), CycloneDX SBOM, and Trivy scan (and `:check` passes the fast local gate cleanly without Docker).
 
 ---

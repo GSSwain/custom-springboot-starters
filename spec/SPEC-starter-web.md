@@ -14,13 +14,13 @@ Consumers apply the single-version convention plugin (`io.github.gsswain.starter
 
 ### Configuration Properties & Public API Contract
 
-- **Property prefix:** `gsswain.web.*` (`io.github.gsswain.starters.web.WebStarterProperties`)
-  - `gsswain.web.http2.enabled` (`boolean`, default `true`) — sets `server.http2.enabled=true` as a low-precedence default property (consumer `application.yml` always overrides).
-  - `gsswain.web.protobuf.enabled` (`boolean`, default `true`) — registers `ProtobufHttpMessageConverter`.
-  - `gsswain.web.protobuf.supported-media-types` (`List<String>`, default `["application/x-protobuf", "application/protobuf"]`).
-  - `gsswain.web.problem-details.enabled` (`boolean`, default `true`) — enables `spring.mvc.problemdetails.enabled=true` and global `ProblemDetail` advice.
-  - `gsswain.web.problem-details.include-trace-id` (`boolean`, default `true`) — enriches `ProblemDetail` with a `traceId` property from Micrometer `Tracer`.
-  - `gsswain.web.problem-details.include-stacktrace` (`boolean`, default `false`) — must remain `false` by default in all environments.
+- **Property prefix:** `custom.web.*` (`io.github.gsswain.starters.web.WebStarterProperties`)
+  - `custom.web.http2.enabled` (`boolean`, default `true`) — sets `server.http2.enabled=true` as a low-precedence default property (consumer `application.yml` always overrides).
+  - `custom.web.protobuf.enabled` (`boolean`, default `true`) — registers `ProtobufHttpMessageConverter`.
+  - `custom.web.protobuf.supported-media-types` (`List<String>`, default `["application/x-protobuf", "application/protobuf"]`).
+  - `custom.web.problem-details.enabled` (`boolean`, default `true`) — enables `spring.mvc.problemdetails.enabled=true` and global `ProblemDetail` advice.
+  - `custom.web.problem-details.include-trace-id` (`boolean`, default `true`) — enriches `ProblemDetail` with a `traceId` property from Micrometer `Tracer`.
+  - `custom.web.problem-details.include-stacktrace` (`boolean`, default `false`) — must remain `false` by default in all environments.
 - **Auto-configuration classes** (registered in `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`):
   - `io.github.gsswain.starters.web.WebProtobufAutoConfiguration`
   - `io.github.gsswain.starters.web.WebProblemDetailAutoConfiguration`
@@ -42,7 +42,7 @@ Consumers apply the single-version convention plugin (`io.github.gsswain.starter
 | JSON Serialization | Jackson 3 (`tools.jackson.*`, managed by Boot 4 BOM) | Default JSON & `application/problem+json` serialization |
 | Protobuf | `com.google.protobuf:protobuf-java:4.36.2` (aligned with GCP BOM) | Binary Protobuf message support (`ProtobufHttpMessageConverter`) |
 | Protobuf Build Plugin (tests) | `com.google.protobuf` Gradle plugin `0.10.1` | Compiles test-only `.proto` fixtures |
-| Metadata Processor | `org.springframework.boot:spring-boot-configuration-processor` | Generates `spring-configuration-metadata.json` for `gsswain.web.*` |
+| Metadata Processor | `org.springframework.boot:spring-boot-configuration-processor` | Generates `spring-configuration-metadata.json` for `custom.web.*` |
 | Test Starter Base | `io.github.gsswain.starters:springboot-starter-core-test`, `spring-boot-starter-webmvc-test` | JUnit 6, `@WebMvcTest` (`org.springframework.boot.webmvc.test.autoconfigure`), `MockMvc` / `MockMvcTester`, `@MockitoBean` |
 | Integration & Containers | Testcontainers `2.0.5` (`testcontainers-junit-jupiter`) | Base Testcontainers lifecycle support |
 | Contract Testing | Pact JVM `4.7.7` (`au.com.dius.pact.provider:spring7`) | Boot 4 / Spring 7 provider verification |
@@ -167,7 +167,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @ConditionalOnClass({Message.class, ProtobufHttpMessageConverter.class})
 @EnableConfigurationProperties(WebStarterProperties.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.web.protobuf",
+    prefix = "custom.web.protobuf",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)
@@ -184,8 +184,8 @@ public class WebProtobufAutoConfiguration {
   }
 
   @Bean
-  @ConditionalOnMissingBean(name = "gsswainWebContentNegotiationConfigurer")
-  WebMvcConfigurer gsswainWebContentNegotiationConfigurer() {
+  @ConditionalOnMissingBean(name = "customWebContentNegotiationConfigurer")
+  WebMvcConfigurer customWebContentNegotiationConfigurer() {
     return new WebMvcConfigurer() {
       @Override
       public void configureContentNegotiation(ContentNegotiationConfigurer configurer) {
@@ -199,7 +199,7 @@ public class WebProtobufAutoConfiguration {
 ## Testing Strategy
 
 - **Unit tests (`src/test`, JUnit 6):**
-  - Use `WebApplicationContextRunner` (`org.springframework.boot.test.context.runner.WebApplicationContextRunner`) to test every auto-configuration condition: default bean registration, property opt-out (`gsswain.web.protobuf.enabled=false`, `gsswain.web.problem-details.enabled=false`), consumer `@Bean` override (`@ConditionalOnMissingBean`), and non-activation in a `ReactiveWebApplicationContextRunner`.
+  - Use `WebApplicationContextRunner` (`org.springframework.boot.test.context.runner.WebApplicationContextRunner`) to test every auto-configuration condition: default bean registration, property opt-out (`custom.web.protobuf.enabled=false`, `custom.web.problem-details.enabled=false`), consumer `@Bean` override (`@ConditionalOnMissingBean`), and non-activation in a `ReactiveWebApplicationContextRunner`.
   - Test `GlobalWebExceptionHandler` via `@WebMvcTest` (`org.springframework.boot.webmvc.test.autoconfigure.WebMvcTest`) and `MockMvc`/`MockMvcTester` covering `400` validation errors, `404`/`405`, `ResponseStatusException`, and `500` generic exceptions (asserting `application/problem+json`, `traceId` presence, and absence of stack traces).
   - Test `WebDefaultsEnvironmentPostProcessor` precedence: verifies `server.http2.enabled=true` when unset and confirms explicit consumer `server.http2.enabled=false` wins.
 - **Integration tests (`src/integrationTest`):**
@@ -224,7 +224,7 @@ public class WebProtobufAutoConfiguration {
   - Run Spotless, unit tests, integration tests, ArchUnit, JaCoCo, and PITest before completing changes.
 - **Ask first:**
   - Adding any new transitive runtime dependency to `springboot-starter-web` (e.g., CORS/security/compression libraries or alternative servlet containers like Jetty/Undertow).
-  - Changing the `gsswain.web.*` property schema or default values in a backward-incompatible way.
+  - Changing the `custom.web.*` property schema or default values in a backward-incompatible way.
   - Adding Protobuf-encoded error response payloads (`google.rpc.Status`) alongside RFC 7807 JSON.
 - **Never:**
   - Pull `spring-boot-starter-webflux`, `spring-webflux`, or Reactor Netty server dependencies into `starter-web` or `starter-web-test`.
@@ -239,7 +239,7 @@ public class WebProtobufAutoConfiguration {
 3. Integration test proves a real Tomcat 11 server negotiates `HTTP_2` both over cleartext (`h2c`) by default and over TLS (ALPN `h2`) when SSL is configured.
 4. Integration test proves a controller accepting/returning a `com.google.protobuf.Message` succeeds with both `application/x-protobuf` and `application/protobuf`, while a request with no `Accept` header returns `application/json`.
 5. Triggering validation (`400`) and unhandled (`500`) errors returns `application/problem+json` conforming to RFC 7807 with `type`, `title`, `status`, `detail`, `instance`, `timestamp`, and `traceId`, and omits stack traces.
-6. Setting `gsswain.web.protobuf.enabled=false` or `gsswain.web.problem-details.enabled=false` or `server.http2.enabled=false` cleanly disables the respective behavior without breaking startup.
+6. Setting `custom.web.protobuf.enabled=false` or `custom.web.problem-details.enabled=false` or `server.http2.enabled=false` cleanly disables the respective behavior without breaking startup.
 7. ArchUnit (`archTest`) confirms zero WebFlux/Reactor Netty classes on `starter-web` compile/runtime classpaths; JaCoCo passes (>= 80% line / >= 70% branch); PITest passes (>= 60% mutation score); Spotless passes.
 8. `springboot-starter-web-test` enables a consumer `@WebMvcTest` to send and assert Protobuf messages in <= 3 lines using `ProtobufMockMvcSupport`.
 
@@ -255,5 +255,5 @@ public class WebProtobufAutoConfiguration {
 ## Open Questions
 
 1. **Protobuf JSON transcoding (`ProtobufJsonFormatHttpMessageConverter`):** Should V1 strictly use binary `ProtobufHttpMessageConverter` (avoiding `protobuf-java-util` / Gson transitive pull-in) and leave JSON to Jackson 3, or should we optionally support `ProtobufJsonFormatHttpMessageConverter` when `protobuf-java-util` is on the classpath? *(Recommended for V1: binary-only `ProtobufHttpMessageConverter` to avoid pulling Gson into a Jackson 3 stack.)*
-2. **`ProblemDetail` `type` URI base:** Should `GlobalWebExceptionHandler` default `type` to `about:blank` (RFC 9457 default) or a configurable base URN/URL (e.g., `gsswain.web.problem-details.type-base-uri`)?
+2. **`ProblemDetail` `type` URI base:** Should `GlobalWebExceptionHandler` default `type` to `about:blank` (RFC 9457 default) or a configurable base URN/URL (e.g., `custom.web.problem-details.type-base-uri`)?
 3. **Tomcat `h2c` with upstream proxies (GCP Cloud Run / GKE Ingress):** Confirm whether `server.forward-headers-strategy=framework` should also be enabled by default in `WebDefaultsEnvironmentPostProcessor` for GCP load balancers, or kept opt-in.

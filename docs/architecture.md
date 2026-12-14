@@ -34,7 +34,7 @@ Spring Boot 4 dissolved monolithic auto-configuration and separated WebMVC (`spr
 
 - Every starter registers auto-configuration classes via `META-INF/spring/org.springframework.boot.autoconfigure.AutoConfiguration.imports`.
 - Low-precedence sensible defaults (Virtual Threads, Actuator probes, HTTP/2, HikariCP/Flyway, Redis timeouts) are contributed via `EnvironmentPostProcessor` implementations registered in `META-INF/spring.factories` and appended via `addLast(...)` so consumer `application.yml` and environment variables **always win**.
-- All starter beans use `@ConditionalOnMissingBean` and `@ConditionalOnProperty(prefix = "gsswain.<module>", name = "enabled", havingValue = "true", matchIfMissing = true)` so consumers can override or disable any piece cleanly.
+- All starter beans use `@ConditionalOnMissingBean` and `@ConditionalOnProperty(prefix = "custom.<module>", name = "enabled", havingValue = "true", matchIfMissing = true)` so consumers can override or disable any piece cleanly.
 - All JSON serialization uses **Jackson 3** (`tools.jackson.*`) and Logstash Logback Encoder `9.0`.
 
 ## 3. Strict WebMVC vs WebFlux Isolation

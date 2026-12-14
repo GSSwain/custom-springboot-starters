@@ -18,26 +18,26 @@ dependencies {
 - **Flyway Migrations:** Enabled and validated on migrate by default (`db/migration/V*.sql`).
 - **JDBC Observability:** `PostgresObservabilityAutoConfiguration` wires `datasource-micrometer-spring-boot` (`2.3.0`) and HikariCP Micrometer metrics (`hikaricp.connections.*`) with PII-safe tracing (`include-parameter-values=false`).
 
-## 3. Configuration Properties (`gsswain.postgres.*`)
+## 3. Configuration Properties (`custom.postgres.*`)
 
 | Property | Default | Description |
 |---|---|---|
-| `gsswain.postgres.enabled` | `true` | Enables or disables `PostgresStarterAutoConfiguration`. |
-| `gsswain.postgres.pool.maximum-pool-size` | `10` | Maximum HikariCP pool size. |
-| `gsswain.postgres.pool.minimum-idle` | `2` | Minimum idle connections (`0 <= minimumIdle <= maximumPoolSize`). |
-| `gsswain.postgres.pool.connection-timeout` | `5s` | Maximum wait for a connection from the pool. |
-| `gsswain.postgres.pool.idle-timeout` | `10m` | Maximum idle connection lifetime. |
-| `gsswain.postgres.pool.max-lifetime` | `25m` | Maximum connection lifetime (must exceed `idle-timeout`). |
-| `gsswain.postgres.pool.keepalive-time` | `2m` | HikariCP keepalive interval. |
-| `gsswain.postgres.pool.leak-detection-threshold` | `30s` | Connection leak warning threshold. |
-| `gsswain.postgres.timeouts.statement-timeout` | `15s` | PostgreSQL server-side `statement_timeout`. |
-| `gsswain.postgres.timeouts.lock-timeout` | `5s` | PostgreSQL server-side `lock_timeout`. |
-| `gsswain.postgres.flyway.enabled` | `true` | Enables Flyway migrations. |
-| `gsswain.postgres.flyway.validate-on-migrate` | `true` | Validates migration checksums on startup. |
-| `gsswain.postgres.flyway.baseline-on-migrate` | `false` | Disables implicit baselining of non-empty schemas. |
-| `gsswain.postgres.observability.metrics-enabled` | `true` | Enables HikariCP & JDBC Micrometer metrics. |
-| `gsswain.postgres.observability.tracing-enabled` | `true` | Enables OpenTelemetry JDBC query spans via `datasource-micrometer`. |
-| `gsswain.postgres.observability.include-parameter-values` | `false` | Keeps bind parameter values out of trace attributes (PII-safe). |
+| `custom.postgres.enabled` | `true` | Enables or disables `PostgresStarterAutoConfiguration`. |
+| `custom.postgres.pool.maximum-pool-size` | `10` | Maximum HikariCP pool size. |
+| `custom.postgres.pool.minimum-idle` | `2` | Minimum idle connections (`0 <= minimumIdle <= maximumPoolSize`). |
+| `custom.postgres.pool.connection-timeout` | `5s` | Maximum wait for a connection from the pool. |
+| `custom.postgres.pool.idle-timeout` | `10m` | Maximum idle connection lifetime. |
+| `custom.postgres.pool.max-lifetime` | `25m` | Maximum connection lifetime (must exceed `idle-timeout`). |
+| `custom.postgres.pool.keepalive-time` | `2m` | HikariCP keepalive interval. |
+| `custom.postgres.pool.leak-detection-threshold` | `30s` | Connection leak warning threshold. |
+| `custom.postgres.timeouts.statement-timeout` | `15s` | PostgreSQL server-side `statement_timeout`. |
+| `custom.postgres.timeouts.lock-timeout` | `5s` | PostgreSQL server-side `lock_timeout`. |
+| `custom.postgres.flyway.enabled` | `true` | Enables Flyway migrations. |
+| `custom.postgres.flyway.validate-on-migrate` | `true` | Validates migration checksums on startup. |
+| `custom.postgres.flyway.baseline-on-migrate` | `false` | Disables implicit baselining of non-empty schemas. |
+| `custom.postgres.observability.metrics-enabled` | `true` | Enables HikariCP & JDBC Micrometer metrics. |
+| `custom.postgres.observability.tracing-enabled` | `true` | Enables OpenTelemetry JDBC query spans via `datasource-micrometer`. |
+| `custom.postgres.observability.include-parameter-values` | `false` | Keeps bind parameter values out of trace attributes (PII-safe). |
 
 ## 4. Usage Example
 

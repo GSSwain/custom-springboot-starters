@@ -16,25 +16,25 @@ dependencies {
 - **Spring Cloud GCP Pub/Sub & Resilience Defaults:** Bundles `com.google.cloud:spring-cloud-gcp-starter-pubsub` (`8.3.1`) and `springboot-starter-core`. `PubSubDefaultsEnvironmentPostProcessor` registers lowest-precedence publisher batching/retry timeouts and subscriber pull/ack/flow-control defaults so consumer `application.yml` values always win.
 - **Jackson 3 & Protobuf Serializers:** Registers `Jackson3PubSubPayloadSerializer` (`application/json` using `tools.jackson.*`, primary by default) and `ProtobufPubSubPayloadSerializer` (`application/x-protobuf` with `protobuf-type` attribute) behind `PubSubPayloadSerializer`.
 - **W3C Trace Context Propagation:** `PubSubTraceContextPropagator`, `TracedPubSubPublisher` (`PRODUCER` spans + W3C attribute injection), and `TracedPubSubMessageHandler` (`CONSUMER` spans + W3C parent extraction + typed deserialization) propagate OpenTelemetry traces across Pub/Sub message boundaries.
-- **Bounded Actuator Health Indicator:** `PubSubHealthIndicator` verifies Pub/Sub connectivity within `gsswain.pubsub.health.timeout` (`3s`) by probing a configured topic or listing topics.
+- **Bounded Actuator Health Indicator:** `PubSubHealthIndicator` verifies Pub/Sub connectivity within `custom.pubsub.health.timeout` (`3s`) by probing a configured topic or listing topics.
 
-## 3. Configuration Properties (`gsswain.pubsub.*`)
+## 3. Configuration Properties (`custom.pubsub.*`)
 
 | Property | Default | Description |
 |---|---|---|
-| `gsswain.pubsub.enabled` | `true` | Enables or disables `PubSubStarterAutoConfiguration` and default property injection. |
-| `gsswain.pubsub.serializer` | `JSON` | Primary `PubSubPayloadSerializer` format (`JSON` or `PROTOBUF`). |
-| `gsswain.pubsub.tracing.enabled` | `true` | Enables `PubSubTraceContextPropagator` and W3C trace propagation on publish/consume. |
-| `gsswain.pubsub.tracing.propagate-baggage` | `false` | Controls whether Micrometer `baggage` headers are propagated in message attributes. |
-| `gsswain.pubsub.publisher.batch-element-count` | `100` | Default publisher batch element-count threshold. |
-| `gsswain.pubsub.publisher.batch-delay-threshold` | `10ms` | Default publisher batch delay threshold. |
-| `gsswain.pubsub.publisher.total-timeout` | `30s` | Default publisher retry total timeout. |
-| `gsswain.pubsub.subscriber.parallel-pull-count` | `2` | Default subscriber parallel pull stream count. |
-| `gsswain.pubsub.subscriber.max-ack-extension-period` | `5m` | Default maximum subscriber ack deadline extension period. |
-| `gsswain.pubsub.subscriber.max-outstanding-element-count` | `1000` | Default subscriber flow-control max outstanding message count. |
-| `gsswain.pubsub.health.enabled` | `true` | Enables `PubSubHealthIndicator` for Actuator readiness/health endpoints. |
-| `gsswain.pubsub.health.timeout` | `3s` | Upper bound for the Pub/Sub health probe before reporting `DOWN`. |
-| `gsswain.pubsub.health.probe-topic` | `""` | Optional topic name to verify via `getTopic`; falls back to `listTopics` when blank. |
+| `custom.pubsub.enabled` | `true` | Enables or disables `PubSubStarterAutoConfiguration` and default property injection. |
+| `custom.pubsub.serializer` | `JSON` | Primary `PubSubPayloadSerializer` format (`JSON` or `PROTOBUF`). |
+| `custom.pubsub.tracing.enabled` | `true` | Enables `PubSubTraceContextPropagator` and W3C trace propagation on publish/consume. |
+| `custom.pubsub.tracing.propagate-baggage` | `false` | Controls whether Micrometer `baggage` headers are propagated in message attributes. |
+| `custom.pubsub.publisher.batch-element-count` | `100` | Default publisher batch element-count threshold. |
+| `custom.pubsub.publisher.batch-delay-threshold` | `10ms` | Default publisher batch delay threshold. |
+| `custom.pubsub.publisher.total-timeout` | `30s` | Default publisher retry total timeout. |
+| `custom.pubsub.subscriber.parallel-pull-count` | `2` | Default subscriber parallel pull stream count. |
+| `custom.pubsub.subscriber.max-ack-extension-period` | `5m` | Default maximum subscriber ack deadline extension period. |
+| `custom.pubsub.subscriber.max-outstanding-element-count` | `1000` | Default subscriber flow-control max outstanding message count. |
+| `custom.pubsub.health.enabled` | `true` | Enables `PubSubHealthIndicator` for Actuator readiness/health endpoints. |
+| `custom.pubsub.health.timeout` | `3s` | Upper bound for the Pub/Sub health probe before reporting `DOWN`. |
+| `custom.pubsub.health.probe-topic` | `""` | Optional topic name to verify via `getTopic`; falls back to `listTopics` when blank. |
 
 ## 4. Usage Example
 

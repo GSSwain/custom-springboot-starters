@@ -16,15 +16,15 @@ dependencies {
 - **Cloud SQL Auto-Disabled:** `DisableCloudSqlEnvironmentPostProcessor` automatically sets `spring.cloud.gcp.sql.enabled=false` during tests even when `spring.cloud.gcp.sql.instance-connection-name` is present in `application.yml`.
 - **Works in Sliced & Full Tests:** `@EnablePostgresTest` meta-annotates `@ImportAutoConfiguration(PostgresTestcontainersAutoConfiguration.class)` and `@AutoConfigureTestDatabase(replace = Replace.NONE)`.
 
-## 3. Configuration Properties (`gsswain.postgres.test.*`)
+## 3. Configuration Properties (`custom.postgres.test.*`)
 
 | Property | Default | Description |
 |---|---|---|
-| `gsswain.postgres.test.enabled` | `true` | Enables or disables Testcontainers PostgreSQL auto-configuration. |
-| `gsswain.postgres.test.image` | `postgres:17-alpine` | Docker image for `PostgreSQLContainer`. |
-| `gsswain.postgres.test.database-name` | `testdb` | Default PostgreSQL database name created in the container. |
-| `gsswain.postgres.test.reuse` | `false` | Enables Testcontainers container reuse across local runs. |
-| `gsswain.postgres.test.disable-cloud-sql` | `true` | Disables Cloud SQL Socket Factory in test environments. |
+| `custom.postgres.test.enabled` | `true` | Enables or disables Testcontainers PostgreSQL auto-configuration. |
+| `custom.postgres.test.image` | `postgres:17-alpine` | Docker image for `PostgreSQLContainer`. |
+| `custom.postgres.test.database-name` | `testdb` | Default PostgreSQL database name created in the container. |
+| `custom.postgres.test.reuse` | `false` | Enables Testcontainers container reuse across local runs. |
+| `custom.postgres.test.disable-cloud-sql` | `true` | Disables Cloud SQL Socket Factory in test environments. |
 
 ## 4. Usage Example
 

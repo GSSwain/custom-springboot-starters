@@ -7,7 +7,7 @@ Provide an opinionated, production-ready Redis on GCP (Cloud Memorystore for Red
 Consumers add `implementation("io.github.gsswain.starters:springboot-starter-redis")` and `testImplementation("io.github.gsswain.starters:springboot-starter-redis-test")` (with zero version numbers via `io.github.gsswain.starters.spring-boot-app`) and immediately receive:
 
 - Spring Data Redis configured with **Lettuce** (Netty-based, Java 25 Virtual Thread friendly) and hardened connection, command, and shutdown timeouts.
-- First-class GCP Memorystore security options via `gsswain.redis.*`: optional TLS with Memorystore server CA PEM loading, password AUTH, and optional GCP IAM token-based authentication via Lettuce `RedisCredentialsProvider`.
+- First-class GCP Memorystore security options via `custom.redis.*`: optional TLS with Memorystore server CA PEM loading, password AUTH, and optional GCP IAM token-based authentication via Lettuce `RedisCredentialsProvider`.
 - Choice of **Jackson 3** (`tools.jackson.*`) JSON or **Protobuf** (`protobuf-java` 4.36.2) value serializers (avoiding JDK serialization vulnerabilities and Jackson 2 clashes) plus key-prefix namespacing for `RedisTemplate` and Spring `CacheManager`.
 - Micrometer Lettuce command latency metrics and OpenTelemetry tracing integrated with `starter-core`.
 - Zero-boilerplate integration testing via Testcontainers 2.0 `GenericContainer("redis:7-alpine")` wired with Spring Boot 4 `@ServiceConnection(name = "redis")`, automatically disabling Memorystore TLS/IAM in test mode.
@@ -112,34 +112,34 @@ starters/
 
 ### Configuration Properties Contract
 
-#### Runtime (`gsswain.redis.*`)
-- `gsswain.redis.enabled` (boolean, default `true`): Master toggle for starter auto-configuration.
-- `gsswain.redis.timeouts.connect` (Duration, default `2s`): Lettuce TCP socket connect timeout.
-- `gsswain.redis.timeouts.command` (Duration, default `2s`): Per-command timeout.
-- `gsswain.redis.timeouts.shutdown` (Duration, default `100ms`): Graceful Lettuce shutdown quiet period.
-- `gsswain.redis.tls.enabled` (boolean, default `false`): Enables TLS for Memorystore in-transit encryption.
-- `gsswain.redis.tls.ca-certificate` (optional Spring `Resource` path, e.g., `file:/etc/memorystore/server-ca.pem`): Custom CA PEM bundle for Memorystore TLS verification.
-- `gsswain.redis.tls.verify-peer` (boolean, default `true`): Enables hostname/certificate verification (never disable in prod).
-- `gsswain.redis.auth.mode` (enum `NONE | PASSWORD | GCP_IAM`, default `NONE`): Authentication strategy (`PASSWORD` delegates to standard `spring.data.redis.password`; `GCP_IAM` enables `GcpIamRedisCredentialsProvider`).
-- `gsswain.redis.auth.iam-username` (String, default `default`): Redis ACL username for Memorystore IAM auth.
-- `gsswain.redis.serializer.format` (enum `JSON | PROTOBUF | STRING`, default `JSON`): Default value serializer for `RedisTemplate` and `RedisCacheConfiguration`.
-- `gsswain.redis.cache.default-ttl` (Duration, default `10m`), `key-prefix` (optional String, defaults to `${spring.application.name:app}:`), `cache-null-values` (boolean, default `false`).
-- `gsswain.redis.observability.metrics-enabled` (boolean, default `true`), `tracing-enabled` (boolean, default `true`).
+#### Runtime (`custom.redis.*`)
+- `custom.redis.enabled` (boolean, default `true`): Master toggle for starter auto-configuration.
+- `custom.redis.timeouts.connect` (Duration, default `2s`): Lettuce TCP socket connect timeout.
+- `custom.redis.timeouts.command` (Duration, default `2s`): Per-command timeout.
+- `custom.redis.timeouts.shutdown` (Duration, default `100ms`): Graceful Lettuce shutdown quiet period.
+- `custom.redis.tls.enabled` (boolean, default `false`): Enables TLS for Memorystore in-transit encryption.
+- `custom.redis.tls.ca-certificate` (optional Spring `Resource` path, e.g., `file:/etc/memorystore/server-ca.pem`): Custom CA PEM bundle for Memorystore TLS verification.
+- `custom.redis.tls.verify-peer` (boolean, default `true`): Enables hostname/certificate verification (never disable in prod).
+- `custom.redis.auth.mode` (enum `NONE | PASSWORD | GCP_IAM`, default `NONE`): Authentication strategy (`PASSWORD` delegates to standard `spring.data.redis.password`; `GCP_IAM` enables `GcpIamRedisCredentialsProvider`).
+- `custom.redis.auth.iam-username` (String, default `default`): Redis ACL username for Memorystore IAM auth.
+- `custom.redis.serializer.format` (enum `JSON | PROTOBUF | STRING`, default `JSON`): Default value serializer for `RedisTemplate` and `RedisCacheConfiguration`.
+- `custom.redis.cache.default-ttl` (Duration, default `10m`), `key-prefix` (optional String, defaults to `${spring.application.name:app}:`), `cache-null-values` (boolean, default `false`).
+- `custom.redis.observability.metrics-enabled` (boolean, default `true`), `tracing-enabled` (boolean, default `true`).
 
-#### Test (`gsswain.redis.test.*`)
-- `gsswain.redis.test.enabled` (boolean, default `true`): Master toggle for Testcontainers Redis auto-wiring.
-- `gsswain.redis.test.image` (String, default `redis:7-alpine`): Container image.
-- `gsswain.redis.test.reuse` (boolean, default `false`): Enables reusable container lifecycle.
-- `gsswain.redis.test.disable-memorystore-security` (boolean, default `true`): Automatically sets `gsswain.redis.tls.enabled=false` and `gsswain.redis.auth.mode=NONE` in tests.
+#### Test (`custom.redis.test.*`)
+- `custom.redis.test.enabled` (boolean, default `true`): Master toggle for Testcontainers Redis auto-wiring.
+- `custom.redis.test.image` (String, default `redis:7-alpine`): Container image.
+- `custom.redis.test.reuse` (boolean, default `false`): Enables reusable container lifecycle.
+- `custom.redis.test.disable-memorystore-security` (boolean, default `true`): Automatically sets `custom.redis.tls.enabled=false` and `custom.redis.auth.mode=NONE` in tests.
 
 ### Test Annotation Contract (`@EnableRedisTest`)
 
 - **Package**: `io.github.gsswain.starters.redis.test.EnableRedisTest`
 - **Target / Retention**: `@Target(ElementType.TYPE)`, `@Retention(RetentionPolicy.RUNTIME)`, `@Documented`, `@Inherited`
-- **Meta-annotations**: `@ImportAutoConfiguration(RedisTestcontainersAutoConfiguration.class)` + `@TestPropertySource(properties = {"gsswain.redis.test.enabled=true", "gsswain.redis.tls.enabled=false", "gsswain.redis.auth.mode=NONE"})`
+- **Meta-annotations**: `@ImportAutoConfiguration(RedisTestcontainersAutoConfiguration.class)` + `@TestPropertySource(properties = {"custom.redis.test.enabled=true", "custom.redis.tls.enabled=false", "custom.redis.auth.mode=NONE"})`
 - **Attributes**:
   - `boolean flushBeforeEach() default false` — when `true`, registers a JUnit 6 `BeforeEachCallback` delegating to `RedisTestHelper.flushAll()` for per-test state isolation.
-- **Behavior**: While `RedisTestcontainersAutoConfiguration` auto-wires in full `@SpringBootTest` contexts by default (opt-out via `gsswain.redis.test.enabled=false`), `@EnableRedisTest` supports sliced Redis/cache tests (`@DataRedisTest`), guarantees Memorystore TLS/IAM stays disabled against the local container, and provides opt-in key flushing between test methods.
+- **Behavior**: While `RedisTestcontainersAutoConfiguration` auto-wires in full `@SpringBootTest` contexts by default (opt-out via `custom.redis.test.enabled=false`), `@EnableRedisTest` supports sliced Redis/cache tests (`@DataRedisTest`), guarantees Memorystore TLS/IAM stays disabled against the local container, and provides opt-in key flushing between test methods.
 
 ---
 
@@ -214,7 +214,7 @@ import org.testcontainers.utility.DockerImageName;
 @AutoConfiguration
 @ConditionalOnClass(GenericContainer.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.redis.test",
+    prefix = "custom.redis.test",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)
@@ -234,14 +234,14 @@ public class RedisTestcontainersAutoConfiguration {
 
   @Bean
   @ConditionalOnProperty(
-      prefix = "gsswain.redis.test",
+      prefix = "custom.redis.test",
       name = "disable-memorystore-security",
       havingValue = "true",
       matchIfMissing = true)
   DynamicPropertyRegistrar disableMemorystoreSecurityInTests() {
     return registry -> {
-      registry.add("gsswain.redis.tls.enabled", () -> "false");
-      registry.add("gsswain.redis.auth.mode", () -> "NONE");
+      registry.add("custom.redis.tls.enabled", () -> "false");
+      registry.add("custom.redis.auth.mode", () -> "NONE");
     };
   }
 }
@@ -254,7 +254,7 @@ public class RedisTestcontainersAutoConfiguration {
 1. **Unit & Auto-Configuration Tests (`test` source set, no Docker required):**
    - `ApplicationContextRunner` tests verifying:
      - Default Lettuce timeout/socket/client customizers, `RedisTemplate`, and `RedisCacheConfiguration` register cleanly.
-     - `gsswain.redis.enabled=false` backs off all starter beans cleanly.
+     - `custom.redis.enabled=false` backs off all starter beans cleanly.
      - Consumer-supplied `RedisTemplate`, `RedisSerializer`, or `LettuceClientConfigurationBuilderCustomizer` overrides defaults.
      - `MemorystoreSslOptionsFactory` loads a test PEM CA certificate resource and fails fast with a clear message on missing/invalid PEM files.
      - `GcpIamRedisCredentialsProvider` refreshes OAuth2 access tokens via injected `GoogleCredentials` mock and propagates token failures clearly.
@@ -264,7 +264,7 @@ public class RedisTestcontainersAutoConfiguration {
    - Assert `RedisTemplate` set/get round-trips for JSON (Jackson 3) and Protobuf payloads, and assert `@Cacheable` applies configured `key-prefix` and TTL.
    - Assert `RedisTestHelper.flushAll()` isolates test state cleanly.
    - Verify Lettuce Micrometer metrics (`lettuce.command.*`) appear in `MeterRegistry`, OTel spans are emitted for Redis commands, and `/actuator/health` reports `redis: UP`.
-   - Verify Memorystore security auto-disable works even if `application.yml` configures `gsswain.redis.tls.enabled=true` and `gsswain.redis.auth.mode=GCP_IAM`.
+   - Verify Memorystore security auto-disable works even if `application.yml` configures `custom.redis.tls.enabled=true` and `custom.redis.auth.mode=GCP_IAM`.
 3. **Architecture & Mutation Tests (`archTest`, `pitest`):**
    - ArchUnit (`archunit-junit6`) enforces zero `com.fasterxml.jackson.*` (Jackson 2) imports, zero Jedis imports (`redis.clients.jedis.*`), and zero JUnit 4 imports.
    - JaCoCo >= 80% line / 70% branch coverage; PITest >= 60% mutation score.
@@ -297,10 +297,10 @@ public class RedisTestcontainersAutoConfiguration {
 ## Success Criteria
 
 1. Adding `springboot-starter-redis` configures Lettuce timeouts, `ClientOptions`, Micrometer Lettuce latency metrics, OTel tracing, Jackson 3 / Protobuf serializers, and `RedisCacheConfiguration` defaults with zero user boilerplate.
-2. Configuring `gsswain.redis.tls.*` or `gsswain.redis.auth.mode=GCP_IAM` wires Memorystore CA PEM truststore and OAuth2 token-backed `RedisCredentialsProvider` cleanly.
+2. Configuring `custom.redis.tls.*` or `custom.redis.auth.mode=GCP_IAM` wires Memorystore CA PEM truststore and OAuth2 token-backed `RedisCredentialsProvider` cleanly.
 3. Adding `springboot-starter-redis-test` starts Testcontainers `redis:7-alpine` via `@ServiceConnection(name = "redis")`, disables Memorystore TLS/IAM automatically, and passes full read/write/cache integration tests with zero test boilerplate.
 4. Integration tests verify Lettuce Micrometer metrics (`lettuce.command.*`), OTel command spans, Jackson 3 & Protobuf round-trips, and `/actuator/health` `redis: UP`.
-5. `gsswain.redis.enabled=false` and `gsswain.redis.test.enabled=false` cleanly back off all beans.
+5. `custom.redis.enabled=false` and `custom.redis.test.enabled=false` cleanly back off all beans.
 6. `./gradlew :starters:starter-redis:qualityCheck :starters:starter-redis-test:qualityCheck` passes Spotless, unit tests, integration tests, ArchUnit, JaCoCo (>= 80% line / 70% branch), PITest (>= 60% mutation score), CycloneDX SBOM, and Trivy scan (and `:check` passes the fast local gate cleanly without Docker).
 
 ---

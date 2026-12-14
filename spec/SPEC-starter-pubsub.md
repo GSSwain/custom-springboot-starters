@@ -115,32 +115,32 @@ starters/
 
 ### Configuration Properties Contract
 
-#### Runtime (`gsswain.pubsub.*`)
-- `gsswain.pubsub.enabled` (boolean, default `true`): Master toggle for starter auto-configuration.
-- `gsswain.pubsub.serializer` (enum `JSON | PROTOBUF`, default `JSON`): Default `PubSubPayloadSerializer` bean.
-- `gsswain.pubsub.tracing.enabled` (boolean, default `true`): Enables W3C trace context injection on publish and extraction on receive.
-- `gsswain.pubsub.tracing.propagate-baggage` (boolean, default `false`): Opt-in W3C `baggage` header propagation in attributes.
-- `gsswain.pubsub.publisher.batch-element-count` (long, default `100`), `batch-delay-threshold` (Duration, default `10ms`), `total-timeout` (Duration, default `30s`).
-- `gsswain.pubsub.subscriber.parallel-pull-count` (int, default `2`), `max-ack-extension-period` (Duration, default `5m`), `max-outstanding-element-count` (long, default `1000`).
-- `gsswain.pubsub.health.enabled` (boolean, default `true`), `timeout` (Duration, default `3s`), `probe-topic` (optional String; if blank, checks channel/admin connectivity).
+#### Runtime (`custom.pubsub.*`)
+- `custom.pubsub.enabled` (boolean, default `true`): Master toggle for starter auto-configuration.
+- `custom.pubsub.serializer` (enum `JSON | PROTOBUF`, default `JSON`): Default `PubSubPayloadSerializer` bean.
+- `custom.pubsub.tracing.enabled` (boolean, default `true`): Enables W3C trace context injection on publish and extraction on receive.
+- `custom.pubsub.tracing.propagate-baggage` (boolean, default `false`): Opt-in W3C `baggage` header propagation in attributes.
+- `custom.pubsub.publisher.batch-element-count` (long, default `100`), `batch-delay-threshold` (Duration, default `10ms`), `total-timeout` (Duration, default `30s`).
+- `custom.pubsub.subscriber.parallel-pull-count` (int, default `2`), `max-ack-extension-period` (Duration, default `5m`), `max-outstanding-element-count` (long, default `1000`).
+- `custom.pubsub.health.enabled` (boolean, default `true`), `timeout` (Duration, default `3s`), `probe-topic` (optional String; if blank, checks channel/admin connectivity).
 
-#### Test (`gsswain.pubsub.test.*`)
-- `gsswain.pubsub.test.enabled` (boolean, default `true`): Master toggle for Testcontainers emulator auto-wiring.
-- `gsswain.pubsub.test.image` (String, default `gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators`): Container image.
-- `gsswain.pubsub.test.project-id` (String, default `test-project`): Emulator GCP project ID.
-- `gsswain.pubsub.test.reuse` (boolean, default `false`): Enables Testcontainers reusable container lifecycle.
-- `gsswain.pubsub.test.topics` (`List<String>`): Topics auto-created on context startup.
-- `gsswain.pubsub.test.subscriptions` (`Map<String, String>`): Map of `subscriptionName -> topicName` auto-created idempotently on startup.
+#### Test (`custom.pubsub.test.*`)
+- `custom.pubsub.test.enabled` (boolean, default `true`): Master toggle for Testcontainers emulator auto-wiring.
+- `custom.pubsub.test.image` (String, default `gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators`): Container image.
+- `custom.pubsub.test.project-id` (String, default `test-project`): Emulator GCP project ID.
+- `custom.pubsub.test.reuse` (boolean, default `false`): Enables Testcontainers reusable container lifecycle.
+- `custom.pubsub.test.topics` (`List<String>`): Topics auto-created on context startup.
+- `custom.pubsub.test.subscriptions` (`Map<String, String>`): Map of `subscriptionName -> topicName` auto-created idempotently on startup.
 
 ### Test Annotation Contract (`@EnablePubSubEmulatorTest`)
 
 - **Package**: `io.github.gsswain.starters.pubsub.test.EnablePubSubEmulatorTest`
 - **Target / Retention**: `@Target(ElementType.TYPE)`, `@Retention(RetentionPolicy.RUNTIME)`, `@Documented`, `@Inherited`
-- **Meta-annotations**: `@ImportAutoConfiguration(PubSubTestcontainersAutoConfiguration.class)` + `@TestPropertySource(properties = "gsswain.pubsub.test.enabled=true")`
+- **Meta-annotations**: `@ImportAutoConfiguration(PubSubTestcontainersAutoConfiguration.class)` + `@TestPropertySource(properties = "custom.pubsub.test.enabled=true")`
 - **Attributes**:
-  - `String[] topics() default {}` — optional inline topic names merged with `gsswain.pubsub.test.topics` and created idempotently by `PubSubEmulatorBootstrapper`.
-  - `String[] subscriptions() default {}` — optional `"subName:topicName"` pairs merged with `gsswain.pubsub.test.subscriptions`.
-- **Behavior**: While `PubSubTestcontainersAutoConfiguration` is auto-imported for full `@SpringBootTest` contexts by default (opt-out via `gsswain.pubsub.test.enabled=false`), `@EnablePubSubEmulatorTest` provides explicit opt-in for sliced tests, re-enables the emulator when globally disabled in `application-test.yml`, and allows concise per-test topic/subscription declarations.
+  - `String[] topics() default {}` — optional inline topic names merged with `custom.pubsub.test.topics` and created idempotently by `PubSubEmulatorBootstrapper`.
+  - `String[] subscriptions() default {}` — optional `"subName:topicName"` pairs merged with `custom.pubsub.test.subscriptions`.
+- **Behavior**: While `PubSubTestcontainersAutoConfiguration` is auto-imported for full `@SpringBootTest` contexts by default (opt-out via `custom.pubsub.test.enabled=false`), `@EnablePubSubEmulatorTest` provides explicit opt-in for sliced tests, re-enables the emulator when globally disabled in `application-test.yml`, and allows concise per-test topic/subscription declarations.
 
 ---
 
@@ -207,7 +207,7 @@ import org.testcontainers.utility.DockerImageName;
 @AutoConfiguration
 @ConditionalOnClass(PubSubEmulatorContainer.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.pubsub.test",
+    prefix = "custom.pubsub.test",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)
@@ -243,7 +243,7 @@ public class PubSubTestcontainersAutoConfiguration {
 1. **Unit & Auto-Configuration Tests (`test` source set, no Docker required):**
    - Use Spring Boot `ApplicationContextRunner` to verify:
      - Default beans register when `spring-cloud-gcp-starter-pubsub` is on the classpath.
-     - Master toggle `gsswain.pubsub.enabled=false` cleanly backs off all starter beans.
+     - Master toggle `custom.pubsub.enabled=false` cleanly backs off all starter beans.
      - Consumer-supplied `PubSubPayloadSerializer` or `HealthIndicator` overrides defaults (`@ConditionalOnMissingBean`).
      - `PubSubDefaultsEnvironmentPostProcessor` applies defaults without overwriting explicit `application.yml` properties.
    - Verify `Jackson3PubSubPayloadSerializer` (`tools.jackson.databind.ObjectMapper`) and `ProtobufPubSubPayloadSerializer` round-trip payloads and set `content-type` / `protobuf-type` attributes.
@@ -289,7 +289,7 @@ public class PubSubTestcontainersAutoConfiguration {
 2. Adding `springboot-starter-pubsub-test` starts `PubSubEmulatorContainer`, wires emulator host and no-credentials mode automatically, and creates configured topics/subscriptions before tests run.
 3. End-to-end integration test proves a message published with an active OTel span arrives at the subscriber with the exact same W3C `traceId` in both Micrometer `Tracer` and structured JSON logs (`logging.googleapis.com/trace`).
 4. Both JSON (Jackson 3) and Protobuf (`protobuf-java` 4.36.2) payloads round-trip cleanly across Pub/Sub emulator topics.
-5. Setting `gsswain.pubsub.enabled=false` or `gsswain.pubsub.test.enabled=false` completely disables the respective auto-configuration without context errors.
+5. Setting `custom.pubsub.enabled=false` or `custom.pubsub.test.enabled=false` completely disables the respective auto-configuration without context errors.
 6. `./gradlew :starters:starter-pubsub:qualityCheck :starters:starter-pubsub-test:qualityCheck` passes Spotless, unit tests, integration tests, ArchUnit, JaCoCo (>= 80% line / 70% branch), PITest (>= 60% mutation score), CycloneDX SBOM, and Trivy scan (and `:check` passes the fast local gate cleanly without Docker).
 
 ---
@@ -305,6 +305,6 @@ public class PubSubTestcontainersAutoConfiguration {
 
 ## Open Questions
 
-1. **Emulator image pinning**: Should `gsswain.pubsub.test.image` default to a floating emulator tag (`gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators`) or a date/version-pinned tag (e.g., `...:501.0.0-emulators`) updated automatically by Dependabot/Renovate for deterministic CI?
-2. **Health check strategy**: Should `PubSubHealthIndicator` default to a lightweight gRPC channel state check (zero IAM `pubsub.topics.get` cost) unless `gsswain.pubsub.health.probe-topic` is explicitly configured?
+1. **Emulator image pinning**: Should `custom.pubsub.test.image` default to a floating emulator tag (`gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators`) or a date/version-pinned tag (e.g., `...:501.0.0-emulators`) updated automatically by Dependabot/Renovate for deterministic CI?
+2. **Health check strategy**: Should `PubSubHealthIndicator` default to a lightweight gRPC channel state check (zero IAM `pubsub.topics.get` cost) unless `custom.pubsub.health.probe-topic` is explicitly configured?
 3. **Protobuf `Message` deserialization**: Should `ProtobufPubSubPayloadSerializer` resolve target classes via an explicit `Class<T>` parameter on the typed helper only, or also support a registry mapping `protobuf-type` full names to `Parser<?>`?

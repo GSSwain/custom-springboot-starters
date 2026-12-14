@@ -105,22 +105,22 @@ dependencies {
 
 > **Note:** `springboot-starter-core` is added automatically by `io.github.gsswain.starters.spring-boot-app`. To opt out (rare), configure `springbootApp { autoAddCore.set(false) }`.
 
-## 4. Configuration Property Reference (`gsswain.*`)
+## 4. Configuration Property Reference (`custom.*`)
 
 All starter properties have production-safe defaults and can be overridden in `application.yml` or environment variables:
 
 | Prefix | Starter | Key Settings |
 |---|---|---|
-| `gsswain.core.*` | `starter-core` | `enabled`, `environment` (`local`), `logging.format` (`JSON` / `CONSOLE`), `logging.gcp-project-id`, `tracing.enabled`, `tracing.sampling-probability` |
-| `gsswain.web.*` | `starter-web` | `enabled`, `http2.enabled`, `protobuf.*`, `problem-details.*` |
-| `gsswain.webflux.*` | `starter-webflux` | `enabled`, `http2.*`, `protobuf.{enabled,max-in-memory-size,offload-threshold}`, `context-propagation.enabled`, `problem-details.*`, `logging.skip-binary-payloads` |
-| `gsswain.webclient.*` | `starter-webclient` | `http2.{enabled,h2c-prior-knowledge}`, `timeouts.{connect,read,write,response}`, `pool.*`, `protobuf.*`, `observability.enabled`, `clients.<name>.*` |
-| `gsswain.pubsub.*` | `starter-pubsub` | `enabled`, `serializer` (`JSON` / `PROTOBUF`), `tracing.{enabled,propagate-baggage}`, `publisher.*`, `subscriber.*`, `health.*` |
-| `gsswain.spanner.*` | `starter-spanner` | `enabled`, `session-pool.*`, `timeouts.*`, `observability.{tracing-enabled,metrics-enabled,record-statement}`, `health.*` |
-| `gsswain.postgres.*` | `starter-postgres` | `enabled`, `pool.*` (HikariCP defaults), `timeouts.{statement-timeout,lock-timeout}`, `flyway.*`, `observability.{metrics-enabled,tracing-enabled,include-parameter-values}` |
-| `gsswain.redis.*` | `starter-redis` | `enabled`, `timeouts.{connect,command,shutdown}`, `tls.{enabled,ca-certificate,verify-peer}`, `auth.{mode,iam-username}`, `serializer.format` (`JSON` / `PROTOBUF` / `STRING`), `cache.*`, `observability.*` |
+| `custom.core.*` | `starter-core` | `enabled`, `environment` (`local`), `logging.format` (`JSON` / `CONSOLE`), `logging.gcp-project-id`, `tracing.enabled`, `tracing.sampling-probability` |
+| `custom.web.*` | `starter-web` | `enabled`, `http2.enabled`, `protobuf.*`, `problem-details.*` |
+| `custom.webflux.*` | `starter-webflux` | `enabled`, `http2.*`, `protobuf.{enabled,max-in-memory-size,offload-threshold}`, `context-propagation.enabled`, `problem-details.*`, `logging.skip-binary-payloads` |
+| `custom.webclient.*` | `starter-webclient` | `http2.{enabled,h2c-prior-knowledge}`, `timeouts.{connect,read,write,response}`, `pool.*`, `protobuf.*`, `observability.enabled`, `clients.<name>.*` |
+| `custom.pubsub.*` | `starter-pubsub` | `enabled`, `serializer` (`JSON` / `PROTOBUF`), `tracing.{enabled,propagate-baggage}`, `publisher.*`, `subscriber.*`, `health.*` |
+| `custom.spanner.*` | `starter-spanner` | `enabled`, `session-pool.*`, `timeouts.*`, `observability.{tracing-enabled,metrics-enabled,record-statement}`, `health.*` |
+| `custom.postgres.*` | `starter-postgres` | `enabled`, `pool.*` (HikariCP defaults), `timeouts.{statement-timeout,lock-timeout}`, `flyway.*`, `observability.{metrics-enabled,tracing-enabled,include-parameter-values}` |
+| `custom.redis.*` | `starter-redis` | `enabled`, `timeouts.{connect,command,shutdown}`, `tls.{enabled,ca-certificate,verify-peer}`, `auth.{mode,iam-username}`, `serializer.format` (`JSON` / `PROTOBUF` / `STRING`), `cache.*`, `observability.*` |
 
-Test starters expose matching `gsswain.<module>.test.*` properties (e.g., `image`, `reuse`, `enabled`). See each starter's `README.md` for full property tables.
+Test starters expose matching `custom.<module>.test.*` properties (e.g., `image`, `reuse`, `enabled`). See each starter's `README.md` for full property tables.
 
 ## 6. Upgrading the Starter Platform
 

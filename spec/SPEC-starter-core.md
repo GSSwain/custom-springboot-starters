@@ -5,7 +5,7 @@
 Provide the universal, stack-agnostic runtime foundation (`io.github.gsswain.starters:springboot-starter-core`) and companion test foundation (`io.github.gsswain.starters:springboot-starter-core-test`) depended on by every other starter (`web`, `webflux`, `webclient`, `pubsub`, `spanner`, `postgres`, `redis`) and every consumer application.
 
 `springboot-starter-core` delivers zero-boilerplate, production-hardened observability and runtime defaults for GCP-hosted Spring Boot 4 services:
-1. **GCP Cloud Logging Structured JSON Logging** (`logstash-logback-encoder:9.0` on Jackson 3 `tools.jackson.*`): emits JSON matching Google Cloud Logging's structured log schema (`severity`, `message`, `timestamp`, `logger`, `thread`, `logging.googleapis.com/trace`, `logging.googleapis.com/spanId`, `logging.googleapis.com/trace_sampled`, plus structured MDC/key-value fields), with an opt-in human-readable console mode for local development (`gsswain.core.logging.format=console`).
+1. **GCP Cloud Logging Structured JSON Logging** (`logstash-logback-encoder:9.0` on Jackson 3 `tools.jackson.*`): emits JSON matching Google Cloud Logging's structured log schema (`severity`, `message`, `timestamp`, `logger`, `thread`, `logging.googleapis.com/trace`, `logging.googleapis.com/spanId`, `logging.googleapis.com/trace_sampled`, plus structured MDC/key-value fields), with an opt-in human-readable console mode for local development (`custom.core.logging.format=console`).
 2. **OpenTelemetry & Micrometer Distributed Tracing**: built on Spring Boot 4's official `spring-boot-starter-opentelemetry` + `micrometer-tracing-bridge-otel` + `opentelemetry-exporter-otlp`, W3C `traceparent`/`tracestate` propagation enabled by default, and automatic `traceId`/`spanId` MDC correlation.
 3. **Spring Boot Actuator & Prometheus Defaults**: `spring-boot-starter-actuator` + `micrometer-registry-prometheus` pre-configured with Kubernetes liveness & readiness probes (`health`, `info`, `prometheus` exposed; sensitive endpoints kept closed; common metric tags `application` and `environment`).
 4. **Java 25 Virtual Threads Enabled by Default**: sets `spring.threads.virtual.enabled=true` via a low-precedence `EnvironmentPostProcessor` (always overridable by consumer `application.yml`).
@@ -49,10 +49,10 @@ starters/
 │       ├── main/
 │       │   ├── java/io/github/gsswain/starters/core/
 │       │   │   ├── autoconfigure/
-│       │   │   │   ├── GsswainCoreAutoConfiguration.java        # @AutoConfiguration for metrics tags, tracing & core beans
-│       │   │   │   └── GsswainCoreEnvironmentPostProcessor.java # Lowest-precedence defaults (virtual threads, probes, W3C)
+│       │   │   │   ├── CoreStarterAutoConfiguration.java        # @AutoConfiguration for metrics tags, tracing & core beans
+│       │   │   │   └── CoreDefaultsEnvironmentPostProcessor.java # Lowest-precedence defaults (virtual threads, probes, W3C)
 │       │   │   ├── properties/
-│       │   │   │   └── GsswainCoreProperties.java               # @ConfigurationProperties("gsswain.core")
+│       │   │   │   └── CoreStarterProperties.java               # @ConfigurationProperties("custom.core")
 │       │   │   ├── logging/
 │       │   │   │   ├── GcpCloudLoggingJsonProvider.java         # Logstash 9.0 / Jackson 3 provider (severity, gcp trace/span)
 │       │   │   │   └── GcpSeverityMapper.java                   # Maps Logback Level -> GCP LogSeverity
@@ -60,7 +60,7 @@ starters/
 │       │   │       └── CommonMetricsTagsCustomizer.java         # Adds application & environment tags to MeterRegistry
 │       │   └── resources/
 │       │       ├── META-INF/
-│       │       │   ├── spring.factories                         # Registers GsswainCoreEnvironmentPostProcessor
+│       │       │   ├── spring.factories                         # Registers CoreDefaultsEnvironmentPostProcessor
 │       │       │   └── spring/
 │       │       │       └── org.springframework.boot.autoconfigure.AutoConfiguration.imports
 │       │       └── io/github/gsswain/starters/core/logging/
@@ -92,14 +92,14 @@ starters/
 Java 25 idioms (records, switch expressions, pattern matching), strict Jackson 3 (`tools.jackson.*`) imports, and Spring Boot 4 modular `@AutoConfiguration` with `@ConditionalOnMissingBean` / `@ConditionalOnProperty`.
 
 ```java
-// starters/starter-core/src/main/java/io/github/gsswain/starters/core/properties/GsswainCoreProperties.java
+// starters/starter-core/src/main/java/io/github/gsswain/starters/core/properties/CoreStarterProperties.java
 package io.github.gsswain.starters.core.properties;
 
 import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
-@ConfigurationProperties(prefix = "gsswain.core")
-public record GsswainCoreProperties(
+@ConfigurationProperties(prefix = "custom.core")
+public record CoreStarterProperties(
     @DefaultValue("true") boolean enabled,
     @DefaultValue("local") String environment,
     @DefaultValue Logging logging,
@@ -168,11 +168,11 @@ public class GcpCloudLoggingJsonProvider extends AbstractJsonProvider<ILoggingEv
 ```
 
 ```java
-// starters/starter-core/src/main/java/io/github/gsswain/starters/core/autoconfigure/GsswainCoreAutoConfiguration.java
+// starters/starter-core/src/main/java/io/github/gsswain/starters/core/autoconfigure/CoreStarterAutoConfiguration.java
 package io.github.gsswain.starters.core.autoconfigure;
 
 import io.github.gsswain.starters.core.observability.CommonMetricsTagsCustomizer;
-import io.github.gsswain.starters.core.properties.GsswainCoreProperties;
+import io.github.gsswain.starters.core.properties.CoreStarterProperties;
 import io.micrometer.core.instrument.MeterRegistry;
 import org.springframework.boot.autoconfigure.AutoConfiguration;
 import org.springframework.boot.autoconfigure.condition.ConditionalOnClass;
@@ -184,15 +184,15 @@ import org.springframework.context.annotation.Bean;
 import org.springframework.core.env.Environment;
 
 @AutoConfiguration
-@EnableConfigurationProperties(GsswainCoreProperties.class)
-@ConditionalOnProperty(prefix = "gsswain.core", name = "enabled", havingValue = "true", matchIfMissing = true)
-public class GsswainCoreAutoConfiguration {
+@EnableConfigurationProperties(CoreStarterProperties.class)
+@ConditionalOnProperty(prefix = "custom.core", name = "enabled", havingValue = "true", matchIfMissing = true)
+public class CoreStarterAutoConfiguration {
 
   @Bean
   @ConditionalOnClass(MeterRegistry.class)
-  @ConditionalOnMissingBean(name = "gsswainCommonMetricsTagsCustomizer")
-  public MeterRegistryCustomizer<MeterRegistry> gsswainCommonMetricsTagsCustomizer(
-      GsswainCoreProperties properties, Environment environment) {
+  @ConditionalOnMissingBean(name = "customCommonMetricsTagsCustomizer")
+  public MeterRegistryCustomizer<MeterRegistry> customCommonMetricsTagsCustomizer(
+      CoreStarterProperties properties, Environment environment) {
     String appName = environment.getProperty("spring.application.name", "unknown");
     return new CommonMetricsTagsCustomizer(appName, properties.environment());
   }
@@ -201,14 +201,14 @@ public class GsswainCoreAutoConfiguration {
 
 ### Interface Contracts Exposed to Downstream Starters
 
-- **Property Prefix:** `gsswain.core.*` (`enabled`, `environment`, `logging.format`, `logging.gcp-project-id`, `tracing.enabled`, `tracing.sampling-probability`).
-- **Low-Precedence Defaults Applied by `GsswainCoreEnvironmentPostProcessor`** (via `environment.getPropertySources().addLast(...)` so user `application.yml` always overrides):
+- **Property Prefix:** `custom.core.*` (`enabled`, `environment`, `logging.format`, `logging.gcp-project-id`, `tracing.enabled`, `tracing.sampling-probability`).
+- **Low-Precedence Defaults Applied by `CoreDefaultsEnvironmentPostProcessor`** (via `environment.getPropertySources().addLast(...)` so user `application.yml` always overrides):
   - `spring.threads.virtual.enabled=true`
   - `management.endpoints.web.exposure.include=health,info,prometheus`
   - `management.endpoint.health.probes.enabled=true`
   - `management.endpoint.health.show-details=when-authorized`
   - `management.tracing.propagation.type=w3c`
-  - `logging.config=classpath:io/github/gsswain/starters/core/logging/logback-gcp-json.xml` (unless user defines custom `logging.config`, `logback-spring.xml`, or sets `gsswain.core.logging.format=CONSOLE`)
+  - `logging.config=classpath:io/github/gsswain/starters/core/logging/logback-gcp-json.xml` (unless user defines custom `logging.config`, `logback-spring.xml`, or sets `custom.core.logging.format=CONSOLE`)
 - **Test Starter Contracts (`springboot-starter-core-test`):**
   - `@ExtendWith(LogCaptureExtension.class)` injects `LogCapture` for asserting structured GCP JSON fields (`severity`, `logging.googleapis.com/trace`, `logging.googleapis.com/spanId`, `message`).
   - `TracingTestSupport` provides an in-memory OpenTelemetry `SpanExporter` and W3C `traceparent` parser/validator reusable by `starter-web-test`, `starter-webflux-test`, `starter-webclient-test`, and `starter-pubsub-test`.
@@ -219,14 +219,14 @@ public class GsswainCoreAutoConfiguration {
 ## Testing Strategy
 
 1. **Unit & Auto-Configuration Tests (`src/test/java`, JUnit 6 + `ApplicationContextRunner`):**
-   - `GsswainCoreAutoConfigurationTest`: verifies auto-configuration activation, `@ConditionalOnProperty("gsswain.core.enabled=false")` opt-out, `@ConditionalOnMissingBean` user overrides, common metric tags (`application`, `environment`), and Actuator/Prometheus/OTel bean presence.
-   - `GsswainCoreEnvironmentPostProcessorTest`: verifies default properties are injected at lowest precedence (`spring.threads.virtual.enabled=true`, W3C propagation, Actuator probes) and that explicit consumer properties override every default.
+   - `CoreStarterAutoConfigurationTest`: verifies auto-configuration activation, `@ConditionalOnProperty("custom.core.enabled=false")` opt-out, `@ConditionalOnMissingBean` user overrides, common metric tags (`application`, `environment`), and Actuator/Prometheus/OTel bean presence.
+   - `CoreDefaultsEnvironmentPostProcessorTest`: verifies default properties are injected at lowest precedence (`spring.threads.virtual.enabled=true`, W3C propagation, Actuator probes) and that explicit consumer properties override every default.
    - `GcpCloudLoggingJsonProviderTest` & `GcpSeverityMapperTest`: verifies valid JSON output via Jackson 3 `JsonMapper`, exact Logback-to-GCP severity mapping (`ERROR`->`ERROR`, `WARN`->`WARNING`, `INFO`->`INFO`, `DEBUG`->`DEBUG`, `TRACE`->`DEBUG`), `logging.googleapis.com/trace` with and without `gcpProjectId`, and omission of trace fields when MDC is empty.
 2. **Architecture Tests (`src/archTest/java`, ArchUnit 1.5.0 `archunit-junit6`):**
    - Asserts `starter-core` has zero compile/runtime references to `org.springframework.web.servlet.*`, `org.springframework.web.reactive.*`, `com.fasterxml.jackson.databind.*`, or `com.google.cloud.*` SDKs.
    - Enforces `CoreArchRules` (no `@Autowired` field injection, no `System.out`/`System.err`, no `java.util.logging`).
 3. **Mutation Testing (`pitest`):**
-   - Achieves `>= 60%` mutation score across `GcpSeverityMapper`, `GcpCloudLoggingJsonProvider`, `GsswainCoreEnvironmentPostProcessor`, and `CommonMetricsTagsCustomizer`.
+   - Achieves `>= 60%` mutation score across `GcpSeverityMapper`, `GcpCloudLoggingJsonProvider`, `CoreDefaultsEnvironmentPostProcessor`, and `CommonMetricsTagsCustomizer`.
 4. **Coverage (`jacocoTestCoverageVerification`):**
    - Achieves `>= 80%` line and `>= 70%` branch coverage for both `starter-core` and `starter-core-test`.
 5. **Test Helper Self-Tests (`starter-core-test`):**
@@ -259,8 +259,8 @@ public class GsswainCoreAutoConfiguration {
 
 - [ ] A minimal Spring Boot 4.1.3 application depending only on `springboot-starter-core` boots with Java 25 Virtual Threads enabled (`spring.threads.virtual.enabled=true`), Actuator `/actuator/health/liveness`, `/actuator/health/readiness`, and `/actuator/prometheus` configured, and OpenTelemetry W3C tracing active.
 - [ ] Every log event emitted in default `JSON` mode is valid JSON containing `severity`, `message`, `timestamp`, `logger`, and (when inside an active span) `logging.googleapis.com/trace`, `logging.googleapis.com/spanId`, and `logging.googleapis.com/trace_sampled`.
-- [ ] Setting `gsswain.core.logging.format=CONSOLE` switches to human-readable local console logging without breaking MDC trace correlation.
-- [ ] Setting `gsswain.core.enabled=false` cleanly disables all `GsswainCoreAutoConfiguration` beans.
+- [ ] Setting `custom.core.logging.format=CONSOLE` switches to human-readable local console logging without breaking MDC trace correlation.
+- [ ] Setting `custom.core.enabled=false` cleanly disables all `CoreStarterAutoConfiguration` beans.
 - [ ] `starter-core` passes `test`, `archTest` (confirming zero WebMVC/WebFlux/Jackson 2 dependencies), `jacocoTestCoverageVerification` (`>= 80%` line / `>= 70%` branch), `pitest` (`>= 60%` mutation score), and `spotlessCheck`.
 - [ ] `starter-core-test` exports working `LogCaptureExtension`, `TracingTestSupport`, `TestcontainersDefaults`, and `CoreArchRules` consumed by downstream `*-test` starters.
 
@@ -279,4 +279,4 @@ public class GsswainCoreAutoConfiguration {
 
 1. **Boot 4 Actuator Metrics Package Confirmation:** Verify the exact relocated package name of `MeterRegistryCustomizer` in Spring Boot `4.1.3` (`org.springframework.boot.micrometer.metrics.autoconfigure.MeterRegistryCustomizer` vs `org.springframework.boot.actuate.autoconfigure.metrics.MeterRegistryCustomizer`) during Wave 3 compilation.
 2. **Default Tracing Sampling Probability:** Confirm whether default `management.tracing.sampling.probability` should remain `1.0` (best for dev/testing/sample apps, overridden via env var in high-traffic production) or `0.1` by default.
-3. **GCP Project ID Auto-Detection for Log Trace Field:** Confirm fallback order: `gsswain.core.logging.gcp-project-id` -> `GOOGLE_CLOUD_PROJECT` environment variable -> raw `traceId` without `projects/.../traces/` prefix.
+3. **GCP Project ID Auto-Detection for Log Trace Field:** Confirm fallback order: `custom.core.logging.gcp-project-id` -> `GOOGLE_CLOUD_PROJECT` environment variable -> raw `traceId` without `projects/.../traces/` prefix.
