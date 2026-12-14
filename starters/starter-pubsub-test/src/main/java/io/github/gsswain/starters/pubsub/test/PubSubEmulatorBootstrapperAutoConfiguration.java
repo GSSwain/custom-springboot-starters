@@ -17,7 +17,7 @@ import org.springframework.context.annotation.Bean;
 @AutoConfiguration(after = GcpPubSubAutoConfiguration.class)
 @ConditionalOnClass(PubSubAdmin.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.pubsub.test",
+    prefix = "custom.pubsub.test",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)

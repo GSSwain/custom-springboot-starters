@@ -28,10 +28,10 @@ import reactor.core.publisher.Mono;
     classes = EventPactProviderTest.PactProviderApp.class,
     webEnvironment = SpringBootTest.WebEnvironment.RANDOM_PORT,
     properties = {
-      "gsswain.spanner.enabled=false",
-      "gsswain.spanner.test.enabled=false",
-      "gsswain.pubsub.enabled=false",
-      "gsswain.pubsub.test.enabled=false",
+      "custom.spanner.enabled=false",
+      "custom.spanner.test.enabled=false",
+      "custom.pubsub.enabled=false",
+      "custom.pubsub.test.enabled=false",
       "spring.cloud.gcp.spanner.enabled=false",
       "spring.cloud.gcp.pubsub.enabled=false",
       "spring.cloud.gcp.core.enabled=false"

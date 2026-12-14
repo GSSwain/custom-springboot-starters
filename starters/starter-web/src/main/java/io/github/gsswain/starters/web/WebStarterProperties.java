@@ -4,13 +4,13 @@ import java.util.List;
 import org.springframework.boot.context.properties.ConfigurationProperties;
 
 /**
- * Configuration properties for {@code springboot-starter-web} under the {@code gsswain.web} prefix.
+ * Configuration properties for {@code springboot-starter-web} under the {@code custom.web} prefix.
  *
  * @param http2 HTTP/2 server default settings
  * @param protobuf Protocol Buffers HTTP message converter settings
  * @param problemDetails RFC 7807 / RFC 9457 ProblemDetail error handling settings
  */
-@ConfigurationProperties(prefix = "gsswain.web")
+@ConfigurationProperties(prefix = "custom.web")
 public record WebStarterProperties(Http2 http2, Protobuf protobuf, ProblemDetails problemDetails) {
 
   public static final List<String> DEFAULT_PROTOBUF_MEDIA_TYPES =

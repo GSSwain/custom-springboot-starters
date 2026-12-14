@@ -14,7 +14,7 @@ import org.junit.jupiter.api.extension.ParameterResolver;
 
 /**
  * JUnit 6 extension backing {@link EnableWireMockContainer}. Starts a {@link WireMockTestContainer}
- * before tests, binds {@code gsswain.webclient.clients.<name>.base-url} system properties, resets
+ * before tests, binds {@code custom.webclient.clients.<name>.base-url} system properties, resets
  * stubs/requests before each test, and resolves {@link WireMock} and {@link WireMockTestContainer}
  * parameters.
  */
@@ -113,6 +113,6 @@ public class WireMockContainerExtension
   }
 
   static String propertyKey(String clientName) {
-    return "gsswain.webclient.clients." + clientName + ".base-url";
+    return "custom.webclient.clients." + clientName + ".base-url";
   }
 }

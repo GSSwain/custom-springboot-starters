@@ -49,8 +49,8 @@ class WebDefaultsEnvironmentPostProcessorTest {
   @Test
   void respectsOptOutFlagsForHttp2AndProblemDetails() {
     MockEnvironment env = new MockEnvironment();
-    env.setProperty("gsswain.web.http2.enabled", "false");
-    env.setProperty("gsswain.web.problem-details.enabled", "false");
+    env.setProperty("custom.web.http2.enabled", "false");
+    env.setProperty("custom.web.problem-details.enabled", "false");
 
     processor.postProcessEnvironment(env, new SpringApplication());
 

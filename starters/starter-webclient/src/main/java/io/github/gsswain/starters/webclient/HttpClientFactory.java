@@ -5,10 +5,10 @@ import org.springframework.web.reactive.function.client.WebClient;
 
 /**
  * Factory for constructing named {@link WebClient} and {@link RestClient} instances configured from
- * global {@code gsswain.webclient.*} defaults plus optional {@code
- * gsswain.webclient.clients.<name>.*} overrides.
+ * global {@code custom.webclient.*} defaults plus optional {@code
+ * custom.webclient.clients.<name>.*} overrides.
  */
-public interface GsswainHttpClientFactory {
+public interface HttpClientFactory {
 
   /**
    * Builds a reactive {@link WebClient} for {@code clientName}.

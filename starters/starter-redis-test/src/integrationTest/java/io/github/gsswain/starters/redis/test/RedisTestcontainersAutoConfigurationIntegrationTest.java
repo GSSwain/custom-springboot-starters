@@ -11,7 +11,7 @@ import org.testcontainers.containers.GenericContainer;
 
 @SpringBootTest(
     classes = RedisTestcontainersAutoConfigurationIntegrationTest.TestApp.class,
-    properties = "gsswain.core.logging.format=CONSOLE")
+    properties = "custom.core.logging.format=CONSOLE")
 @EnableRedisTest(flushBeforeEach = true)
 class RedisTestcontainersAutoConfigurationIntegrationTest {
 

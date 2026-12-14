@@ -15,7 +15,7 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
  * @param ddlLocations Spring resource patterns locating DDL scripts to execute on bootstrap
  * @param reuse whether Testcontainers container reuse is enabled
  */
-@ConfigurationProperties(prefix = "gsswain.spanner.test")
+@ConfigurationProperties(prefix = "custom.spanner.test")
 public record SpannerTestProperties(
     @DefaultValue("true") boolean enabled,
     @DefaultValue("gcr.io/cloud-spanner-emulator/emulator:1.5.29") String image,

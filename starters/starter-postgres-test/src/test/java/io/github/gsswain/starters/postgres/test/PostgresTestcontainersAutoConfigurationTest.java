@@ -50,7 +50,7 @@ class PostgresTestcontainersAutoConfigurationTest {
         .getPropertySources()
         .addFirst(
             new MapPropertySource(
-                "app", Map.of("gsswain.postgres.test.disable-cloud-sql", "false")));
+                "app", Map.of("custom.postgres.test.disable-cloud-sql", "false")));
     processor.postProcessEnvironment(optedOut, new SpringApplication());
     assertThat(
             optedOut
@@ -61,7 +61,7 @@ class PostgresTestcontainersAutoConfigurationTest {
     StandardEnvironment disabled = new StandardEnvironment();
     disabled
         .getPropertySources()
-        .addFirst(new MapPropertySource("app", Map.of("gsswain.postgres.test.enabled", "false")));
+        .addFirst(new MapPropertySource("app", Map.of("custom.postgres.test.enabled", "false")));
     processor.postProcessEnvironment(disabled, new SpringApplication());
     assertThat(
             disabled
@@ -110,7 +110,7 @@ class PostgresTestcontainersAutoConfigurationTest {
   void backsOffWhenDisabled() {
     new ApplicationContextRunner()
         .withConfiguration(AutoConfigurations.of(PostgresTestcontainersAutoConfiguration.class))
-        .withPropertyValues("gsswain.postgres.test.enabled=false")
+        .withPropertyValues("custom.postgres.test.enabled=false")
         .run(context -> {
           assertThat(context).doesNotHaveBean(PostgreSQLContainer.class);
           assertThat(context).doesNotHaveBean(DynamicPropertyRegistrar.class);

@@ -24,7 +24,7 @@ import org.testcontainers.utility.DockerImageName;
     })
 @ConditionalOnClass(GenericContainer.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.redis.test",
+    prefix = "custom.redis.test",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)
@@ -67,8 +67,8 @@ public class RedisTestcontainersAutoConfiguration {
       registry.add("spring.data.redis.host", redisContainer::getHost);
       registry.add("spring.data.redis.port", () -> redisContainer.getMappedPort(REDIS_PORT));
       if (props.disableMemorystoreSecurity()) {
-        registry.add("gsswain.redis.tls.enabled", () -> "false");
-        registry.add("gsswain.redis.auth.mode", () -> "NONE");
+        registry.add("custom.redis.tls.enabled", () -> "false");
+        registry.add("custom.redis.auth.mode", () -> "NONE");
       }
     };
   }

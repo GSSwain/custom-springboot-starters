@@ -5,9 +5,9 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
 
 /**
  * Configuration properties for {@code springboot-starter-redis-test} under {@code
- * gsswain.redis.test.*}.
+ * custom.redis.test.*}.
  */
-@ConfigurationProperties(prefix = "gsswain.redis.test")
+@ConfigurationProperties(prefix = "custom.redis.test")
 public record RedisTestProperties(
     @DefaultValue("true") boolean enabled,
     @DefaultValue("redis:7-alpine") String image,

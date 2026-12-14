@@ -3,7 +3,7 @@ management:
     sampling:
       probability: 1.0
 
-gsswain:
+custom:
   pubsub:
     health:
       probe-topic: orders-events

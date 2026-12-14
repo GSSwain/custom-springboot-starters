@@ -68,7 +68,7 @@ class PostgresStarterAutoConfigurationTest {
   @Test
   void backsOffWhenDisabled() {
     contextRunner
-        .withPropertyValues("gsswain.postgres.enabled=false")
+        .withPropertyValues("custom.postgres.enabled=false")
         .run(context -> {
           assertThat(context).doesNotHaveBean(HikariDefaultsBeanPostProcessor.class);
           assertThat(context).doesNotHaveBean("hikariMetricsBeanPostProcessor");
@@ -97,7 +97,7 @@ class PostgresStarterAutoConfigurationTest {
     StandardEnvironment disabled = new StandardEnvironment();
     disabled
         .getPropertySources()
-        .addFirst(new MapPropertySource("user", Map.of("gsswain.postgres.enabled", "false")));
+        .addFirst(new MapPropertySource("user", Map.of("custom.postgres.enabled", "false")));
     processor.postProcessEnvironment(disabled, new SpringApplication());
     assertThat(
             disabled

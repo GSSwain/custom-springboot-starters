@@ -5,10 +5,9 @@ import org.springframework.boot.context.properties.ConfigurationProperties;
 import org.springframework.boot.context.properties.bind.DefaultValue;
 
 /**
- * Configuration properties for {@code springboot-starter-postgres} under {@code
- * gsswain.postgres.*}.
+ * Configuration properties for {@code springboot-starter-postgres} under {@code custom.postgres.*}.
  */
-@ConfigurationProperties(prefix = "gsswain.postgres")
+@ConfigurationProperties(prefix = "custom.postgres")
 public record PostgresStarterProperties(
     @DefaultValue("true") boolean enabled,
     @DefaultValue Pool pool,

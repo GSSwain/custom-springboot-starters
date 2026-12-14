@@ -32,18 +32,18 @@ import reactor.netty.resources.ConnectionProvider;
 public class ReactiveWebClientAutoConfiguration {
 
   @Bean
-  @ConditionalOnMissingBean(name = "gsswainReactorClientHttpConnector")
-  public ReactorClientHttpConnector gsswainReactorClientHttpConnector(
+  @ConditionalOnMissingBean(name = "customReactorClientHttpConnector")
+  public ReactorClientHttpConnector customReactorClientHttpConnector(
       WebClientStarterProperties properties) {
     HttpClient httpClient =
         buildReactorHttpClient(
-            properties.http2(), properties.timeouts(), properties.pool(), "gsswain-webclient");
+            properties.http2(), properties.timeouts(), properties.pool(), "custom-webclient");
     return new ReactorClientHttpConnector(httpClient);
   }
 
   @Bean
-  @ConditionalOnMissingBean(name = "gsswainWebClientCustomizer")
-  public WebClientCustomizer gsswainWebClientCustomizer(
+  @ConditionalOnMissingBean(name = "customWebClientCustomizer")
+  public WebClientCustomizer customWebClientCustomizer(
       WebClientStarterProperties properties,
       ReactorClientHttpConnector connector,
       ObjectProvider<ObservationRegistry> observationRegistryProvider) {

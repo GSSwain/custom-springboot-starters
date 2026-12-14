@@ -52,9 +52,9 @@ class WebProtobufAutoConfigurationTest {
       assertThat(BinaryProtobufHttpMessageConverter.isBinaryProtobuf(MediaType.APPLICATION_JSON))
           .isFalse();
 
-      assertThat(context).hasBean("gsswainWebContentNegotiationConfigurer");
+      assertThat(context).hasBean("customWebContentNegotiationConfigurer");
       WebMvcConfigurer configurer =
-          context.getBean("gsswainWebContentNegotiationConfigurer", WebMvcConfigurer.class);
+          context.getBean("customWebContentNegotiationConfigurer", WebMvcConfigurer.class);
       ContentNegotiationConfigurer cnc = new ContentNegotiationConfigurer();
       configurer.configureContentNegotiation(cnc);
       assertThat(cnc).isNotNull();
@@ -64,7 +64,7 @@ class WebProtobufAutoConfigurationTest {
   @Test
   void supportsCustomMediaTypesViaProperties() {
     webRunner
-        .withPropertyValues("gsswain.web.protobuf.supported-media-types=application/x-protobuf")
+        .withPropertyValues("custom.web.protobuf.supported-media-types=application/x-protobuf")
         .run(context -> {
           ProtobufHttpMessageConverter converter =
               context.getBean(ProtobufHttpMessageConverter.class);
@@ -76,7 +76,7 @@ class WebProtobufAutoConfigurationTest {
   @Test
   void backsOffWhenDisabledViaProperty() {
     webRunner
-        .withPropertyValues("gsswain.web.protobuf.enabled=false")
+        .withPropertyValues("custom.web.protobuf.enabled=false")
         .run(context -> assertThat(context).doesNotHaveBean(ProtobufHttpMessageConverter.class));
   }
 

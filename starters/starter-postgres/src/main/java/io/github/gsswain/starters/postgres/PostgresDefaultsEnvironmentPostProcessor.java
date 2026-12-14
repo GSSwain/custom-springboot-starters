@@ -14,12 +14,12 @@ import org.springframework.core.env.MapPropertySource;
  */
 public class PostgresDefaultsEnvironmentPostProcessor implements EnvironmentPostProcessor, Ordered {
 
-  public static final String PROPERTY_SOURCE_NAME = "gsswain-postgres-defaults";
+  public static final String PROPERTY_SOURCE_NAME = "custom-postgres-defaults";
 
   @Override
   public void postProcessEnvironment(
       ConfigurableEnvironment environment, SpringApplication application) {
-    boolean enabled = environment.getProperty("gsswain.postgres.enabled", Boolean.class, true);
+    boolean enabled = environment.getProperty("custom.postgres.enabled", Boolean.class, true);
     if (!enabled) {
       return;
     }
@@ -27,10 +27,10 @@ public class PostgresDefaultsEnvironmentPostProcessor implements EnvironmentPost
     Map<String, Object> defaults = new LinkedHashMap<>();
     defaults.put(
         "spring.datasource.hikari.maximum-pool-size",
-        environment.getProperty("gsswain.postgres.pool.maximum-pool-size", "10"));
+        environment.getProperty("custom.postgres.pool.maximum-pool-size", "10"));
     defaults.put(
         "spring.datasource.hikari.minimum-idle",
-        environment.getProperty("gsswain.postgres.pool.minimum-idle", "2"));
+        environment.getProperty("custom.postgres.pool.minimum-idle", "2"));
     defaults.put("spring.datasource.hikari.connection-timeout", "5000");
     defaults.put("spring.datasource.hikari.idle-timeout", "600000");
     defaults.put("spring.datasource.hikari.max-lifetime", "1500000");
@@ -38,22 +38,20 @@ public class PostgresDefaultsEnvironmentPostProcessor implements EnvironmentPost
     defaults.put("spring.datasource.hikari.leak-detection-threshold", "30000");
 
     defaults.put(
-        "spring.flyway.enabled",
-        environment.getProperty("gsswain.postgres.flyway.enabled", "true"));
+        "spring.flyway.enabled", environment.getProperty("custom.postgres.flyway.enabled", "true"));
     defaults.put(
         "spring.flyway.validate-on-migrate",
-        environment.getProperty("gsswain.postgres.flyway.validate-on-migrate", "true"));
+        environment.getProperty("custom.postgres.flyway.validate-on-migrate", "true"));
     defaults.put(
         "spring.flyway.baseline-on-migrate",
-        environment.getProperty("gsswain.postgres.flyway.baseline-on-migrate", "false"));
+        environment.getProperty("custom.postgres.flyway.baseline-on-migrate", "false"));
 
     defaults.put(
         "jdbc.datasource-proxy.query.enable-logging",
-        environment.getProperty(
-            "gsswain.postgres.observability.include-parameter-values", "false"));
+        environment.getProperty("custom.postgres.observability.include-parameter-values", "false"));
     defaults.put(
         "jdbc.datasource-proxy.enabled",
-        environment.getProperty("gsswain.postgres.observability.tracing-enabled", "true"));
+        environment.getProperty("custom.postgres.observability.tracing-enabled", "true"));
 
     environment.getPropertySources().addLast(new MapPropertySource(PROPERTY_SOURCE_NAME, defaults));
   }

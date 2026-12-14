@@ -15,21 +15,21 @@ import org.springframework.core.env.MapPropertySource;
  */
 public class WebFluxDefaultsEnvironmentPostProcessor implements EnvironmentPostProcessor, Ordered {
 
-  public static final String PROPERTY_SOURCE_NAME = "gsswain-webflux-defaults";
+  public static final String PROPERTY_SOURCE_NAME = "custom-webflux-defaults";
 
   @Override
   public void postProcessEnvironment(
       ConfigurableEnvironment environment, SpringApplication application) {
     Map<String, Object> defaults = new LinkedHashMap<>();
 
-    if (environment.getProperty("gsswain.webflux.http2.enabled", Boolean.class, true)) {
+    if (environment.getProperty("custom.webflux.http2.enabled", Boolean.class, true)) {
       defaults.put("server.http2.enabled", "true");
     }
-    if (environment.getProperty("gsswain.webflux.problem-details.enabled", Boolean.class, true)) {
+    if (environment.getProperty("custom.webflux.problem-details.enabled", Boolean.class, true)) {
       defaults.put("spring.webflux.problemdetails.enabled", "true");
     }
     if (environment.getProperty(
-        "gsswain.webflux.context-propagation.enabled", Boolean.class, true)) {
+        "custom.webflux.context-propagation.enabled", Boolean.class, true)) {
       defaults.put("spring.reactor.context-propagation", "auto");
     }
 

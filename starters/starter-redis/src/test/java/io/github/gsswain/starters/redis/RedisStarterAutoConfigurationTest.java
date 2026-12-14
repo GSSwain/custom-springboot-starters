@@ -62,8 +62,8 @@ class RedisStarterAutoConfigurationTest {
         .run(context -> {
           assertThat(context).hasSingleBean(RedisStarterProperties.class);
           assertThat(context).hasSingleBean(MemorystoreSslOptionsFactory.class);
-          assertThat(context).hasBean("gsswainLettuceDefaultsCustomizer");
-          assertThat(context).hasBean("gsswainLettuceObservabilityCustomizer");
+          assertThat(context).hasBean("customLettuceDefaultsCustomizer");
+          assertThat(context).hasBean("customLettuceObservabilityCustomizer");
           assertThat(context).hasBean("redisTemplate");
           assertThat(context).hasSingleBean(RedisCacheConfiguration.class);
 
@@ -79,7 +79,7 @@ class RedisStarterAutoConfigurationTest {
 
           LettuceClientConfigurationBuilderCustomizer customizer =
               context.getBean(
-                  "gsswainLettuceDefaultsCustomizer",
+                  "customLettuceDefaultsCustomizer",
                   LettuceClientConfigurationBuilderCustomizer.class);
           LettuceClientConfiguration.LettuceClientConfigurationBuilder builder =
               LettuceClientConfiguration.builder();
@@ -91,7 +91,7 @@ class RedisStarterAutoConfigurationTest {
 
           ClientResourcesBuilderCustomizer obsCustomizer =
               context.getBean(
-                  "gsswainLettuceObservabilityCustomizer", ClientResourcesBuilderCustomizer.class);
+                  "customLettuceObservabilityCustomizer", ClientResourcesBuilderCustomizer.class);
           ClientResources.Builder resBuilder = ClientResources.builder();
           obsCustomizer.customize(resBuilder);
           ClientResources resources = resBuilder.build();
@@ -107,11 +107,11 @@ class RedisStarterAutoConfigurationTest {
   @Test
   void backsOffWhenDisabled() {
     contextRunner
-        .withPropertyValues("gsswain.redis.enabled=false")
+        .withPropertyValues("custom.redis.enabled=false")
         .run(context -> {
           assertThat(context).doesNotHaveBean(MemorystoreSslOptionsFactory.class);
-          assertThat(context).doesNotHaveBean("gsswainLettuceDefaultsCustomizer");
-          assertThat(context).doesNotHaveBean("gsswainLettuceObservabilityCustomizer");
+          assertThat(context).doesNotHaveBean("customLettuceDefaultsCustomizer");
+          assertThat(context).doesNotHaveBean("customLettuceObservabilityCustomizer");
         });
   }
 
@@ -206,7 +206,7 @@ class RedisStarterAutoConfigurationTest {
     StandardEnvironment disabled = new StandardEnvironment();
     disabled
         .getPropertySources()
-        .addFirst(new MapPropertySource("user", Map.of("gsswain.redis.enabled", "false")));
+        .addFirst(new MapPropertySource("user", Map.of("custom.redis.enabled", "false")));
     processor.postProcessEnvironment(disabled, new SpringApplication());
     assertThat(
             disabled
@@ -247,11 +247,11 @@ class RedisStarterAutoConfigurationTest {
   void coversStringSerializerCacheNullValuesDisabledObservabilityAndInvalidPem() {
     contextRunner
         .withPropertyValues(
-            "gsswain.redis.serializer.format=STRING",
-            "gsswain.redis.cache.key-prefix=custom:",
-            "gsswain.redis.cache.cache-null-values=true",
-            "gsswain.redis.observability.metrics-enabled=false",
-            "gsswain.redis.observability.tracing-enabled=false")
+            "custom.redis.serializer.format=STRING",
+            "custom.redis.cache.key-prefix=custom:",
+            "custom.redis.cache.cache-null-values=true",
+            "custom.redis.observability.metrics-enabled=false",
+            "custom.redis.observability.tracing-enabled=false")
         .withBean(RedisConnectionFactory.class, () -> mock(RedisConnectionFactory.class))
         .run(context -> {
           RedisCacheConfiguration cacheCfg = context.getBean(RedisCacheConfiguration.class);
@@ -260,7 +260,7 @@ class RedisStarterAutoConfigurationTest {
 
           ClientResourcesBuilderCustomizer obs =
               context.getBean(
-                  "gsswainLettuceObservabilityCustomizer", ClientResourcesBuilderCustomizer.class);
+                  "customLettuceObservabilityCustomizer", ClientResourcesBuilderCustomizer.class);
           ClientResources.Builder resBuilder = ClientResources.builder();
           obs.customize(resBuilder);
           ClientResources resources = resBuilder.build();

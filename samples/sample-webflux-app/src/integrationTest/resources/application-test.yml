@@ -1,4 +1,4 @@
-gsswain:
+custom:
   core:
     logging:
       format: JSON

@@ -62,7 +62,7 @@ class PubSubDefaultsAndPropertiesTest {
                 java.util.Map.of(
                     "spring.cloud.gcp.pubsub.subscriber.parallel-pull-count",
                     "8",
-                    "gsswain.pubsub.publisher.batch-delay-threshold",
+                    "custom.pubsub.publisher.batch-delay-threshold",
                     "5s")));
 
     processor.postProcessEnvironment(env, new SpringApplication());
@@ -80,7 +80,7 @@ class PubSubDefaultsAndPropertiesTest {
   @Test
   void disabledPropertySkipsDefaults() {
     var processor = new PubSubDefaultsEnvironmentPostProcessor();
-    var env = new MockEnvironment().withProperty("gsswain.pubsub.enabled", "false");
+    var env = new MockEnvironment().withProperty("custom.pubsub.enabled", "false");
 
     processor.postProcessEnvironment(env, new SpringApplication());
 

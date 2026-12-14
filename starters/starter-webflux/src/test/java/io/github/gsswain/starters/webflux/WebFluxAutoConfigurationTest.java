@@ -32,14 +32,14 @@ class WebFluxAutoConfigurationTest {
   @Test
   void registersAllReactiveBeansByDefault() {
     reactiveRunner.run(context -> {
-      assertThat(context).hasBean("gsswainNettyHttp2WebServerFactoryCustomizer");
-      assertThat(context).hasBean("gsswainProtobufCodecCustomizer");
-      assertThat(context).hasBean("gsswainReactorContextPropagationInitializer");
+      assertThat(context).hasBean("customNettyHttp2WebServerFactoryCustomizer");
+      assertThat(context).hasBean("customProtobufCodecCustomizer");
+      assertThat(context).hasBean("customReactorContextPropagationInitializer");
       assertThat(context).hasSingleBean(GlobalReactiveExceptionHandler.class);
       assertThat(context).hasSingleBean(FunctionalErrorWebExceptionHandler.class);
 
       CodecCustomizer customizer =
-          context.getBean("gsswainProtobufCodecCustomizer", CodecCustomizer.class);
+          context.getBean("customProtobufCodecCustomizer", CodecCustomizer.class);
       var serverCodecs = new DefaultServerCodecConfigurer();
       customizer.customize(serverCodecs);
       assertThat(serverCodecs.getReaders())
@@ -52,7 +52,7 @@ class WebFluxAutoConfigurationTest {
       @SuppressWarnings("unchecked")
       WebServerFactoryCustomizer<NettyReactiveWebServerFactory> nettyCustomizer =
           (WebServerFactoryCustomizer<NettyReactiveWebServerFactory>)
-              context.getBean("gsswainNettyHttp2WebServerFactoryCustomizer");
+              context.getBean("customNettyHttp2WebServerFactoryCustomizer");
       NettyReactiveWebServerFactory factory = new NettyReactiveWebServerFactory();
       nettyCustomizer.customize(factory);
       assertThat(factory.getServerCustomizers()).isNotEmpty();
@@ -63,14 +63,14 @@ class WebFluxAutoConfigurationTest {
   void respectsPropertyOptOutsAndNonReactiveContext() {
     reactiveRunner
         .withPropertyValues(
-            "gsswain.webflux.http2.enabled=false",
-            "gsswain.webflux.protobuf.enabled=false",
-            "gsswain.webflux.context-propagation.enabled=false",
-            "gsswain.webflux.problem-details.enabled=false")
+            "custom.webflux.http2.enabled=false",
+            "custom.webflux.protobuf.enabled=false",
+            "custom.webflux.context-propagation.enabled=false",
+            "custom.webflux.problem-details.enabled=false")
         .run(context -> {
-          assertThat(context).doesNotHaveBean("gsswainNettyHttp2WebServerFactoryCustomizer");
-          assertThat(context).doesNotHaveBean("gsswainProtobufCodecCustomizer");
-          assertThat(context).doesNotHaveBean("gsswainReactorContextPropagationInitializer");
+          assertThat(context).doesNotHaveBean("customNettyHttp2WebServerFactoryCustomizer");
+          assertThat(context).doesNotHaveBean("customProtobufCodecCustomizer");
+          assertThat(context).doesNotHaveBean("customReactorContextPropagationInitializer");
           assertThat(context).doesNotHaveBean(GlobalReactiveExceptionHandler.class);
           assertThat(context).doesNotHaveBean(FunctionalErrorWebExceptionHandler.class);
         });
@@ -83,7 +83,7 @@ class WebFluxAutoConfigurationTest {
                 WebFluxContextPropagationAutoConfiguration.class,
                 WebFluxProblemDetailAutoConfiguration.class))
         .run(context -> {
-          assertThat(context).doesNotHaveBean("gsswainProtobufCodecCustomizer");
+          assertThat(context).doesNotHaveBean("customProtobufCodecCustomizer");
           assertThat(context).doesNotHaveBean(GlobalReactiveExceptionHandler.class);
         });
   }
@@ -113,9 +113,9 @@ class WebFluxAutoConfigurationTest {
     assertThat(overrideEnv.getProperty("spring.reactor.context-propagation")).isEqualTo("limited");
 
     MockEnvironment disabledEnv = new MockEnvironment();
-    disabledEnv.setProperty("gsswain.webflux.http2.enabled", "false");
-    disabledEnv.setProperty("gsswain.webflux.problem-details.enabled", "false");
-    disabledEnv.setProperty("gsswain.webflux.context-propagation.enabled", "false");
+    disabledEnv.setProperty("custom.webflux.http2.enabled", "false");
+    disabledEnv.setProperty("custom.webflux.problem-details.enabled", "false");
+    disabledEnv.setProperty("custom.webflux.context-propagation.enabled", "false");
     processor.postProcessEnvironment(disabledEnv, new SpringApplication());
     assertThat(
             disabledEnv

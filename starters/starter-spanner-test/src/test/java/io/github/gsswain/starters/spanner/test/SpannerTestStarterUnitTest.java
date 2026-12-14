@@ -84,7 +84,7 @@ class SpannerTestStarterUnitTest {
 
     var disabledEnv =
         new org.springframework.mock.env.MockEnvironment()
-            .withProperty("gsswain.spanner.test.enabled", "false");
+            .withProperty("custom.spanner.test.enabled", "false");
     postProcessor.postProcessEnvironment(
         disabledEnv, new org.springframework.boot.SpringApplication());
     assertThat(
@@ -250,9 +250,9 @@ class SpannerTestStarterUnitTest {
         .withConfiguration(AutoConfigurations.of(SpannerTestcontainersAutoConfiguration.class))
         .withBean(SpannerEmulatorContainer.class, () -> mockContainer)
         .withPropertyValues(
-            "gsswain.spanner.test.project-id=p-test",
-            "gsswain.spanner.test.instance-id=i-test",
-            "gsswain.spanner.test.database=d-test")
+            "custom.spanner.test.project-id=p-test",
+            "custom.spanner.test.instance-id=i-test",
+            "custom.spanner.test.database=d-test")
         .run(context -> {
           assertThat(context).hasSingleBean(DynamicPropertyRegistrar.class);
           assertThat(context).hasSingleBean(SpannerEmulatorBootstrapper.class);
@@ -276,7 +276,7 @@ class SpannerTestStarterUnitTest {
 
     new ApplicationContextRunner()
         .withConfiguration(AutoConfigurations.of(SpannerTestcontainersAutoConfiguration.class))
-        .withPropertyValues("gsswain.spanner.test.enabled=false")
+        .withPropertyValues("custom.spanner.test.enabled=false")
         .run(context ->
             assertThat(context).doesNotHaveBean(SpannerTestcontainersAutoConfiguration.class));
   }

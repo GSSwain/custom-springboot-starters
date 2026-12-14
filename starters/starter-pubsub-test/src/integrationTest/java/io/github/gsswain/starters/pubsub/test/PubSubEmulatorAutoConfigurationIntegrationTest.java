@@ -13,9 +13,9 @@ import org.testcontainers.gcloud.PubSubEmulatorContainer;
 @SpringBootTest(
     classes = PubSubEmulatorAutoConfigurationIntegrationTest.TestApp.class,
     properties = {
-      "gsswain.core.logging.format=CONSOLE",
-      "gsswain.pubsub.test.topics[0]=prop-topic",
-      "gsswain.pubsub.test.subscriptions.prop-sub=prop-topic"
+      "custom.core.logging.format=CONSOLE",
+      "custom.pubsub.test.topics[0]=prop-topic",
+      "custom.pubsub.test.subscriptions.prop-sub=prop-topic"
     })
 @EnablePubSubEmulatorTest(
     topics = {"inline-topic"},

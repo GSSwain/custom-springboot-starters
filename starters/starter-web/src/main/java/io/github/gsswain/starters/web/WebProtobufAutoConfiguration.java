@@ -25,7 +25,7 @@ import org.springframework.web.servlet.config.annotation.WebMvcConfigurer;
 @ConditionalOnClass({Message.class, ProtobufHttpMessageConverter.class})
 @EnableConfigurationProperties(WebStarterProperties.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.web.protobuf",
+    prefix = "custom.web.protobuf",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)
@@ -55,8 +55,8 @@ public class WebProtobufAutoConfiguration {
    * @return content negotiation customizer
    */
   @Bean
-  @ConditionalOnMissingBean(name = "gsswainWebContentNegotiationConfigurer")
-  public WebMvcConfigurer gsswainWebContentNegotiationConfigurer() {
+  @ConditionalOnMissingBean(name = "customWebContentNegotiationConfigurer")
+  public WebMvcConfigurer customWebContentNegotiationConfigurer() {
     return new WebMvcConfigurer() {
       @Override
       public void configureContentNegotiation(ContentNegotiationConfigurer configurer) {

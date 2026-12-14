@@ -24,8 +24,8 @@ import org.springframework.context.annotation.Configuration;
 @SpringBootTest(
     classes = PubSubStarterIntegrationTest.TestApp.class,
     properties = {
-      "gsswain.core.logging.format=CONSOLE",
-      "gsswain.pubsub.health.probe-topic=orders-json",
+      "custom.core.logging.format=CONSOLE",
+      "custom.pubsub.health.probe-topic=orders-json",
       "management.tracing.sampling.probability=1.0"
     })
 @EnablePubSubEmulatorTest(

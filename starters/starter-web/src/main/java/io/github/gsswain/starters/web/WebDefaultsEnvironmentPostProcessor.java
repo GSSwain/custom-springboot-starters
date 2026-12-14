@@ -15,21 +15,20 @@ import org.springframework.core.env.MapPropertySource;
  */
 public class WebDefaultsEnvironmentPostProcessor implements EnvironmentPostProcessor, Ordered {
 
-  public static final String PROPERTY_SOURCE_NAME = "gsswain-web-defaults";
+  public static final String PROPERTY_SOURCE_NAME = "custom-web-defaults";
 
   @Override
   public void postProcessEnvironment(
       ConfigurableEnvironment environment, SpringApplication application) {
     Map<String, Object> defaults = new LinkedHashMap<>();
 
-    boolean http2Enabled =
-        environment.getProperty("gsswain.web.http2.enabled", Boolean.class, true);
+    boolean http2Enabled = environment.getProperty("custom.web.http2.enabled", Boolean.class, true);
     if (http2Enabled) {
       defaults.put("server.http2.enabled", "true");
     }
 
     boolean problemDetailsEnabled =
-        environment.getProperty("gsswain.web.problem-details.enabled", Boolean.class, true);
+        environment.getProperty("custom.web.problem-details.enabled", Boolean.class, true);
     if (problemDetailsEnabled) {
       defaults.put("spring.mvc.problemdetails.enabled", "true");
     }

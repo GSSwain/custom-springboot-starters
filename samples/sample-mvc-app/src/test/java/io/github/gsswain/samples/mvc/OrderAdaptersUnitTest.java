@@ -21,7 +21,7 @@ import io.github.gsswain.samples.mvc.messaging.OrderEventPublisher;
 import io.github.gsswain.samples.mvc.messaging.OrderEventPublisher.OrderCreatedPayload;
 import io.github.gsswain.samples.mvc.repository.OrderRepository;
 import io.github.gsswain.starters.pubsub.tracing.TracedPubSubPublisher;
-import io.github.gsswain.starters.webclient.GsswainHttpClientFactory;
+import io.github.gsswain.starters.webclient.HttpClientFactory;
 import java.sql.ResultSet;
 import java.sql.Timestamp;
 import java.time.Duration;
@@ -87,7 +87,7 @@ class OrderAdaptersUnitTest {
     MockRestServiceServer server = MockRestServiceServer.bindTo(builder).build();
     RestClient restClient = builder.build();
 
-    GsswainHttpClientFactory factory = mock(GsswainHttpClientFactory.class);
+    HttpClientFactory factory = mock(HttpClientFactory.class);
     when(factory.restClient(InventoryClient.CLIENT_NAME)).thenReturn(restClient);
     InventoryClient client = new InventoryClient(factory);
 

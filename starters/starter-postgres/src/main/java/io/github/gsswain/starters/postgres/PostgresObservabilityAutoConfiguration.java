@@ -16,7 +16,7 @@ import org.springframework.context.annotation.Bean;
 @AutoConfiguration
 @ConditionalOnClass({HikariDataSource.class, MeterRegistry.class})
 @ConditionalOnProperty(
-    prefix = "gsswain.postgres",
+    prefix = "custom.postgres",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)
@@ -31,7 +31,7 @@ public class PostgresObservabilityAutoConfiguration {
    */
   @Bean
   @ConditionalOnProperty(
-      prefix = "gsswain.postgres.observability",
+      prefix = "custom.postgres.observability",
       name = "metrics-enabled",
       havingValue = "true",
       matchIfMissing = true)

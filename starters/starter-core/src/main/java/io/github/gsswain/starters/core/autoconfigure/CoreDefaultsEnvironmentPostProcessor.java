@@ -13,9 +13,9 @@ import org.springframework.core.env.MapPropertySource;
  * tracing propagation, and GCP Cloud Logging JSON format. Any explicit consumer property in {@code
  * application.yml} or environment variables takes precedence.
  */
-public class GsswainCoreEnvironmentPostProcessor implements EnvironmentPostProcessor, Ordered {
+public class CoreDefaultsEnvironmentPostProcessor implements EnvironmentPostProcessor, Ordered {
 
-  public static final String PROPERTY_SOURCE_NAME = "gsswain-core-defaults";
+  public static final String PROPERTY_SOURCE_NAME = "custom-core-defaults";
   static final String GCP_JSON_LOGBACK_CONFIG =
       "classpath:io/github/gsswain/starters/core/logging/logback-gcp-json.xml";
   static final String CONSOLE_LOGBACK_CONFIG =
@@ -24,7 +24,7 @@ public class GsswainCoreEnvironmentPostProcessor implements EnvironmentPostProce
   @Override
   public void postProcessEnvironment(
       ConfigurableEnvironment environment, SpringApplication application) {
-    boolean enabled = environment.getProperty("gsswain.core.enabled", Boolean.class, true);
+    boolean enabled = environment.getProperty("custom.core.enabled", Boolean.class, true);
     if (!enabled) {
       return;
     }
@@ -36,11 +36,11 @@ public class GsswainCoreEnvironmentPostProcessor implements EnvironmentPostProce
     defaults.put("management.endpoint.health.show-details", "when-authorized");
     defaults.put("management.tracing.propagation.type", "w3c");
 
-    String sampling = environment.getProperty("gsswain.core.tracing.sampling-probability", "1.0");
+    String sampling = environment.getProperty("custom.core.tracing.sampling-probability", "1.0");
     defaults.put("management.tracing.sampling.probability", sampling);
 
     if (!environment.containsProperty("logging.config")) {
-      String format = environment.getProperty("gsswain.core.logging.format", "JSON");
+      String format = environment.getProperty("custom.core.logging.format", "JSON");
       String config =
           "CONSOLE".equalsIgnoreCase(format) ? CONSOLE_LOGBACK_CONFIG : GCP_JSON_LOGBACK_CONFIG;
       defaults.put("logging.config", config);

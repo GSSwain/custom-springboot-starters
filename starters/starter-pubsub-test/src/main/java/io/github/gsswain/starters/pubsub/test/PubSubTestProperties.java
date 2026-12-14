@@ -16,7 +16,7 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
  * @param subscriptions map of {@code subscriptionName -> topicName} bindings to bootstrap on
  *     startup
  */
-@ConfigurationProperties(prefix = "gsswain.pubsub.test")
+@ConfigurationProperties(prefix = "custom.pubsub.test")
 public record PubSubTestProperties(
     @DefaultValue("true") boolean enabled,
     @DefaultValue("gcr.io/google.com/cloudsdktool/google-cloud-cli:emulators") String image,

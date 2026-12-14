@@ -61,7 +61,7 @@ fi
 CREATED_TEMP=false
 if [[ -z "${WORK_DIR}" ]]; then
   BASE_TMP="${RUNNER_TEMP:-${TMPDIR:-/tmp}}"
-  WORK_DIR="$(mktemp -d "${BASE_TMP%/}/gsswain-consumer-smoke.XXXXXX")"
+  WORK_DIR="$(mktemp -d "${BASE_TMP%/}/custom-consumer-smoke.XXXXXX")"
   CREATED_TEMP=true
 else
   mkdir -p "${WORK_DIR}"

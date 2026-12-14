@@ -21,11 +21,11 @@ import org.springframework.test.context.TestPropertySource;
 @ImportAutoConfiguration(PostgresTestcontainersAutoConfiguration.class)
 @AutoConfigureTestDatabase(replace = AutoConfigureTestDatabase.Replace.NONE)
 @TestPropertySource(
-    properties = {"gsswain.postgres.test.enabled=true", "spring.cloud.gcp.sql.enabled=false"})
+    properties = {"custom.postgres.test.enabled=true", "spring.cloud.gcp.sql.enabled=false"})
 public @interface EnablePostgresTest {
 
   /**
-   * Optional database name override (defaults to {@code gsswain.postgres.test.database-name}).
+   * Optional database name override (defaults to {@code custom.postgres.test.database-name}).
    *
    * @return optional database name
    */

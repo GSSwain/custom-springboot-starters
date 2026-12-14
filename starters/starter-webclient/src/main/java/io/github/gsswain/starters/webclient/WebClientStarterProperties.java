@@ -7,7 +7,7 @@ import org.springframework.util.unit.DataSize;
 
 /**
  * Configuration properties for {@code springboot-starter-webclient} under the {@code
- * gsswain.webclient} prefix.
+ * custom.webclient} prefix.
  *
  * @param http2 HTTP/2 protocol settings
  * @param timeouts connect, read, write, and response timeout settings
@@ -16,7 +16,7 @@ import org.springframework.util.unit.DataSize;
  * @param observability Micrometer/OpenTelemetry W3C tracing settings
  * @param clients optional per-named-client overrides
  */
-@ConfigurationProperties(prefix = "gsswain.webclient")
+@ConfigurationProperties(prefix = "custom.webclient")
 public record WebClientStarterProperties(
     Http2 http2,
     Timeouts timeouts,
@@ -86,7 +86,7 @@ public record WebClientStarterProperties(
       Duration resolved = value != null ? value : fallback;
       if (resolved.isZero() || resolved.isNegative()) {
         throw new IllegalArgumentException(
-            "gsswain.webclient.timeouts." + field + " must be strictly positive");
+            "custom.webclient.timeouts." + field + " must be strictly positive");
       }
       return resolved;
     }
@@ -149,7 +149,7 @@ public record WebClientStarterProperties(
   public record Observability(boolean enabled) {}
 
   /**
-   * Per-named-client override configuration under {@code gsswain.webclient.clients.<name>.*}.
+   * Per-named-client override configuration under {@code custom.webclient.clients.<name>.*}.
    *
    * @param baseUrl optional base URL
    * @param timeouts optional timeout overrides

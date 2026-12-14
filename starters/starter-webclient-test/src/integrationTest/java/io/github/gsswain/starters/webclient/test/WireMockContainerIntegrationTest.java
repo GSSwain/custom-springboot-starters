@@ -23,7 +23,7 @@ class WireMockContainerIntegrationTest {
   @Test
   void bootsWireMockContainerAndVerifiesProtobufAndTraceparent(
       WireMock wireMock, WireMockTestContainer container) throws Exception {
-    assertThat(System.getProperty("gsswain.webclient.clients.sample.base-url"))
+    assertThat(System.getProperty("custom.webclient.clients.sample.base-url"))
         .isEqualTo(container.baseUrl());
     assertThat(container.httpsBaseUrl()).startsWith("https://");
 

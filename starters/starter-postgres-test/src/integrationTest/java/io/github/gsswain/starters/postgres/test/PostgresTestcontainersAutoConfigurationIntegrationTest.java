@@ -11,7 +11,7 @@ import org.testcontainers.postgresql.PostgreSQLContainer;
 
 @SpringBootTest(
     classes = PostgresTestcontainersAutoConfigurationIntegrationTest.TestApp.class,
-    properties = "gsswain.core.logging.format=CONSOLE")
+    properties = "custom.core.logging.format=CONSOLE")
 @EnablePostgresTest
 class PostgresTestcontainersAutoConfigurationIntegrationTest {
 

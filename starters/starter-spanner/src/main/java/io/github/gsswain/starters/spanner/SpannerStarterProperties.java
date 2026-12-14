@@ -13,7 +13,7 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
  * @param observability OpenTelemetry and Micrometer observability settings
  * @param health Actuator health indicator settings
  */
-@ConfigurationProperties(prefix = "gsswain.spanner")
+@ConfigurationProperties(prefix = "custom.spanner")
 public record SpannerStarterProperties(
     @DefaultValue("true") boolean enabled,
     @DefaultValue SessionPool sessionPool,
@@ -49,15 +49,15 @@ public record SpannerStarterProperties(
     public SessionPool {
       if (minSessions < 0) {
         throw new IllegalArgumentException(
-            "gsswain.spanner.session-pool.min-sessions must be non-negative");
+            "custom.spanner.session-pool.min-sessions must be non-negative");
       }
       if (maxSessions <= 0) {
         throw new IllegalArgumentException(
-            "gsswain.spanner.session-pool.max-sessions must be positive");
+            "custom.spanner.session-pool.max-sessions must be positive");
       }
       if (minSessions > maxSessions) {
         throw new IllegalArgumentException(
-            "gsswain.spanner.session-pool.min-sessions ("
+            "custom.spanner.session-pool.min-sessions ("
                 + minSessions
                 + ") must not exceed max-sessions ("
                 + maxSessions
@@ -65,19 +65,19 @@ public record SpannerStarterProperties(
       }
       if (maxIdleSessions < 0) {
         throw new IllegalArgumentException(
-            "gsswain.spanner.session-pool.max-idle-sessions must be non-negative");
+            "custom.spanner.session-pool.max-idle-sessions must be non-negative");
       }
       if (keepAliveInterval == null
           || keepAliveInterval.isZero()
           || keepAliveInterval.isNegative()) {
         throw new IllegalArgumentException(
-            "gsswain.spanner.session-pool.keep-alive-interval must be positive");
+            "custom.spanner.session-pool.keep-alive-interval must be positive");
       }
       if (acquireSessionTimeout == null
           || acquireSessionTimeout.isZero()
           || acquireSessionTimeout.isNegative()) {
         throw new IllegalArgumentException(
-            "gsswain.spanner.session-pool.acquire-session-timeout must be positive");
+            "custom.spanner.session-pool.acquire-session-timeout must be positive");
       }
     }
   }
@@ -92,15 +92,14 @@ public record SpannerStarterProperties(
           || executeSqlTimeout.isZero()
           || executeSqlTimeout.isNegative()) {
         throw new IllegalArgumentException(
-            "gsswain.spanner.timeouts.execute-sql-timeout must be positive");
+            "custom.spanner.timeouts.execute-sql-timeout must be positive");
       }
       if (commitTimeout == null || commitTimeout.isZero() || commitTimeout.isNegative()) {
         throw new IllegalArgumentException(
-            "gsswain.spanner.timeouts.commit-timeout must be positive");
+            "custom.spanner.timeouts.commit-timeout must be positive");
       }
       if (readTimeout == null || readTimeout.isZero() || readTimeout.isNegative()) {
-        throw new IllegalArgumentException(
-            "gsswain.spanner.timeouts.read-timeout must be positive");
+        throw new IllegalArgumentException("custom.spanner.timeouts.read-timeout must be positive");
       }
     }
   }
@@ -117,10 +116,10 @@ public record SpannerStarterProperties(
 
     public Health {
       if (timeout == null || timeout.isZero() || timeout.isNegative()) {
-        throw new IllegalArgumentException("gsswain.spanner.health.timeout must be positive");
+        throw new IllegalArgumentException("custom.spanner.health.timeout must be positive");
       }
       if (query == null || query.isBlank()) {
-        throw new IllegalArgumentException("gsswain.spanner.health.query must not be blank");
+        throw new IllegalArgumentException("custom.spanner.health.query must not be blank");
       }
     }
   }

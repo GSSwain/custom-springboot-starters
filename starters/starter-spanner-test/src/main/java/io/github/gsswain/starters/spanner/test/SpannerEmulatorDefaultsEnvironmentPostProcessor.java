@@ -17,12 +17,12 @@ import org.springframework.core.env.MapPropertySource;
 public class SpannerEmulatorDefaultsEnvironmentPostProcessor
     implements EnvironmentPostProcessor, Ordered {
 
-  public static final String PROPERTY_SOURCE_NAME = "gsswain-spanner-test-emulator-defaults";
+  public static final String PROPERTY_SOURCE_NAME = "custom-spanner-test-emulator-defaults";
 
   @Override
   public void postProcessEnvironment(
       ConfigurableEnvironment environment, SpringApplication application) {
-    boolean enabled = environment.getProperty("gsswain.spanner.test.enabled", Boolean.class, true);
+    boolean enabled = environment.getProperty("custom.spanner.test.enabled", Boolean.class, true);
     if (!enabled) {
       return;
     }

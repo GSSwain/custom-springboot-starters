@@ -5,9 +5,9 @@ import org.springframework.boot.context.properties.bind.DefaultValue;
 
 /**
  * Configuration properties for {@code springboot-starter-postgres-test} under {@code
- * gsswain.postgres.test.*}.
+ * custom.postgres.test.*}.
  */
-@ConfigurationProperties(prefix = "gsswain.postgres.test")
+@ConfigurationProperties(prefix = "custom.postgres.test")
 public record PostgresTestProperties(
     @DefaultValue("true") boolean enabled,
     @DefaultValue("postgres:17-alpine") String image,

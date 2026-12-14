@@ -21,7 +21,7 @@ import reactor.core.publisher.Hooks;
 @ConditionalOnClass({Hooks.class, ContextRegistry.class})
 @EnableConfigurationProperties(WebFluxStarterProperties.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.webflux.context-propagation",
+    prefix = "custom.webflux.context-propagation",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)
@@ -33,8 +33,8 @@ public class WebFluxContextPropagationAutoConfiguration {
    * @return initializing bean hook
    */
   @Bean
-  @ConditionalOnMissingBean(name = "gsswainReactorContextPropagationInitializer")
-  public InitializingBean gsswainReactorContextPropagationInitializer() {
+  @ConditionalOnMissingBean(name = "customReactorContextPropagationInitializer")
+  public InitializingBean customReactorContextPropagationInitializer() {
     return Hooks::enableAutomaticContextPropagation;
   }
 }

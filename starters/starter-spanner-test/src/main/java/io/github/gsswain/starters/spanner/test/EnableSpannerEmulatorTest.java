@@ -19,20 +19,20 @@ import org.springframework.test.context.TestPropertySource;
 @Documented
 @Inherited
 @ImportAutoConfiguration(SpannerTestcontainersAutoConfiguration.class)
-@TestPropertySource(properties = "gsswain.spanner.test.enabled=true")
+@TestPropertySource(properties = "custom.spanner.test.enabled=true")
 @ExtendWith(SpannerEmulatorTestExtension.class)
 public @interface EnableSpannerEmulatorTest {
 
   /**
    * Optional classpath/resource patterns overriding or supplementing {@code
-   * gsswain.spanner.test.ddl-locations} for this test class.
+   * custom.spanner.test.ddl-locations} for this test class.
    *
    * @return DDL resource patterns
    */
   String[] ddlLocations() default {};
 
   /**
-   * Optional database ID override (defaults to {@code gsswain.spanner.test.database}).
+   * Optional database ID override (defaults to {@code custom.spanner.test.database}).
    *
    * @return database ID
    */

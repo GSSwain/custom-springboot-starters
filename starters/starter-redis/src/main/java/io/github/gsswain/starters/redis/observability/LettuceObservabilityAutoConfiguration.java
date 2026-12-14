@@ -22,7 +22,7 @@ import org.springframework.context.annotation.Bean;
 @AutoConfiguration
 @ConditionalOnClass({ClientResources.class, ObservationRegistry.class})
 @ConditionalOnProperty(
-    prefix = "gsswain.redis",
+    prefix = "custom.redis",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)
@@ -37,8 +37,8 @@ public class LettuceObservabilityAutoConfiguration {
    * @return Lettuce client resources customizer
    */
   @Bean
-  @ConditionalOnMissingBean(name = "gsswainLettuceObservabilityCustomizer")
-  public ClientResourcesBuilderCustomizer gsswainLettuceObservabilityCustomizer(
+  @ConditionalOnMissingBean(name = "customLettuceObservabilityCustomizer")
+  public ClientResourcesBuilderCustomizer customLettuceObservabilityCustomizer(
       RedisStarterProperties properties,
       ObjectProvider<MeterRegistry> meterRegistryProvider,
       ObjectProvider<ObservationRegistry> observationRegistryProvider) {

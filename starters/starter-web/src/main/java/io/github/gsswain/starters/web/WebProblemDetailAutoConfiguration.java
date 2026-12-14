@@ -16,7 +16,7 @@ import org.springframework.context.annotation.Bean;
 @ConditionalOnWebApplication(type = Type.SERVLET)
 @EnableConfigurationProperties(WebStarterProperties.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.web.problem-details",
+    prefix = "custom.web.problem-details",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)

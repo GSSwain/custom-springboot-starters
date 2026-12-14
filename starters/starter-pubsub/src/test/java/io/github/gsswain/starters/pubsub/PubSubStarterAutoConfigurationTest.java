@@ -50,7 +50,7 @@ class PubSubStarterAutoConfigurationTest {
   @Test
   void switchesPrimarySerializerToProtobufWhenConfigured() {
     contextRunner
-        .withPropertyValues("gsswain.pubsub.serializer=PROTOBUF")
+        .withPropertyValues("custom.pubsub.serializer=PROTOBUF")
         .run(context ->
             assertThat(context.getBean(PubSubPayloadSerializer.class).contentType())
                 .isEqualTo(ProtobufPubSubPayloadSerializer.APPLICATION_X_PROTOBUF));
@@ -59,7 +59,7 @@ class PubSubStarterAutoConfigurationTest {
   @Test
   void backsOffWhenDisabled() {
     contextRunner
-        .withPropertyValues("gsswain.pubsub.enabled=false")
+        .withPropertyValues("custom.pubsub.enabled=false")
         .run(context -> {
           assertThat(context).doesNotHaveBean(PubSubStarterAutoConfiguration.class);
           assertThat(context).doesNotHaveBean(TracedPubSubPublisher.class);
@@ -71,7 +71,7 @@ class PubSubStarterAutoConfigurationTest {
   void respectsIndividualTracingAndHealthToggles() {
     contextRunner
         .withPropertyValues(
-            "gsswain.pubsub.tracing.enabled=false", "gsswain.pubsub.health.enabled=false")
+            "custom.pubsub.tracing.enabled=false", "custom.pubsub.health.enabled=false")
         .run(context -> {
           assertThat(context).doesNotHaveBean(PubSubTraceContextPropagator.class);
           assertThat(context).doesNotHaveBean(PubSubHealthIndicator.class);

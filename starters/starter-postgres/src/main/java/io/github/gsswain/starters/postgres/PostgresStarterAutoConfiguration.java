@@ -12,7 +12,7 @@ import org.springframework.context.annotation.Bean;
 @AutoConfiguration
 @EnableConfigurationProperties(PostgresStarterProperties.class)
 @ConditionalOnProperty(
-    prefix = "gsswain.postgres",
+    prefix = "custom.postgres",
     name = "enabled",
     havingValue = "true",
     matchIfMissing = true)

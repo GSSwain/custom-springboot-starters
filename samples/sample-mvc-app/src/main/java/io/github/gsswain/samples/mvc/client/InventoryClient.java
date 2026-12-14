@@ -1,6 +1,6 @@
 package io.github.gsswain.samples.mvc.client;
 
-import io.github.gsswain.starters.webclient.GsswainHttpClientFactory;
+import io.github.gsswain.starters.webclient.HttpClientFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.MediaType;
 import org.springframework.stereotype.Component;
@@ -18,7 +18,7 @@ public class InventoryClient {
   private final RestClient restClient;
 
   @Autowired
-  public InventoryClient(GsswainHttpClientFactory clientFactory) {
+  public InventoryClient(HttpClientFactory clientFactory) {
     this(clientFactory.restClient(CLIENT_NAME));
   }
 
