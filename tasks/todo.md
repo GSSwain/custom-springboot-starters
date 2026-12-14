@@ -1,4 +1,4 @@
-# Task Breakdown: `gsswain-springboot-starters` — V1
+# Task Breakdown: `custom-springboot-starters` — V1
 
 > Every task is discrete, ordered by wave, owns exclusive files (zero parallel overlap), and carries explicit **Acceptance** and **Verify** criteria.
 

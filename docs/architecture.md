@@ -1,13 +1,13 @@
 # Architecture Guide
 
-This document describes the modular architecture of `gsswain-springboot-starters`, how the single-version consumer contract works, and the runtime defaults engineered for Spring Boot `4.1.3` on Google Cloud Platform.
+This document describes the modular architecture of `custom-springboot-starters`, how the single-version consumer contract works, and the runtime defaults engineered for Spring Boot `4.1.3` on Google Cloud Platform.
 
 ## 1. Monorepo Architecture & Build Order
 
 The repository is organized as a Gradle `9.9.2` Kotlin DSL multi-project build with an included build (`convention-plugins`):
 
 ```text
-gsswain-springboot-starters
+custom-springboot-starters
 ├── gradle/libs.versions.toml      # Internal-only monorepo version catalog (never published)
 ├── platform/
 │   └── bom/                       # springboot-starters-bom (java-platform / Maven BOM)

@@ -2,7 +2,7 @@
 
 ## Objective
 
-Provide an opinionated, non-blocking Spring WebFlux starter (`springboot-starter-webflux`) and matching test starter (`springboot-starter-webflux-test`) on Reactor Netty for high-concurrency reactive services in the `gsswain-springboot-starters` monorepo.
+Provide an opinionated, non-blocking Spring WebFlux starter (`springboot-starter-webflux`) and matching test starter (`springboot-starter-webflux-test`) on Reactor Netty for high-concurrency reactive services in the `custom-springboot-starters` monorepo.
 
 Consumers apply `io.github.gsswain.starters.spring-boot-app` (single version) and declare `springboot-starter-webflux` without a version to automatically receive:
 - **Spring Boot 4 modularized WebFlux on Reactor Netty** (`spring-boot-starter-webflux`) combined with `springboot-starter-core` (structured GCP JSON logging, OpenTelemetry/Micrometer tracing, Actuator probes).

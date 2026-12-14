@@ -28,7 +28,7 @@ Together with `convention-plugins`, `springboot-starters-bom` guarantees the **s
   - `org.wiremock:wiremock-jetty12:3.13.2` (matches `starter-webclient-test` & avoids Testcontainers 1.x conflicts)
   - `net.ttddyy.observation:datasource-micrometer:2.3.0` & `net.ttddyy.observation:datasource-micrometer-spring-boot:2.3.0` (Spring Boot 4 `2.x` JDBC Micrometer/OTel observability used by `starter-postgres`)
   - All 16 internal starter artifacts (`springboot-starter-{core,web,webflux,webclient,pubsub,spanner,postgres,redis}` and their `-test` companions) constrained to `${project.version}`
-- **Publishing Target:** GitHub Packages (`https://maven.pkg.github.com/gsswain/gsswain-springboot-starters`)
+- **Publishing Target:** GitHub Packages (`https://maven.pkg.github.com/gsswain/custom-springboot-starters`)
 
 ---
 
@@ -90,7 +90,7 @@ plugins {
 
 group = "io.github.gsswain.starters"
 version = (findProperty("releaseVersion") as String?) ?: rootProject.version
-description = "Unified Bill of Materials (BOM) for gsswain-springboot-starters"
+description = "Unified Bill of Materials (BOM) for custom-springboot-starters"
 
 javaPlatform {
     allowDependencies()
@@ -143,14 +143,14 @@ publishing {
             pom {
                 name.set("springboot-starters-bom")
                 description.set(project.description)
-                url.set("https://github.com/gsswain/gsswain-springboot-starters")
+                url.set("https://github.com/GSSwain/custom-springboot-starters")
             }
         }
     }
     repositories {
         maven {
             name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/gsswain/gsswain-springboot-starters")
+            url = uri("https://maven.pkg.github.com/gsswain/custom-springboot-starters")
             credentials {
                 username = System.getenv("GITHUB_ACTOR") ?: findProperty("gpr.user") as String?
                 password = System.getenv("GITHUB_TOKEN") ?: findProperty("gpr.key") as String?
@@ -168,7 +168,7 @@ plugins {
 }
 
 group = "io.github.gsswain.starters"
-description = "Published Gradle Version Catalog for gsswain-springboot-starters"
+description = "Published Gradle Version Catalog for custom-springboot-starters"
 
 catalog {
     versionCatalog {
@@ -197,7 +197,7 @@ publishing {
     repositories {
         maven {
             name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/gsswain/gsswain-springboot-starters")
+            url = uri("https://maven.pkg.github.com/gsswain/custom-springboot-starters")
             credentials {
                 username = System.getenv("GITHUB_ACTOR") ?: findProperty("gpr.user") as String?
                 password = System.getenv("GITHUB_TOKEN") ?: findProperty("gpr.key") as String?
@@ -248,7 +248,7 @@ publishing {
 - [ ] `./gradlew :platform:catalog:generateCatalogAsToml` produces a valid Gradle TOML catalog including all 16 starter aliases.
 - [ ] Zero unresolved artifacts or incompatible `protobuf-java` / Jackson / JUnit version conflicts when resolving all managed dependencies together.
 - [ ] Publishing to `mavenLocal` and importing `platform("io.github.gsswain.starters:springboot-starters-bom:<version>")` in an external Gradle build resolves every starter and managed dependency with zero explicit versions.
-- [ ] GitHub Packages Maven publication metadata (`groupId`, `artifactId`, `version`, repository URL) matches `io.github.gsswain.starters` and `https://maven.pkg.github.com/gsswain/gsswain-springboot-starters`.
+- [ ] GitHub Packages Maven publication metadata (`groupId`, `artifactId`, `version`, repository URL) matches `io.github.gsswain.starters` and `https://maven.pkg.github.com/gsswain/custom-springboot-starters`.
 
 ---
 

@@ -2,7 +2,7 @@
 
 ## Objective
 
-Provide an opinionated, production-ready Spring MVC starter (`springboot-starter-web`) and matching test starter (`springboot-starter-web-test`) for blocking HTTP services in the `gsswain-springboot-starters` monorepo.
+Provide an opinionated, production-ready Spring MVC starter (`springboot-starter-web`) and matching test starter (`springboot-starter-web-test`) for blocking HTTP services in the `custom-springboot-starters` monorepo.
 
 Consumers apply the single-version convention plugin (`io.github.gsswain.starters.spring-boot-app`) and declare `springboot-starter-web` without a version to automatically receive:
 - **Spring Boot 4 modularized Spring MVC** (`spring-boot-starter-webmvc` on Tomcat 11 / Jakarta EE 11) paired with Java 25 Virtual Threads from `springboot-starter-core` (eliminating `synchronized` thread pinning under JEP 491).

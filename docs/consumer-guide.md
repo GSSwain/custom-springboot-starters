@@ -1,10 +1,10 @@
 # Consumer Onboarding Guide
 
-This guide walks through adopting `gsswain-springboot-starters` in an external Spring Boot 4 application using a single platform version.
+This guide walks through adopting `custom-springboot-starters` in an external Spring Boot 4 application using a single platform version.
 
 ## 1. Authenticate to GitHub Packages
 
-Published artifacts are hosted at `https://maven.pkg.github.com/gsswain/gsswain-springboot-starters`.
+Published artifacts are hosted at `https://maven.pkg.github.com/gsswain/custom-springboot-starters`.
 
 Set your GitHub username and a token with `read:packages` scope either via environment variables or `~/.gradle/gradle.properties`:
 
@@ -29,7 +29,7 @@ pluginManagement {
     repositories {
         maven {
             name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/gsswain/gsswain-springboot-starters")
+            url = uri("https://maven.pkg.github.com/gsswain/custom-springboot-starters")
             credentials {
                 username = System.getenv("GITHUB_ACTOR") ?: providers.gradleProperty("gpr.user").orNull
                 password = System.getenv("GITHUB_TOKEN") ?: providers.gradleProperty("gpr.key").orNull
@@ -45,7 +45,7 @@ dependencyResolutionManagement {
     repositories {
         maven {
             name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/gsswain/gsswain-springboot-starters")
+            url = uri("https://maven.pkg.github.com/gsswain/custom-springboot-starters")
             credentials {
                 username = System.getenv("GITHUB_ACTOR") ?: providers.gradleProperty("gpr.user").orNull
                 password = System.getenv("GITHUB_TOKEN") ?: providers.gradleProperty("gpr.key").orNull

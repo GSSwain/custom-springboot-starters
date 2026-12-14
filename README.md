@@ -1,4 +1,4 @@
-# `gsswain-springboot-starters`
+# `custom-springboot-starters`
 
 Production-grade Spring Boot 4 starter platform, unified BOM, Gradle Version Catalog, and Convention Plugins for Google Cloud Platform (GCP) microservices.
 
@@ -11,7 +11,7 @@ Add GitHub Packages to `settings.gradle.kts`, apply **one** convention plugin wi
 pluginManagement {
     repositories {
         maven {
-            url = uri("https://maven.pkg.github.com/gsswain/gsswain-springboot-starters")
+            url = uri("https://maven.pkg.github.com/gsswain/custom-springboot-starters")
             credentials {
                 username = System.getenv("GITHUB_ACTOR") ?: providers.gradleProperty("gpr.user").orNull
                 password = System.getenv("GITHUB_TOKEN") ?: providers.gradleProperty("gpr.key").orNull
@@ -26,7 +26,7 @@ dependencyResolutionManagement {
     repositoriesMode.set(RepositoriesMode.FAIL_ON_PROJECT_REPOS)
     repositories {
         maven {
-            url = uri("https://maven.pkg.github.com/gsswain/gsswain-springboot-starters")
+            url = uri("https://maven.pkg.github.com/gsswain/custom-springboot-starters")
             credentials {
                 username = System.getenv("GITHUB_ACTOR") ?: providers.gradleProperty("gpr.user").orNull
                 password = System.getenv("GITHUB_TOKEN") ?: providers.gradleProperty("gpr.key").orNull

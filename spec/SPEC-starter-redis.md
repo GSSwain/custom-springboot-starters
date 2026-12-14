@@ -2,7 +2,7 @@
 
 ## Objective
 
-Provide an opinionated, production-ready Redis on GCP (Cloud Memorystore for Redis) Spring Boot 4 starter (`springboot-starter-redis`) and matching zero-boilerplate Testcontainers test starter (`springboot-starter-redis-test`) for services built on the `gsswain-springboot-starters` platform.
+Provide an opinionated, production-ready Redis on GCP (Cloud Memorystore for Redis) Spring Boot 4 starter (`springboot-starter-redis`) and matching zero-boilerplate Testcontainers test starter (`springboot-starter-redis-test`) for services built on the `custom-springboot-starters` platform.
 
 Consumers add `implementation("io.github.gsswain.starters:springboot-starter-redis")` and `testImplementation("io.github.gsswain.starters:springboot-starter-redis-test")` (with zero version numbers via `io.github.gsswain.starters.spring-boot-app`) and immediately receive:
 

@@ -2,7 +2,7 @@
 
 ## Objective
 
-Provide an opinionated, production-ready PostgreSQL on Google Cloud SQL Spring Boot 4 JDBC starter (`springboot-starter-postgres`) and matching zero-boilerplate Testcontainers test starter (`springboot-starter-postgres-test`) for services built on the `gsswain-springboot-starters` platform.
+Provide an opinionated, production-ready PostgreSQL on Google Cloud SQL Spring Boot 4 JDBC starter (`springboot-starter-postgres`) and matching zero-boilerplate Testcontainers test starter (`springboot-starter-postgres-test`) for services built on the `custom-springboot-starters` platform.
 
 Consumers add `implementation("io.github.gsswain.starters:springboot-starter-postgres")` and `testImplementation("io.github.gsswain.starters:springboot-starter-postgres-test")` (with zero version numbers via `io.github.gsswain.starters.spring-boot-app`) and immediately receive:
 

@@ -28,7 +28,7 @@ It exposes three composable plugin IDs:
   - Pact JVM `4.7.7` (`au.com.dius.pact.consumer:junit5`, `au.com.dius.pact.provider:spring7` in `contractTest`)
   - ArchUnit `1.5.0` (`com.tngtech.archunit:archunit-junit6` in `archTest`)
   - Trivy CLI `v0.76.2` invoked via a `trivyScan` Gradle task scanning the project / CycloneDX SBOM
-- **Publishing Target:** GitHub Packages (`https://maven.pkg.github.com/gsswain/gsswain-springboot-starters`)
+- **Publishing Target:** GitHub Packages (`https://maven.pkg.github.com/gsswain/custom-springboot-starters`)
 
 ---
 

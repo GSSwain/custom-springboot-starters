@@ -2,7 +2,7 @@
 
 ## Objective
 
-Provide an opinionated, production-ready Google Cloud Spanner Spring Boot 4 starter (`springboot-starter-spanner`) and matching zero-boilerplate Testcontainers test starter (`springboot-starter-spanner-test`) for services built on the `gsswain-springboot-starters` platform.
+Provide an opinionated, production-ready Google Cloud Spanner Spring Boot 4 starter (`springboot-starter-spanner`) and matching zero-boilerplate Testcontainers test starter (`springboot-starter-spanner-test`) for services built on the `custom-springboot-starters` platform.
 
 Consumers add `implementation("io.github.gsswain.starters:springboot-starter-spanner")` and `testImplementation("io.github.gsswain.starters:springboot-starter-spanner-test")` (with zero version numbers via `io.github.gsswain.starters.spring-boot-app`) and immediately receive:
 

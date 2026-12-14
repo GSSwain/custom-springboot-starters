@@ -2,7 +2,7 @@
 
 ## Objective
 
-Provide a unified, production-ready outbound HTTP client starter (`springboot-starter-webclient`) and matching WireMock-backed test starter (`springboot-starter-webclient-test`) that supports **both** reactive `WebClient` (Reactor Netty) and blocking `RestClient` (JDK `HttpClient` / optional Jetty) in the `gsswain-springboot-starters` monorepo.
+Provide a unified, production-ready outbound HTTP client starter (`springboot-starter-webclient`) and matching WireMock-backed test starter (`springboot-starter-webclient-test`) that supports **both** reactive `WebClient` (Reactor Netty) and blocking `RestClient` (JDK `HttpClient` / optional Jetty) in the `custom-springboot-starters` monorepo.
 
 Consumers apply `io.github.gsswain.starters.spring-boot-app` (single version) and declare `springboot-starter-webclient` without a version to automatically receive:
 - **Dual-client support without server bleed**: Works cleanly in Spring MVC services (`starter-web`), Spring WebFlux services (`starter-webflux`), and non-web worker apps — auto-configuring `RestClient.Builder` (via `spring-boot-starter-restclient`) and `WebClient.Builder` (via `spring-boot-starter-webclient`) without pulling in Tomcat or Reactor Netty HTTP servers.

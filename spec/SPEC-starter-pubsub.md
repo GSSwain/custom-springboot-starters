@@ -2,7 +2,7 @@
 
 ## Objective
 
-Provide an opinionated, production-ready Google Cloud Pub/Sub Spring Boot 4 starter (`springboot-starter-pubsub`) and matching zero-boilerplate Testcontainers test starter (`springboot-starter-pubsub-test`) for services built on the `gsswain-springboot-starters` platform.
+Provide an opinionated, production-ready Google Cloud Pub/Sub Spring Boot 4 starter (`springboot-starter-pubsub`) and matching zero-boilerplate Testcontainers test starter (`springboot-starter-pubsub-test`) for services built on the `custom-springboot-starters` platform.
 
 Consumers add `implementation("io.github.gsswain.starters:springboot-starter-pubsub")` and `testImplementation("io.github.gsswain.starters:springboot-starter-pubsub-test")` (with zero version numbers when applying `io.github.gsswain.starters.spring-boot-app`) and immediately receive:
 

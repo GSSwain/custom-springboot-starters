@@ -2,7 +2,7 @@
 
 ## Objective
 
-Provide two production-grade reference Spring Boot 4 applications inside the `gsswain-springboot-starters` monorepo — `samples/sample-mvc-app` (blocking Spring WebMVC + Virtual Threads) and `samples/sample-webflux-app` (reactive Spring WebFlux on Reactor Netty) — that serve as:
+Provide two production-grade reference Spring Boot 4 applications inside the `custom-springboot-starters` monorepo — `samples/sample-mvc-app` (blocking Spring WebMVC + Virtual Threads) and `samples/sample-webflux-app` (reactive Spring WebFlux on Reactor Netty) — that serve as:
 
 1. **Single-Version Consumer Proof:** Prove that a consumer application applies **only** `id("io.github.gsswain.starters.spring-boot-app")` (pinned to a single platform version) and declares starter and `*-test` starter dependencies with **zero version numbers**.
 2. **End-to-End Integration Harness:** Exercise every runtime starter and `*-test` starter together (HTTP/2, JSON + Protobuf, Postgres/Flyway, Redis, Spanner, Pub/Sub, `RestClient`/`WebClient`, structured GCP Cloud Logging, OpenTelemetry W3C tracing, RFC 7807 `ProblemDetail`) against real Testcontainers 2.0.5 containers/emulators.

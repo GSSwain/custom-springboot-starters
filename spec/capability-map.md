@@ -1,8 +1,8 @@
-# Capability Map: `gsswain-springboot-starters` — V1
+# Capability Map: `custom-springboot-starters` — V1
 
 ## Overview
 
-`gsswain-springboot-starters` is a Gradle multi-project monorepo (`https://github.com/gsswain/gsswain-springboot-starters`, public) providing opinionated, production-ready Spring Boot 4 starters, paired Testcontainers `*-test` starters, a unified BOM and Gradle Version Catalog, and Gradle convention plugins published to **GitHub Packages** (`https://maven.pkg.github.com/gsswain/gsswain-springboot-starters`).
+`custom-springboot-starters` is a Gradle multi-project monorepo (`https://github.com/GSSwain/custom-springboot-starters`, public) providing opinionated, production-ready Spring Boot 4 starters, paired Testcontainers `*-test` starters, a unified BOM and Gradle Version Catalog, and Gradle convention plugins published to **GitHub Packages** (`https://maven.pkg.github.com/gsswain/custom-springboot-starters`).
 
 - **Group ID & Base Package:** `io.github.gsswain.starters`
 - **Single-Version Consumer Contract:** Downstream Spring Boot applications apply **one plugin at one version**:
