@@ -26,7 +26,7 @@ val resolvedVersion =
 
 group = "io.github.gsswain.starters"
 version = resolvedVersion
-description = "Gradle convention plugins for gsswain-springboot-starters"
+description = "Gradle convention plugins for custom-springboot-starters"
 
 java {
     toolchain {
@@ -114,14 +114,14 @@ publishing {
                 artifactId = "springboot-starters-convention-plugins"
             }
             pom {
-                url.set("https://github.com/gsswain/gsswain-springboot-starters")
+                url.set("https://github.com/GSSwain/custom-springboot-starters")
             }
         }
     }
     repositories {
         maven {
             name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/gsswain/gsswain-springboot-starters")
+            url = uri("https://maven.pkg.github.com/gsswain/custom-springboot-starters")
             credentials {
                 username = System.getenv("GITHUB_ACTOR") ?: findProperty("gpr.user") as String?
                 password = System.getenv("GITHUB_TOKEN") ?: findProperty("gpr.key") as String?

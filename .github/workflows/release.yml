@@ -205,7 +205,7 @@ jobs:
           \`\`\`
 
           - **Managed Spring Boot baseline:** \`${BOOT_VERSION}\`
-          - **Maven repository:** \`https://maven.pkg.github.com/gsswain/gsswain-springboot-starters\`
+          - **Maven repository:** \`https://maven.pkg.github.com/gsswain/custom-springboot-starters\`
           - **Artifacts published:** \`springboot-starters-bom\`, \`springboot-starters-convention-plugins\`, and all 16 \`springboot-starter-*\` runtime & \`*-test\` modules.
           EOF
 

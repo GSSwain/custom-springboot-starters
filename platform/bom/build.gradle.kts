@@ -17,7 +17,7 @@ plugins {
 
 group = "io.github.gsswain.starters"
 version = (findProperty("releaseVersion") as String?)?.takeIf { it.isNotBlank() } ?: rootProject.version
-description = "Unified Bill of Materials (BOM) for gsswain-springboot-starters"
+description = "Unified Bill of Materials (BOM) for custom-springboot-starters"
 
 val starterNames =
     listOf("core", "web", "webflux", "webclient", "pubsub", "spanner", "postgres", "redis")
@@ -78,14 +78,14 @@ publishing {
             pom {
                 name.set("springboot-starters-bom")
                 description.set(project.description)
-                url.set("https://github.com/gsswain/gsswain-springboot-starters")
+                url.set("https://github.com/GSSwain/custom-springboot-starters")
             }
         }
     }
     repositories {
         maven {
             name = "GitHubPackages"
-            url = uri("https://maven.pkg.github.com/gsswain/gsswain-springboot-starters")
+            url = uri("https://maven.pkg.github.com/gsswain/custom-springboot-starters")
             credentials {
                 username = System.getenv("GITHUB_ACTOR") ?: findProperty("gpr.user") as String?
                 password = System.getenv("GITHUB_TOKEN") ?: findProperty("gpr.key") as String?

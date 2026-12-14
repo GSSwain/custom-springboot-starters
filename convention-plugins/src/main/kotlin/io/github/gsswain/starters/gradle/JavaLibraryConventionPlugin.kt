@@ -86,14 +86,14 @@ class JavaLibraryConventionPlugin : Plugin<Project> {
                     }
                 pom {
                     name.set(artifactId)
-                    url.set("https://github.com/gsswain/gsswain-springboot-starters")
+                    url.set("https://github.com/GSSwain/custom-springboot-starters")
                 }
             }
             repositories.maven {
                 name = "GitHubPackages"
                 url =
                     project.uri(
-                        "https://maven.pkg.github.com/gsswain/gsswain-springboot-starters",
+                        "https://maven.pkg.github.com/gsswain/custom-springboot-starters",
                     )
                 credentials {
                     username =

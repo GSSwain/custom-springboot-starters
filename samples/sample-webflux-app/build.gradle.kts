@@ -3,7 +3,7 @@ plugins {
     id("com.google.protobuf")
 }
 
-description = "Sample reactive Event Ledger Service proving single-version zero-dependency-version consumption of gsswain-springboot-starters on WebFlux, Spanner, Pub/Sub, and WebClient"
+description = "Sample reactive Event Ledger Service proving single-version zero-dependency-version consumption of custom-springboot-starters on WebFlux, Spanner, Pub/Sub, and WebClient"
 
 dependencies {
     implementation("io.github.gsswain.starters:springboot-starter-webflux")

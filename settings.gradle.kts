@@ -1,4 +1,4 @@
-rootProject.name = "gsswain-springboot-starters"
+rootProject.name = "custom-springboot-starters"
 
 pluginManagement {
     repositories {
