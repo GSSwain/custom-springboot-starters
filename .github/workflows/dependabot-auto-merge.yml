@@ -1,42 +1,61 @@
 name: Dependabot Auto-Merge
 
 on:
-  pull_request_target:
-    types: [opened, reopened, synchronize]
+  workflow_run:
+    workflows: ["CI"]
+    types: [completed]
 
-permissions:
-  pull-requests: write
-  contents: write
+permissions: {}
+
+concurrency:
+  group: dependabot-auto-merge-${{ github.event.workflow_run.head_sha }}
+  cancel-in-progress: false
 
 jobs:
   auto-merge:
-    name: Evaluate & Enable Auto-Merge for Dependabot PR
-    if: github.actor == 'dependabot[bot]'
+    name: Evaluate & Auto-Merge Dependabot Security PR
+    if: >-
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.actor.login == 'dependabot[bot]'
     runs-on: ubuntu-latest
+    permissions:
+      actions: read
+      contents: write
+      pull-requests: write
+      vulnerability-alerts: read
     steps:
-      - name: Fetch Dependabot metadata
-        id: metadata
-        uses: dependabot/fetch-metadata@v3
+      - name: Checkout default branch (evaluation script only)
+        uses: actions/checkout@v7
         with:
-          github-token: ${{ secrets.GITHUB_TOKEN }}
+          persist-credentials: false
+          sparse-checkout: |
+            .github/scripts
 
-      - name: Label major updates for manual review
-        if: steps.metadata.outputs.update-type == 'version-update:semver-major'
+      - name: Download coverage gate artifact
+        uses: actions/download-artifact@v8
+        with:
+          name: coverage-gate
+          run-id: ${{ github.event.workflow_run.id }}
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          path: ./gate
+
+      - name: Evaluate Dependabot PR against coverage gate & open vulnerability alerts
+        id: evaluate
         env:
           GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
-          UPDATE_TYPE: ${{ steps.metadata.outputs.update-type }}
+          REPO: ${{ github.repository }}
+          EXPECTED_SHA: ${{ github.event.workflow_run.head_sha }}
+          COVERAGE_GATE_FILE: ./gate/coverage-gate.json
         run: |
-          gh label create "needs-manual-review" \
-            --repo "${GITHUB_REPOSITORY}" \
-            --description "Requires human review before merging" \
-            --color "D93F0B" \
-            --force || true
-          gh pr edit "$PR_URL" --add-label "needs-manual-review"
-          gh pr comment "$PR_URL" --body "Major dependency update detected (\`${UPDATE_TYPE}\`). Auto-merge is skipped; please review breaking changes and merge manually."
+          python3 .github/scripts/evaluate-dependabot-pr.py \
+            --coverage-gate "${COVERAGE_GATE_FILE}" \
+            --repo "${REPO}" \
+            --expected-sha "${EXPECTED_SHA}" \
+            --github-output "${GITHUB_OUTPUT}"
 
       - name: Check optional GitHub App secret availability
-        if: steps.metadata.outputs.update-type != 'version-update:semver-major'
+        if: steps.evaluate.outputs.decision == 'approve_and_merge' || steps.evaluate.outputs.decision == 'label_major_review'
         id: app-config
         env:
           APP_ID: ${{ secrets.RELEASE_APP_ID }}
@@ -49,20 +68,55 @@ jobs:
           fi
 
       - name: Generate optional GitHub App token (when configured)
-        if: steps.metadata.outputs.update-type != 'version-update:semver-major' && steps.app-config.outputs.configured == 'true'
+        if: (steps.evaluate.outputs.decision == 'approve_and_merge' || steps.evaluate.outputs.decision == 'label_major_review') && steps.app-config.outputs.configured == 'true'
         id: app-token
         uses: actions/create-github-app-token@v3
         with:
           app-id: ${{ secrets.RELEASE_APP_ID }}
           private-key: ${{ secrets.RELEASE_APP_PRIVATE_KEY }}
 
-      - name: Approve and enable squash auto-merge (waits for required ci-gate check)
-        if: steps.metadata.outputs.update-type != 'version-update:semver-major'
+      - name: Label major security update for manual review
+        if: steps.evaluate.outputs.decision == 'label_major_review'
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
-          PR_URL: ${{ github.event.pull_request.html_url }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ steps.evaluate.outputs.pr_number }}
+          ADVISORIES: ${{ steps.evaluate.outputs.matched_advisories }}
+          MAJOR_UPDATES: ${{ steps.evaluate.outputs.major_updates }}
+          COVERAGE: ${{ steps.evaluate.outputs.coverage_percent }}
         run: |
-          if ! gh pr review --approve "$PR_URL"; then
-            echo "::warning::Skipping PR approval (enable 'Allow GitHub Actions to create and approve pull requests' in Settings -> Actions -> General if branch protection requires reviews)."
+          gh label create "needs-manual-review" \
+            --repo "${REPO}" \
+            --description "Requires human review before merging" \
+            --color "D93F0B" \
+            --force || true
+          gh pr edit "${PR_NUMBER}" --repo "${REPO}" --add-label "needs-manual-review"
+          gh pr comment "${PR_NUMBER}" --repo "${REPO}" \
+            --body "Open security vulnerability fix matched (${ADVISORIES}) with CI passing and code coverage at ${COVERAGE}% (> 80%), but this PR includes semver-major update(s) (${MAJOR_UPDATES}). Auto-merge is skipped; please review breaking changes and merge manually."
+
+      - name: Approve and enable squash auto-merge for verified security fix
+        if: steps.evaluate.outputs.decision == 'approve_and_merge'
+        env:
+          GH_TOKEN: ${{ steps.app-token.outputs.token || secrets.GITHUB_TOKEN }}
+          REPO: ${{ github.repository }}
+          PR_NUMBER: ${{ steps.evaluate.outputs.pr_number }}
+          EXPECTED_SHA: ${{ github.event.workflow_run.head_sha }}
+          ADVISORIES: ${{ steps.evaluate.outputs.matched_advisories }}
+          COVERAGE: ${{ steps.evaluate.outputs.coverage_percent }}
+        run: |
+          gh pr review "${PR_NUMBER}" \
+            --repo "${REPO}" \
+            --approve \
+            --body "Auto-approved Dependabot security PR: CI tests passed, code coverage is ${COVERAGE}% (> 80%), and open vulnerability alert(s) matched (${ADVISORIES})."
+
+          if ! gh pr merge "${PR_NUMBER}" --repo "${REPO}" --auto --squash --match-head-commit "${EXPECTED_SHA}"; then
+            echo "Auto-merge could not be queued (PR may already be immediately mergeable); attempting direct squash merge with SHA match..."
+            gh pr merge "${PR_NUMBER}" --repo "${REPO}" --squash --match-head-commit "${EXPECTED_SHA}"
           fi
-          gh pr merge --auto --squash "$PR_URL"
+
+      - name: Log skip decision
+        if: steps.evaluate.outputs.decision == 'skip'
+        env:
+          REASON: ${{ steps.evaluate.outputs.reason }}
+        run: |
+          echo "Skipped auto-approval/auto-merge: ${REASON}"

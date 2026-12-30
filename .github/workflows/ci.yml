@@ -69,6 +69,65 @@ jobs:
             jacocoTestCoverageVerification \
             --stacktrace
 
+      - name: Compute aggregate JaCoCo coverage gate
+        if: github.event_name == 'pull_request'
+        env:
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          python3 - <<'PY'
+          import json
+          import os
+          import sys
+          import xml.etree.ElementTree as ET
+          from pathlib import Path
+
+          reports = sorted(Path(".").glob("**/build/reports/jacoco/test/jacocoTestReport.xml"))
+          if not reports:
+              print("ERROR: No JaCoCo XML reports found.", file=sys.stderr)
+              sys.exit(1)
+
+          total_covered = 0
+          total_missed = 0
+          for report_path in reports:
+              root = ET.parse(report_path).getroot()
+              for counter in root.findall("counter"):
+                  if counter.attrib.get("type") == "LINE":
+                      total_covered += int(counter.attrib["covered"])
+                      total_missed += int(counter.attrib["missed"])
+
+          total_lines = total_covered + total_missed
+          if total_lines <= 0:
+              print("ERROR: JaCoCo XML reports contain 0 total lines.", file=sys.stderr)
+              sys.exit(1)
+
+          coverage_percent = round((total_covered / total_lines) * 100.0, 2)
+          threshold = 80.0
+          passed = coverage_percent > threshold
+
+          gate = {
+              "pr_number": int(os.environ["PR_NUMBER"]),
+              "head_sha": os.environ["HEAD_SHA"],
+              "coverage_percent": coverage_percent,
+              "threshold": threshold,
+              "passed": passed,
+          }
+          Path("coverage-gate.json").write_text(json.dumps(gate, indent=2) + "\n", encoding="utf-8")
+          print(
+              f"Aggregate JaCoCo line coverage across {len(reports)} report(s): "
+              f"{total_covered}/{total_lines} ({coverage_percent}%) | threshold > {threshold}% | passed={passed}"
+          )
+          PY
+
+      - name: Upload coverage gate artifact
+        if: github.event_name == 'pull_request'
+        uses: actions/upload-artifact@v7
+        with:
+          name: coverage-gate
+          if-no-files-found: error
+          retention-days: 7
+          path: coverage-gate.json
+
       - name: Upload test and coverage reports
         if: always()
         uses: actions/upload-artifact@v7
